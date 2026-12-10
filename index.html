@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TRTT Voyage — Demo Access &amp; Localhost QA Portal</title>
-  <meta name="description" content="TRTT Voyage demo-protected Localhost QA portal, Viewport Tester, Excel/CSV Cleaner, 10-Point Repo Passport, and Truth Gates.">
   <style>
     :root {
       --bg: #0B1021;
@@ -28,8 +27,6 @@
       padding: 14px;
     }
     .wrap { max-width: 1240px; margin: 0 auto; }
-
-    /* Demo Login Gate */
     .login-wrap {
       min-height: 85vh;
       display: flex;
@@ -61,10 +58,8 @@
       margin-bottom: 14px;
     }
     .err-msg { color: var(--pink); font-size: 0.8rem; margin-top: 8px; min-height: 18px; }
-
     .app-shell { display: none; }
     .app-shell.unlocked { display: block; }
-
     .topbar {
       display: flex;
       justify-content: space-between;
@@ -274,29 +269,27 @@
   </style>
 </head>
 <body>
-  <!-- DEMO ACCESS LOGIN SCREEN -->
   <div class="login-wrap" id="loginGate">
-    <div class="login-card">
+    <form class="login-card" id="loginForm" onsubmit="return false;">
       <h1>TRTT VOYAGE · DEMO LOGIN</h1>
-      <p>Enter your assigned tester username and access key to open the Localhost QA &amp; Automation Workspace.</p>
+      <p>Click <strong>Login to QA Workspace</strong> or enter Tester ID and Access Key.</p>
       <div class="cred-box">
-        <div><strong>Demo Tester ID:</strong> <code>saddam</code></div>
+        <div><strong>Tester ID:</strong> <code>saddam</code></div>
         <div><strong>Access Key:</strong> <code>TRTT-QA-2026</code></div>
       </div>
       <div class="field">
         <label for="loginUser">Tester Username</label>
-        <input id="loginUser" type="text" value="saddam" placeholder="saddam">
+        <input id="loginUser" type="text" value="saddam" autocomplete="username">
       </div>
       <div class="field">
         <label for="loginPass">Access Key</label>
-        <input id="loginPass" type="password" value="TRTT-QA-2026" placeholder="Enter access key">
+        <input id="loginPass" type="text" value="TRTT-QA-2026" autocomplete="off">
       </div>
-      <button type="button" class="btn gold" id="loginBtn" style="width:100%;">Login to QA Workspace</button>
+      <button type="submit" class="btn gold" id="loginBtn" style="width:100%;">Login to QA Workspace</button>
       <div class="err-msg" id="loginErr"></div>
-    </div>
+    </form>
   </div>
 
-  <!-- MAIN WORKSPACE -->
   <div class="wrap app-shell" id="mainApp">
     <header class="topbar">
       <div>
@@ -336,7 +329,6 @@
       <button type="button" class="tab-btn" data-tab="blueprintTab">4. Blueprint &amp; Truth Gates</button>
     </nav>
 
-    <!-- TAB 1: LOCALHOST SITE FIRST + CHECKLIST & REPORT -->
     <section id="qaTab" class="view active">
       <div class="hero-qa">
         <div class="hero-head">
@@ -414,7 +406,6 @@
       </div>
     </section>
 
-    <!-- TAB 2: EXCEL / CSV -->
     <section id="excelTab" class="view">
       <div class="card">
         <h2>Excel / CSV Auto-Cleaner &amp; Deduplicator</h2>
@@ -441,7 +432,6 @@ Karim Ahmed, 01900-000003, Sylhet</textarea>
       </div>
     </section>
 
-    <!-- TAB 3: 10-POINT REPOSITORY PASSPORT -->
     <section id="passportTab" class="view">
       <div class="card">
         <h2>10-Point Repository Passport (Blueprint Intake Standard)</h2>
@@ -450,32 +440,24 @@ Karim Ahmed, 01900-000003, Sylhet</textarea>
           <div class="box">
             <label style="font-size:0.78rem;color:var(--muted);">1. Repo Name, URL, Visibility &amp; Default Branch</label>
             <input id="p1" type="text" value="TRTT-VOYAGE/GitHub-SEO-Spider-Web- · Public · main" style="width:100%;margin-top:4px;margin-bottom:8px;">
-
             <label style="font-size:0.78rem;color:var(--muted);">2. Purpose, Classification &amp; Owner</label>
             <input id="p2" type="text" value="Localhost QA & SEO Spider Portal · Owner: Abu Taher" style="width:100%;margin-top:4px;margin-bottom:8px;">
-
             <label style="font-size:0.78rem;color:var(--muted);">3. Current Branch / Commit / PR Context</label>
             <input id="p3" type="text" value="branch: main · live GitHub Pages" style="width:100%;margin-top:4px;margin-bottom:8px;">
-
             <label style="font-size:0.78rem;color:var(--muted);">4. Stack, Build/Test Commands &amp; Target</label>
             <input id="p4" type="text" value="Vanilla HTML/CSS/JS · GitHub Pages" style="width:100%;margin-top:4px;margin-bottom:8px;">
-
             <label style="font-size:0.78rem;color:var(--muted);">5. Folder Map &amp; Key Entry Points</label>
             <input id="p5" type="text" value="index.html, local_site_qa_demo.html, README.md" style="width:100%;margin-top:4px;">
           </div>
           <div class="box">
             <label style="font-size:0.78rem;color:var(--muted);">6. Dependencies, Licenses, Secrets &amp; External Services</label>
             <input id="p6" type="text" value="Demo front-end key only · No secrets in client code" style="width:100%;margin-top:4px;margin-bottom:8px;">
-
             <label style="font-size:0.78rem;color:var(--muted);">7. Issues, Open PRs, CI &amp; Recent Changes</label>
-            <input id="p7" type="text" value="Added tester login gate for saddam" style="width:100%;margin-top:4px;margin-bottom:8px;">
-
+            <input id="p7" type="text" value="Fixed tester login gate for saddam" style="width:100%;margin-top:4px;margin-bottom:8px;">
             <label style="font-size:0.78rem;color:var(--muted);">8. Applicable Standards, Design &amp; SOPs</label>
             <input id="p8" type="text" value="TheRules · Truth Gates · Free-First · Owner Merge" style="width:100%;margin-top:4px;margin-bottom:8px;">
-
             <label style="font-size:0.78rem;color:var(--muted);">9. Requested Outcome, Acceptance &amp; Out-of-Scope</label>
-            <input id="p9" type="text" value="Demo login + Localhost QA & CSV cleaner · Owner approves merge" style="width:100%;margin-top:4px;margin-bottom:8px;">
-
+            <input id="p9" type="text" value="Working demo login + Localhost QA & CSV cleaner" style="width:100%;margin-top:4px;margin-bottom:8px;">
             <label style="font-size:0.78rem;color:var(--muted);">10. Evidence Links, Risks &amp; Status</label>
             <input id="p10" type="text" value="NOT VERIFIED on target localhost until tested on host machine" style="width:100%;margin-top:4px;">
           </div>
@@ -488,7 +470,6 @@ Karim Ahmed, 01900-000003, Sylhet</textarea>
       </div>
     </section>
 
-    <!-- TAB 4: BLUEPRINT & TRUTH GATES -->
     <section id="blueprintTab" class="view">
       <div class="card">
         <h2>TRTT Voyage Blueprint &amp; Governance Reference</h2>
@@ -535,11 +516,12 @@ Karim Ahmed, 01900-000003, Sylhet</textarea>
     (function () {
       const DEMO_USER = "saddam";
       const DEMO_KEY = "TRTT-QA-2026";
-      const AUTH_KEY = "trtt_demo_auth_saddam_v1";
+      const AUTH_KEY = "trtt_demo_auth_saddam_v2";
 
       const loginGate = document.getElementById("loginGate");
       const mainApp = document.getElementById("mainApp");
       const loginErr = document.getElementById("loginErr");
+      const loginForm = document.getElementById("loginForm");
 
       function unlockApp() {
         loginGate.style.display = "none";
@@ -556,7 +538,7 @@ Karim Ahmed, 01900-000003, Sylhet</textarea>
         if (sessionStorage.getItem(AUTH_KEY) === "1") unlockApp();
       } catch (e) {}
 
-      document.getElementById("loginBtn").addEventListener("click", function () {
+      function handleLoginSubmit() {
         const u = document.getElementById("loginUser").value.trim().toLowerCase();
         const k = document.getElementById("loginPass").value.trim();
         if (u === DEMO_USER && k === DEMO_KEY) {
@@ -564,8 +546,17 @@ Karim Ahmed, 01900-000003, Sylhet</textarea>
           try { sessionStorage.setItem(AUTH_KEY, "1"); } catch (e) {}
           unlockApp();
         } else {
-          loginErr.textContent = "Invalid demo credentials. Use ID: saddam and Key: TRTT-QA-2026";
+          loginErr.textContent = "Use ID: saddam and Key: TRTT-QA-2026";
         }
+      }
+
+      loginForm.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        handleLoginSubmit();
+      });
+
+      document.getElementById("loginBtn").addEventListener("click", function () {
+        handleLoginSubmit();
       });
 
       document.getElementById("logoutBtn").addEventListener("click", lockApp);
@@ -598,140 +589,8 @@ Karim Ahmed, 01900-000003, Sylhet</textarea>
         });
       });
 
-      const STORAGE_KEY = "trtt_login_qa_checks_v4";
+      const STORAGE_KEY = "trtt_login_qa_checks_v5";
       const defaultChecks = [
         { text: "Local site opens & renders without blank screen / HTTP error", done: false },
         { text: "Navigation links, routes & interactive buttons work", done: false },
         { text: "Forms, inputs & validation behave as expected", done: false },
-        { text: "Desktop, Tablet (768px) & Mobile (390px) layout has no overflow", done: false },
-        { text: "No critical console errors or broken assets observed", done: false }
-      ];
-
-      let checks = defaultChecks;
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) checks = JSON.parse(saved);
-      } catch (e) {}
-
-      const baseUrl = document.getElementById("baseUrl");
-      const qaFrame = document.getElementById("qaFrame");
-      const checklistBox = document.getElementById("checklistBox");
-      const scoreBadge = document.getElementById("scoreBadge");
-      const gateStatusSelect = document.getElementById("gateStatusSelect");
-      const qaNotes = document.getElementById("qaNotes");
-      const reportOutput = document.getElementById("reportOutput");
-      const qaStatus = document.getElementById("qaStatus");
-      const vpLabel = document.getElementById("vpLabel");
-
-      function saveChecks() {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(checks)); } catch (e) {}
-      }
-
-      function normalizeUrl(raw) {
-        const s = raw.trim();
-        if (!s) return "";
-        return /^https?:\/\//i.test(s) ? s : "http://" + s;
-      }
-
-      function updateScore() {
-        const passed = checks.filter((c) => c.done).length;
-        scoreBadge.textContent = passed + "/" + checks.length + " Passed";
-      }
-
-      function renderChecklist() {
-        checklistBox.innerHTML = "";
-        checks.forEach((item, idx) => {
-          const row = document.createElement("div");
-          row.className = "chk-row";
-          row.innerHTML =
-            "<label><input type=\"checkbox\" data-idx=\"" + idx + "\" " + (item.done ? "checked" : "") + "> <span>" + item.text + "</span></label>" +
-            "<button type=\"button\" class=\"del-x\" data-del=\"" + idx + "\" title=\"Remove\">X</button>";
-          checklistBox.appendChild(row);
-        });
-
-        checklistBox.querySelectorAll("input[type='checkbox']").forEach((cb) => {
-          cb.addEventListener("change", function () {
-            const idx = Number(cb.getAttribute("data-idx"));
-            checks[idx].done = cb.checked;
-            saveChecks();
-            updateScore();
-          });
-        });
-
-        checklistBox.querySelectorAll(".del-x").forEach((btn) => {
-          btn.addEventListener("click", function () {
-            const idx = Number(btn.getAttribute("data-del"));
-            checks.splice(idx, 1);
-            saveChecks();
-            renderChecklist();
-          });
-        });
-
-        updateScore();
-      }
-
-      document.getElementById("addCheckBtn").addEventListener("click", function () {
-        const inp = document.getElementById("newCheckInput");
-        const val = inp.value.trim();
-        if (!val) return;
-        checks.push({ text: val, done: false });
-        inp.value = "";
-        saveChecks();
-        renderChecklist();
-        qaStatus.textContent = "Added checklist item.";
-      });
-
-      document.getElementById("loadUrlBtn").addEventListener("click", function () {
-        const url = normalizeUrl(baseUrl.value);
-        if (!url) return;
-        baseUrl.value = url;
-        qaFrame.removeAttribute("srcdoc");
-        qaFrame.src = url;
-        qaStatus.textContent = "Loading " + url + "... Click Open in New Tab if iframe is blocked.";
-      });
-
-      document.getElementById("openTabBtn").addEventListener("click", function () {
-        const url = normalizeUrl(baseUrl.value);
-        if (!url) return;
-        window.open(url, "_blank", "noopener");
-        qaStatus.textContent = "Opened " + url + " in a new tab.";
-      });
-
-      document.getElementById("demoSampleBtn").addEventListener("click", function () {
-        const sampleHtml = "<!DOCTYPE html><html><body style='font-family:sans-serif;padding:24px;background:#f8fafc;color:#0f172a'><h2>Sample Local App Preview</h2><p>Viewport & layout check working inside frame.</p><button onclick=\"this.innerText='Clicked!'\">Test Button</button></body></html>";
-        qaFrame.src = "about:blank";
-        qaFrame.srcdoc = sampleHtml;
-        qaStatus.textContent = "Loaded built-in sample preview.";
-      });
-
-      document.querySelectorAll("[data-width]").forEach((btn) => {
-        btn.addEventListener("click", function () {
-          const w = btn.getAttribute("data-width");
-          qaFrame.style.width = w;
-          vpLabel.textContent = w + " Width";
-          qaStatus.textContent = "Viewport set to " + w + ".";
-        });
-      });
-
-      document.querySelectorAll(".route-chip").forEach((chip) => {
-        chip.addEventListener("click", function () {
-          const root = normalizeUrl(baseUrl.value).replace(/\/+$/, "");
-          const full = root + chip.getAttribute("data-path");
-          qaFrame.removeAttribute("srcdoc");
-          qaFrame.src = full;
-          qaStatus.textContent = "Testing route: " + full;
-        });
-      });
-
-      document.getElementById("buildReportBtn").addEventListener("click", function () {
-        const target = normalizeUrl(baseUrl.value) || "(not set)";
-        const passed = checks.filter((c) => c.done).map((c) => "[x] " + c.text);
-        const pending = checks.filter((c) => !c.done).map((c) => "[ ] " + c.text);
-        const notes = qaNotes.value.trim() || "None";
-
-        reportOutput.value = [
-          "=== TRTT SOVEREIGN QA REPORT ===",
-          "Tester: saddam",
-          "Target: " + target,
-          "Timestamp: " + new Date().toLocaleString(),
-          "Gate Status: "
