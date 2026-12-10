@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local Website QA &amp; Testing Demo — DR-TRTT-OPS-001</title>
+  <style>
+    :root {
+      --bg: #0F172A;
+      --panel: #1E293B;
+      --accent: #38BDF8;
+      --gold: #FACC15;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 20px;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+    }
+    .top h1 { font-size: 1.3rem; color: var(--gold); }
+    .bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    input, select, textarea {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 0.88rem;
+    }
+    input.url-in { flex: 1; min-width: 240px; }
+    button {
+      background: var(--accent);
+      color: #0F172A;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 13px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    button.sec {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 16px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .card h2 { font-size: 0.98rem; color: var(--accent); margin-bottom: 10px; }
+    .chk { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 0.86rem; cursor: pointer; }
+    .chk input { width: auto; }
+    textarea { width: 100%; min-height: 110px; margin-top: 8px; font-family: monospace; font-size: 0.8rem; }
+    .frame-wrap {
+      background: #FFFFFF;
+      border-radius: 8px;
+      overflow: hidden;
+      min-height: 420px;
+      border: 1px solid var(--border);
+    }
+    iframe { width: 100%; height: 420px; border: none; display: block; margin: 0 auto; transition: width 0.2s ease; }
+    .note { font-size: 0.78rem; color: var(--muted); margin-top: 8px; }
+    @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Local Website QA &amp; Testing Demo</h1>
+        <div style="font-size:0.82rem;color:var(--muted);">Quick localhost preview, viewport check &amp; QA report builder</div>
+      </div>
+      <span style="font-size:0.8rem;color:var(--gold);">DEMO v0.1</span>
+    </div>
+
+    <div class="bar">
+      <input id="localUrl" class="url-in" type="text" value="http://localhost:3000" placeholder="http://localhost:3000 or http://127.0.0.1:8000">
+      <button type="button" id="loadBtn">Load Preview</button>
+      <button type="button" class="sec" id="newTabBtn">Open in New Tab</button>
+      <button type="button" class="sec" id="viewDesktop">Desktop (100%)</button>
+      <button type="button" class="sec" id="viewMobile">Mobile (390px)</button>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>QA Checklist</h2>
+        <label class="chk"><input type="checkbox" class="qa-item" value="Page loads without blank screen / HTTP error"> Page loads without error</label>
+        <label class="chk"><input type="checkbox" class="qa-item" value="Navigation links & buttons work properly"> Navigation &amp; buttons work</label>
+        <label class="chk"><input type="checkbox" class="qa-item" value="Forms & inputs validate / submit as expected"> Forms &amp; inputs checked</label>
+        <label class="chk"><input type="checkbox" class="qa-item" value="Mobile & desktop layout has no horizontal overflow"> Responsive layout verified</label>
+        <label class="chk"><input type="checkbox" class="qa-item" value="Images, fonts & assets load cleanly"> Assets &amp; fonts loaded</label>
+
+        <label style="display:block;font-size:0.82rem;color:var(--muted);margin-top:10px;">Bug / Test Notes</label>
+        <textarea id="bugNotes" placeholder="Write any issue found on localhost..."></textarea>
+
+        <div class="bar" style="margin-top:10px;margin-bottom:0;">
+          <button type="button" id="genReportBtn">Build QA Report</button>
+          <button type="button" class="sec" id="copyReportBtn">Copy Report</button>
+        </div>
+        <textarea id="reportOut" readonly placeholder="Generated QA summary appears here..."></textarea>
+        <div class="note">Note: If localhost blocks iframe embedding, use "Open in New Tab" and log test results here.</div>
+      </div>
+
+      <div class="card">
+        <h2>Live Preview Frame</h2>
+        <div class="frame-wrap">
+          <iframe id="previewFrame" src="about:blank" title="Local Site Preview"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const localUrl = document.getElementById("localUrl");
+      const previewFrame = document.getElementById("previewFrame");
+      const bugNotes = document.getElementById("bugNotes");
+      const reportOut = document.getElementById("reportOut");
+
+      function normalizeUrl(val) {
+        const trimmed = val.trim();
+        if (!trimmed) return "";
+        if (/^https?:\/\//i.test(trimmed)) return trimmed;
+        return "http://" + trimmed;
+      }
+
+      document.getElementById("loadBtn").addEventListener("click", function () {
+        const target = normalizeUrl(localUrl.value);
+        if (!target) return;
+        localUrl.value = target;
+        previewFrame.src = target;
+      });
+
+      document.getElementById("newTabBtn").addEventListener("click", function () {
+        const target = normalizeUrl(localUrl.value);
+        if (!target) return;
+        window.open(target, "_blank", "noopener");
+      });
+
+      document.getElementById("viewDesktop").addEventListener("click", function () {
+        previewFrame.style.width = "100%";
+      });
+
+      document.getElementById("viewMobile").addEventListener("click", function () {
+        previewFrame.style.width = "390px";
+      });
+
+      document.getElementById("genReportBtn").addEventListener("click", function () {
+        const target = normalizeUrl(localUrl.value) || "(not specified)";
+        const checked = Array.from(document.querySelectorAll(".qa-item:checked")).map((c) => "[x] " + c.value);
+        const unchecked = Array.from(document.querySelectorAll(".qa-item:not(:checked)")).map((c) => "[ ] " + c.value);
+        const notes = bugNotes.value.trim() || "None";
+
+        reportOut.value = [
+          "Target: " + target,
+          "Passed:",
+          ...(checked.length ? checked : ["(none marked)"]),
+          "Pending:",
+          ...(unchecked.length ? unchecked : ["(all checked)"]),
+          "Notes: " + notes
+        ].join("\n");
+      });
+
+      document.getElementById("copyReportBtn").addEventListener("click", function () {
+        reportOut.select();
+        document.execCommand("copy");
+      });
+    })();
+  </script>
+</body>
+</html>
