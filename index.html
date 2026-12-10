@@ -1,198 +1,723 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Local Website QA &amp; Testing Demo — DR-TRTT-OPS-001</title>
+  <title>TRTT Voyage — Sovereign AI-OS Blueprint &amp; QA Portal</title>
+  <meta name="description" content="TRTT Voyage Sovereign AI-OS portal: Localhost Website QA Runner, 10-Language Switcher, Repository Passport, Truth Gates, and Excel/CSV Cleaner.">
   <style>
     :root {
-      --bg: #0F172A;
-      --panel: #1E293B;
-      --accent: #38BDF8;
-      --gold: #FACC15;
+      --bg: #0B1021;
+      --panel: #131B36;
+      --card: #1A2447;
+      --gold: #FFD700;
+      --amber: #D6A542;
+      --cyan: #38BDF8;
+      --pink: #F472B6;
+      --green: #34D399;
       --text: #F8FAFC;
       --muted: #94A3B8;
-      --border: #334155;
+      --border: #2A3868;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      padding: 20px;
-      line-height: 1.5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", "Noto Sans Arabic", sans-serif;
+      line-height: 1.55;
+      padding: 18px;
     }
-    .wrap { max-width: 1120px; margin: 0 auto; }
-    .top {
+    .wrap { max-width: 1240px; margin: 0 auto; }
+    .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
-      margin-bottom: 18px;
+      gap: 12px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 14px;
     }
-    .top h1 { font-size: 1.3rem; color: var(--gold); }
-    .bar {
+    .topbar h1 { font-size: 1.35rem; color: var(--gold); }
+    .sub { font-size: 0.84rem; color: var(--muted); }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .badge {
+      background: #1E293B;
+      border: 1px solid var(--amber);
+      color: var(--gold);
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .lang-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 14px;
+      margin-bottom: 14px;
+      font-size: 0.82rem;
+    }
+    .lang-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .lang-btn {
+      background: var(--bg);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 0.76rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .lang-btn.active {
+      background: var(--cyan);
+      color: #0B1021;
+      border-color: var(--cyan);
+    }
+    .tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 16px;
     }
-    input, select, textarea {
+    .tab-btn {
       background: var(--panel);
-      color: var(--text);
+      color: var(--muted);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 8px 11px;
-      font-size: 0.88rem;
-    }
-    input.url-in { flex: 1; min-width: 240px; }
-    button {
-      background: var(--accent);
-      color: #0F172A;
-      border: none;
-      border-radius: 8px;
-      padding: 8px 13px;
+      padding: 9px 14px;
       font-weight: 700;
       font-size: 0.85rem;
       cursor: pointer;
     }
-    button.sec {
+    .tab-btn.active {
+      background: var(--gold);
+      color: #0B1021;
+      border-color: var(--gold);
+    }
+    .view { display: none; }
+    .view.active { display: block; }
+    .control-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 16px;
+    }
+    input, select, textarea {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 0.87rem;
+    }
+    input.grow { flex: 1; min-width: 230px; }
+    button.btn {
+      background: var(--cyan);
+      color: #0B1021;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 13px;
+      font-weight: 800;
+      font-size: 0.83rem;
+      cursor: pointer;
+    }
+    button.btn.gold { background: var(--gold); }
+    button.btn.ghost {
       background: transparent;
       color: var(--text);
       border: 1px solid var(--border);
     }
     .grid {
       display: grid;
-      grid-template-columns: 340px 1fr;
+      grid-template-columns: 390px 1fr;
       gap: 16px;
     }
     .card {
       background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
     }
-    .card h2 { font-size: 0.98rem; color: var(--accent); margin-bottom: 10px; }
-    .chk { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 0.86rem; cursor: pointer; }
-    .chk input { width: auto; }
-    textarea { width: 100%; min-height: 110px; margin-top: 8px; font-family: monospace; font-size: 0.8rem; }
-    .frame-wrap {
+    .card h2 {
+      font-size: 1rem;
+      color: var(--cyan);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .score-pill {
+      background: #172554;
+      color: var(--green);
+      font-size: 0.76rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--green);
+    }
+    .chk-list { max-height: 215px; overflow-y: auto; margin-bottom: 10px; }
+    .chk-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 7px 10px;
+      margin-bottom: 6px;
+      font-size: 0.83rem;
+    }
+    .chk-row label { display: flex; align-items: center; gap: 8px; cursor: pointer; flex: 1; }
+    .del-x { background: transparent; color: var(--pink); border: none; font-weight: 800; cursor: pointer; }
+    .add-row { display: flex; gap: 6px; margin-bottom: 10px; }
+    .add-row input { flex: 1; }
+    textarea {
+      width: 100%;
+      min-height: 115px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      margin-top: 6px;
+    }
+    .routes-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .route-chip {
+      background: var(--card);
+      color: var(--cyan);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .route-chip:hover { border-color: var(--gold); color: var(--gold); }
+    .frame-shell {
       background: #FFFFFF;
       border-radius: 8px;
       overflow: hidden;
-      min-height: 420px;
-      border: 1px solid var(--border);
+      border: 2px solid var(--border);
+      min-height: 460px;
     }
-    iframe { width: 100%; height: 420px; border: none; display: block; margin: 0 auto; transition: width 0.2s ease; }
-    .note { font-size: 0.78rem; color: var(--muted); margin-top: 8px; }
-    @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+    iframe { width: 100%; height: 460px; border: none; display: block; margin: 0 auto; transition: width 0.2s ease; }
+    .status { font-size: 0.8rem; color: var(--gold); margin-top: 8px; }
+    .two-col, .three-col { display: grid; gap: 14px; }
+    .two-col { grid-template-columns: 1fr 1fr; }
+    .three-col { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+    }
+    .gates-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.82rem; }
+    .gates-table th, .gates-table td { border: 1px solid var(--border); padding: 7px 9px; text-align: left; }
+    .gates-table th { background: var(--card); color: var(--gold); }
+    footer.gov-foot {
+      margin-top: 22px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    @media (max-width: 900px) { .grid, .two-col { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="top">
+    <header class="topbar">
       <div>
-        <h1>Local Website QA &amp; Testing Demo</h1>
-        <div style="font-size:0.82rem;color:var(--muted);">Quick localhost preview, viewport check &amp; QA report builder</div>
+        <h1 id="portalTitle">TRTT VOYAGE · SOVEREIGN AI-OS &amp; QA PORTAL</h1>
+        <div class="sub" id="portalSub">Founder: Abu Taher (Diamond King) · Truth Before Hype · Localhost QA, Passport &amp; Automation</div>
       </div>
-      <span style="font-size:0.8rem;color:var(--gold);">DEMO v0.1</span>
+      <div class="badges">
+        <span class="badge">PRE-PORTAL BLUEPRINT</span>
+        <span class="badge">CEO = ABU TAHER</span>
+        <span class="badge">TRUTH GATES</span>
+      </div>
+    </header>
+
+    <div class="lang-bar">
+      <div>
+        <strong>10-Language Standard (EN Canonical · AR RTL):</strong>
+        <span class="sub" id="activeLocaleLabel">Active: en (LTR)</span>
+      </div>
+      <div class="lang-list" id="langBar">
+        <button type="button" class="lang-btn active" data-lang="en" data-dir="ltr">EN</button>
+        <button type="button" class="lang-btn" data-lang="bn" data-dir="ltr">BN (বাংলা)</button>
+        <button type="button" class="lang-btn" data-lang="it" data-dir="ltr">IT</button>
+        <button type="button" class="lang-btn" data-lang="ar" data-dir="rtl">AR (عربي)</button>
+        <button type="button" class="lang-btn" data-lang="hi" data-dir="ltr">HI</button>
+        <button type="button" class="lang-btn" data-lang="es" data-dir="ltr">ES</button>
+        <button type="button" class="lang-btn" data-lang="fr" data-dir="ltr">FR</button>
+        <button type="button" class="lang-btn" data-lang="de" data-dir="ltr">DE</button>
+        <button type="button" class="lang-btn" data-lang="zh-CN" data-dir="ltr">ZH-CN</button>
+        <button type="button" class="lang-btn" data-lang="ja" data-dir="ltr">JA</button>
+      </div>
     </div>
 
-    <div class="bar">
-      <input id="localUrl" class="url-in" type="text" value="http://localhost:3000" placeholder="http://localhost:3000 or http://127.0.0.1:8000">
-      <button type="button" id="loadBtn">Load Preview</button>
-      <button type="button" class="sec" id="newTabBtn">Open in New Tab</button>
-      <button type="button" class="sec" id="viewDesktop">Desktop (100%)</button>
-      <button type="button" class="sec" id="viewMobile">Mobile (390px)</button>
-    </div>
+    <nav class="tabs">
+      <button type="button" class="tab-btn active" data-tab="qaTab">1. Localhost QA Runner</button>
+      <button type="button" class="tab-btn" data-tab="excelTab">2. Excel / CSV Cleaner</button>
+      <button type="button" class="tab-btn" data-tab="passportTab">3. 10-Point Repo Passport</button>
+      <button type="button" class="tab-btn" data-tab="blueprintTab">4. Blueprint, Truth Gates &amp; Rules</button>
+    </nav>
 
-    <div class="grid">
-      <div class="card">
-        <h2>QA Checklist</h2>
-        <label class="chk"><input type="checkbox" class="qa-item" value="Page loads without blank screen / HTTP error"> Page loads without error</label>
-        <label class="chk"><input type="checkbox" class="qa-item" value="Navigation links & buttons work properly"> Navigation &amp; buttons work</label>
-        <label class="chk"><input type="checkbox" class="qa-item" value="Forms & inputs validate / submit as expected"> Forms &amp; inputs checked</label>
-        <label class="chk"><input type="checkbox" class="qa-item" value="Mobile & desktop layout has no horizontal overflow"> Responsive layout verified</label>
-        <label class="chk"><input type="checkbox" class="qa-item" value="Images, fonts & assets load cleanly"> Assets &amp; fonts loaded</label>
+    <!-- TAB 1: WEBSITE QA -->
+    <section id="qaTab" class="view active">
+      <div class="control-bar">
+        <input id="baseUrl" class="grow" type="text" value="http://localhost:3000" placeholder="http://localhost:3000 or http://127.0.0.1:8000">
+        <button type="button" class="btn gold" id="loadUrlBtn">Load Preview</button>
+        <button type="button" class="btn" id="openTabBtn">Open in New Tab</button>
+        <button type="button" class="btn ghost" data-width="100%">Desktop (100%)</button>
+        <button type="button" class="btn ghost" data-width="768px">Tablet (768px)</button>
+        <button type="button" class="btn ghost" data-width="390px">Mobile (390px)</button>
+      </div>
 
-        <label style="display:block;font-size:0.82rem;color:var(--muted);margin-top:10px;">Bug / Test Notes</label>
-        <textarea id="bugNotes" placeholder="Write any issue found on localhost..."></textarea>
+      <div class="grid">
+        <div class="card">
+          <h2>
+            <span>QA Checklist</span>
+            <span class="score-pill" id="scoreBadge">0/0 Passed</span>
+          </h2>
 
-        <div class="bar" style="margin-top:10px;margin-bottom:0;">
-          <button type="button" id="genReportBtn">Build QA Report</button>
-          <button type="button" class="sec" id="copyReportBtn">Copy Report</button>
+          <div class="add-row">
+            <input id="newCheckInput" type="text" placeholder="Add test item (e.g. Form submit / API)...">
+            <button type="button" class="btn" id="addCheckBtn">+ Add</button>
+          </div>
+
+          <div class="chk-list" id="checklistBox"></div>
+
+          <label style="font-size:0.8rem;color:var(--muted);">Verification Status Label</label>
+          <select id="gateStatusSelect" style="width:100%;margin-top:4px;margin-bottom:8px;">
+            <option value="NOT TESTED">NOT TESTED (No execution evidence yet)</option>
+            <option value="NOT VERIFIED">NOT VERIFIED (Evidence insufficient)</option>
+            <option value="PASS">PASS (Verified with evidence)</option>
+            <option value="FAIL">FAIL (Check failed — issue recorded)</option>
+            <option value="BLOCKED">BLOCKED (Environment / permission / iframe blocked)</option>
+            <option value="TODO">TODO (Not yet implemented)</option>
+          </select>
+
+          <label style="font-size:0.8rem;color:var(--muted);">Bug / Console / Localhost Notes</label>
+          <textarea id="qaNotes" style="min-height:70px;" placeholder="Record observed behavior, broken routes, or console notes..."></textarea>
+
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+            <button type="button" class="btn gold" id="buildReportBtn">Build QA Report</button>
+            <button type="button" class="btn ghost" id="copyReportBtn">Copy Report</button>
+            <button type="button" class="btn ghost" id="dlReportBtn">Download .TXT</button>
+          </div>
+
+          <textarea id="reportOutput" readonly placeholder="Evidence-based QA report appears here..."></textarea>
+          <div class="status" id="qaStatus">Ready. Enter localhost target or pick a route chip.</div>
         </div>
-        <textarea id="reportOut" readonly placeholder="Generated QA summary appears here..."></textarea>
-        <div class="note">Note: If localhost blocks iframe embedding, use "Open in New Tab" and log test results here.</div>
-      </div>
 
-      <div class="card">
-        <h2>Live Preview Frame</h2>
-        <div class="frame-wrap">
-          <iframe id="previewFrame" src="about:blank" title="Local Site Preview"></iframe>
+        <div class="card">
+          <h2>
+            <span>Live Viewport Sandbox</span>
+            <span style="font-size:0.78rem;color:var(--muted);" id="vpLabel">100% Width</span>
+          </h2>
+          <div class="routes-bar">
+            <button type="button" class="route-chip" data-path="/">/ (Home)</button>
+            <button type="button" class="route-chip" data-path="/login">/login</button>
+            <button type="button" class="route-chip" data-path="/dashboard">/dashboard</button>
+            <button type="button" class="route-chip" data-path="/admin">/admin</button>
+            <button type="button" class="route-chip" data-path="/contact">/contact</button>
+          </div>
+          <div class="frame-shell">
+            <iframe id="qaFrame" src="about:blank" title="Localhost Preview Frame"></iframe>
+          </div>
         </div>
       </div>
-    </div>
+    </section>
+
+    <!-- TAB 2: EXCEL / CSV -->
+    <section id="excelTab" class="view">
+      <div class="card">
+        <h2>Excel / CSV Auto-Cleaner &amp; Deduplicator</h2>
+        <p class="sub" style="margin-bottom:12px;">Trim extra spaces, strip blank lines, remove duplicate rows, and export clean CSV locally in the browser.</p>
+        <div class="two-col">
+          <div>
+            <label style="font-size:0.8rem;color:var(--muted);">Raw Excel / CSV Input</label>
+            <textarea id="rawCsvInput" style="min-height:220px;">Name, Phone, City
+Saddam Hosen, 01700-000001, Dhaka
+Saddam Hosen, 01700-000001, Dhaka
+  Rahim Uddin ,  01800-000002 , Chattogram  
+
+Karim Ahmed, 01900-000003, Sylhet</textarea>
+            <div style="display:flex;gap:8px;margin-top:10px;">
+              <button type="button" class="btn gold" id="cleanCsvBtn">Clean &amp; Deduplicate</button>
+              <button type="button" class="btn ghost" id="dlCsvBtn">Download Clean CSV</button>
+            </div>
+          </div>
+          <div>
+            <label style="font-size:0.8rem;color:var(--muted);">Cleaned Output (<span id="csvStats">0 rows</span>)</label>
+            <textarea id="cleanCsvOutput" readonly style="min-height:220px;"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 10-POINT REPOSITORY PASSPORT -->
+    <section id="passportTab" class="view">
+      <div class="card">
+        <h2>10-Point Repository Passport (Blueprint Intake Standard)</h2>
+        <p class="sub" style="margin-bottom:12px;">Record verified repository metadata, branch/commit context, stack, risks, and honest status before making changes.</p>
+        <div class="two-col">
+          <div class="box">
+            <label style="font-size:0.78rem;color:var(--muted);">1. Repo Name, URL, Visibility &amp; Default Branch</label>
+            <input id="p1" type="text" value="TRTT-VOYAGE/TheRules · Public · main" style="width:100%;margin-top:4px;margin-bottom:8px;">
+
+            <label style="font-size:0.78rem;color:var(--muted);">2. Purpose, Classification &amp; Owner</label>
+            <input id="p2" type="text" value="Governance & Blueprint Hub · Owner: Abu Taher" style="width:100%;margin-top:4px;margin-bottom:8px;">
+
+            <label style="font-size:0.78rem;color:var(--muted);">3. Current Branch / Commit / PR Context</label>
+            <input id="p3" type="text" value="branch: inspect-current · PR: none" style="width:100%;margin-top:4px;margin-bottom:8px;">
+
+            <label style="font-size:0.78rem;color:var(--muted);">4. Stack, Build/Test Commands &amp; Target</label>
+            <input id="p4" type="text" value="Vanilla HTML/CSS/JS · GitHub Pages" style="width:100%;margin-top:4px;margin-bottom:8px;">
+
+            <label style="font-size:0.78rem;color:var(--muted);">5. Folder Map &amp; Key Entry Points</label>
+            <input id="p5" type="text" value="index.html, docs/archive/README-PRE-PORTAL-2026-12-10.md" style="width:100%;margin-top:4px;">
+          </div>
+          <div class="box">
+            <label style="font-size:0.78rem;color:var(--muted);">6. Dependencies, Licenses, Secrets &amp; External Services</label>
+            <input id="p6" type="text" value="Zero paid APIs · No secrets in client code" style="width:100%;margin-top:4px;margin-bottom:8px;">
+
+            <label style="font-size:0.78rem;color:var(--muted);">7. Issues, Open PRs, CI &amp; Recent Changes</label>
+            <input id="p7" type="text" value="Inspect live repo state before fleet/branch edits" style="width:100%;margin-top:4px;margin-bottom:8px;">
+
+            <label style="font-size:0.78rem;color:var(--muted);">8. Applicable Standards, Design &amp; SOPs</label>
+            <input id="p8" type="text" value="TheRules · Truth Gates · Free-First · Owner Merge" style="width:100%;margin-top:4px;margin-bottom:8px;">
+
+            <label style="font-size:0.78rem;color:var(--muted);">9. Requested Outcome, Acceptance &amp; Out-of-Scope</label>
+            <input id="p9" type="text" value="Localhost QA & CSV demo · No direct main push or deploy" style="width:100%;margin-top:4px;margin-bottom:8px;">
+
+            <label style="font-size:0.78rem;color:var(--muted);">10. Evidence Links, Risks &amp; Status</label>
+            <input id="p10" type="text" value="NOT VERIFIED until live browser/command evidence recorded" style="width:100%;margin-top:4px;">
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:12px;">
+          <button type="button" class="btn gold" id="genPassportBtn">Compile Passport Summary</button>
+          <button type="button" class="btn ghost" id="copyPassportBtn">Copy Passport</button>
+        </div>
+        <textarea id="passportOut" readonly placeholder="Compiled 10-point Repository Passport..."></textarea>
+      </div>
+    </section>
+
+    <!-- TAB 4: BLUEPRINT & TRUTH GATES -->
+    <section id="blueprintTab" class="view">
+      <div class="card">
+        <h2>TRTT Voyage Blueprint &amp; Governance Reference</h2>
+        <div class="three-col" style="margin-bottom:14px;">
+          <div class="box">
+            <strong style="color:var(--gold);">1. Six-Stage GitOps</strong>
+            <p class="sub" style="margin-top:4px;">01 Command → 02 Govern → 03 Build → 04 Verify → 05 PR + Owner Review → 06 Ship + Verify. Owner controls merge &amp; deploy.</p>
+          </div>
+          <div class="box">
+            <strong style="color:var(--cyan);">2. Eight Factory Systems</strong>
+            <p class="sub" style="margin-top:4px;">Repository Passport, Design System, Engineering Standards, GitOps, Quality/Security, SOP Library, Integrations &amp; Evidence Ledger.</p>
+          </div>
+          <div class="box">
+            <strong style="color:var(--green);">3. Honest Execution</strong>
+            <p class="sub" style="margin-top:4px;">Truth before hype; free/no-cost first; protect privacy &amp; secrets; never claim unverified features as live or production-ready.</p>
+          </div>
+        </div>
+
+        <h2 style="margin-top:6px;">Truth &amp; Quality Gates Vocabulary</h2>
+        <table class="gates-table">
+          <thead>
+            <tr><th>Status</th><th>Meaning</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>PASS</strong></td><td>Named check ran and passed with inspectable evidence</td></tr>
+            <tr><td><strong>FAIL</strong></td><td>Check ran and failed; failure is preserved and reported</td></tr>
+            <tr><td><strong>NOT TESTED</strong></td><td>No execution evidence exists</td></tr>
+            <tr><td><strong>NOT VERIFIED</strong></td><td>Evidence is insufficient to confirm the claim</td></tr>
+            <tr><td><strong>TODO</strong></td><td>Work remains unimplemented</td></tr>
+            <tr><td><strong>BLOCKED</strong></td><td>Permission, dependency, environment, or approval prevents progress</td></tr>
+            <tr><td><strong>MERGED / PRODUCTION VERIFIED</strong></td><td>Merge commit recorded or deployed build + critical flow verified</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="gov-foot">
+      <div><strong>WE ARE NOT A USER. WE ARE THE OS!</strong> · RISE FROM ASHES · Abu Taher / TRTT Voyage</div>
+      <div>Truth before hype · Owner reviews &amp; merges all changes</div>
+    </footer>
   </div>
 
   <script>
     (function () {
-      const localUrl = document.getElementById("localUrl");
-      const previewFrame = document.getElementById("previewFrame");
-      const bugNotes = document.getElementById("bugNotes");
-      const reportOut = document.getElementById("reportOut");
+      const I18N = {
+        en: { title: "TRTT VOYAGE · SOVEREIGN AI-OS & QA PORTAL", sub: "Founder: Abu Taher (Diamond King) · Truth Before Hype · Localhost QA, Passport & Automation" },
+        bn: { title: "TRTT VOYAGE · SOVEREIGN AI-OS ও QA পোর্টাল", sub: "ফাউন্ডার: আবু তাহের (Diamond King) · সত্য আগে · লোকালহোস্ট QA, পাসপোর্ট ও অটোমেশন" },
+        it: { title: "TRTT VOYAGE · SOVEREIGN AI-OS & PORTALE QA", sub: "Fondatore: Abu Taher (Diamond King) · Verità prima dell'hype · QA locale e automazione" },
+        ar: { title: "TRTT VOYAGE · بوابة SOVEREIGN AI-OS وفحص الجودة", sub: "المؤسس: أبو طاهر · الحقيقة أولاً · فحص المواقع المحلية والأتمتة" },
+        hi: { title: "TRTT VOYAGE · SOVEREIGN AI-OS और QA पोर्टल", sub: "संस्थापक: अबू ताहेर · लोकलहोस्ट QA, पासपोर्ट और ऑटोमेशन" },
+        es: { title: "TRTT VOYAGE · SOVEREIGN AI-OS Y PORTAL QA", sub: "Fundador: Abu Taher · Verdad antes que hype · QA local y automatización" },
+        fr: { title: "TRTT VOYAGE · PORTAIL SOVEREIGN AI-OS & QA", sub: "Fondateur : Abu Taher · Vérité avant tout · QA local et automatisation" },
+        de: { title: "TRTT VOYAGE · SOVEREIGN AI-OS & QA-PORTAL", sub: "Gründer: Abu Taher · Wahrheit vor Hype · Lokales QA & Automatisierung" },
+        "zh-CN": { title: "TRTT VOYAGE · SOVEREIGN AI-OS 与 QA 门户", sub: "创始人：Abu Taher · 事实优先 · 本地 QA、档案与自动化" },
+        ja: { title: "TRTT VOYAGE · SOVEREIGN AI-OS & QA ポータル", sub: "創設者: Abu Taher · 事実優先 · ローカルQA・パスポート・自動化" }
+      };
 
-      function normalizeUrl(val) {
-        const trimmed = val.trim();
-        if (!trimmed) return "";
-        if (/^https?:\/\//i.test(trimmed)) return trimmed;
-        return "http://" + trimmed;
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".lang-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const lang = btn.getAttribute("data-lang");
+          const dir = btn.getAttribute("data-dir") || "ltr";
+          document.documentElement.lang = lang;
+          document.documentElement.dir = dir;
+          const pack = I18N[lang] || I18N.en;
+          document.getElementById("portalTitle").textContent = pack.title;
+          document.getElementById("portalSub").textContent = pack.sub;
+          document.getElementById("activeLocaleLabel").textContent = "Active: " + lang + " (" + dir.toUpperCase() + ")";
+        });
+      });
+
+      const STORAGE_KEY = "trtt_blueprint_qa_checks_v2";
+      const defaultChecks = [
+        { text: "Page renders on localhost without blank screen / HTTP error", done: false },
+        { text: "Navigation links, routes & interactive controls respond", done: false },
+        { text: "Forms, inputs & validation behave as expected", done: false },
+        { text: "Mobile (390px) & Tablet (768px) layout has no overflow", done: false },
+        { text: "No critical console errors or broken assets observed", done: false }
+      ];
+
+      let checks = defaultChecks;
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) checks = JSON.parse(saved);
+      } catch (e) {}
+
+      const baseUrl = document.getElementById("baseUrl");
+      const qaFrame = document.getElementById("qaFrame");
+      const checklistBox = document.getElementById("checklistBox");
+      const scoreBadge = document.getElementById("scoreBadge");
+      const gateStatusSelect = document.getElementById("gateStatusSelect");
+      const qaNotes = document.getElementById("qaNotes");
+      const reportOutput = document.getElementById("reportOutput");
+      const qaStatus = document.getElementById("qaStatus");
+      const vpLabel = document.getElementById("vpLabel");
+
+      function saveChecks() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(checks)); } catch (e) {}
       }
 
-      document.getElementById("loadBtn").addEventListener("click", function () {
-        const target = normalizeUrl(localUrl.value);
-        if (!target) return;
-        localUrl.value = target;
-        previewFrame.src = target;
+      function normalizeUrl(raw) {
+        const s = raw.trim();
+        if (!s) return "";
+        return /^https?:\/\//i.test(s) ? s : "http://" + s;
+      }
+
+      function updateScore() {
+        const passed = checks.filter((c) => c.done).length;
+        scoreBadge.textContent = passed + "/" + checks.length + " Passed";
+      }
+
+      function renderChecklist() {
+        checklistBox.innerHTML = "";
+        checks.forEach((item, idx) => {
+          const row = document.createElement("div");
+          row.className = "chk-row";
+          row.innerHTML =
+            "<label><input type=\"checkbox\" data-idx=\"" + idx + "\" " + (item.done ? "checked" : "") + "> <span>" + item.text + "</span></label>" +
+            "<button type=\"button\" class=\"del-x\" data-del=\"" + idx + "\" title=\"Remove\">X</button>";
+          checklistBox.appendChild(row);
+        });
+
+        checklistBox.querySelectorAll("input[type='checkbox']").forEach((cb) => {
+          cb.addEventListener("change", function () {
+            const idx = Number(cb.getAttribute("data-idx"));
+            checks[idx].done = cb.checked;
+            saveChecks();
+            updateScore();
+          });
+        });
+
+        checklistBox.querySelectorAll(".del-x").forEach((btn) => {
+          btn.addEventListener("click", function () {
+            const idx = Number(btn.getAttribute("data-del"));
+            checks.splice(idx, 1);
+            saveChecks();
+            renderChecklist();
+          });
+        });
+
+        updateScore();
+      }
+
+      document.getElementById("addCheckBtn").addEventListener("click", function () {
+        const inp = document.getElementById("newCheckInput");
+        const val = inp.value.trim();
+        if (!val) return;
+        checks.push({ text: val, done: false });
+        inp.value = "";
+        saveChecks();
+        renderChecklist();
+        qaStatus.textContent = "Added checklist item.";
       });
 
-      document.getElementById("newTabBtn").addEventListener("click", function () {
-        const target = normalizeUrl(localUrl.value);
-        if (!target) return;
-        window.open(target, "_blank", "noopener");
+      document.getElementById("loadUrlBtn").addEventListener("click", function () {
+        const url = normalizeUrl(baseUrl.value);
+        if (!url) return;
+        baseUrl.value = url;
+        qaFrame.src = url;
+        qaStatus.textContent = "Loaded " + url + " in preview (use Open in New Tab if iframe is blocked).";
       });
 
-      document.getElementById("viewDesktop").addEventListener("click", function () {
-        previewFrame.style.width = "100%";
+      document.getElementById("openTabBtn").addEventListener("click", function () {
+        const url = normalizeUrl(baseUrl.value);
+        if (!url) return;
+        window.open(url, "_blank", "noopener");
+        qaStatus.textContent = "Opened " + url + " in new tab.";
       });
 
-      document.getElementById("viewMobile").addEventListener("click", function () {
-        previewFrame.style.width = "390px";
+      document.querySelectorAll("[data-width]").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          const w = btn.getAttribute("data-width");
+          qaFrame.style.width = w;
+          vpLabel.textContent = w + " Width";
+          qaStatus.textContent = "Viewport switched to " + w + ".";
+        });
       });
 
-      document.getElementById("genReportBtn").addEventListener("click", function () {
-        const target = normalizeUrl(localUrl.value) || "(not specified)";
-        const checked = Array.from(document.querySelectorAll(".qa-item:checked")).map((c) => "[x] " + c.value);
-        const unchecked = Array.from(document.querySelectorAll(".qa-item:not(:checked)")).map((c) => "[ ] " + c.value);
-        const notes = bugNotes.value.trim() || "None";
+      document.querySelectorAll(".route-chip").forEach((chip) => {
+        chip.addEventListener("click", function () {
+          const root = normalizeUrl(baseUrl.value).replace(/\/+$/, "");
+          const full = root + chip.getAttribute("data-path");
+          qaFrame.src = full;
+          qaStatus.textContent = "Previewing route: " + full;
+        });
+      });
 
-        reportOut.value = [
+      document.getElementById("buildReportBtn").addEventListener("click", function () {
+        const target = normalizeUrl(baseUrl.value) || "(not set)";
+        const passed = checks.filter((c) => c.done).map((c) => "[x] " + c.text);
+        const pending = checks.filter((c) => !c.done).map((c) => "[ ] " + c.text);
+        const notes = qaNotes.value.trim() || "None";
+
+        reportOutput.value = [
+          "=== TRTT SOVEREIGN QA REPORT ===",
           "Target: " + target,
-          "Passed:",
-          ...(checked.length ? checked : ["(none marked)"]),
-          "Pending:",
-          ...(unchecked.length ? unchecked : ["(all checked)"]),
-          "Notes: " + notes
+          "Timestamp: " + new Date().toLocaleString(),
+          "Gate Status: " + gateStatusSelect.value,
+          "Checklist Score: " + passed.length + "/" + checks.length + " Passed",
+          "",
+          "PASSED:",
+          ...(passed.length ? passed : ["(none)"]),
+          "",
+          "PENDING:",
+          ...(pending.length ? pending : ["(all checked)"]),
+          "",
+          "NOTES:",
+          notes
         ].join("\n");
+        qaStatus.textContent = "QA report generated (" + gateStatusSelect.value + ").";
       });
 
       document.getElementById("copyReportBtn").addEventListener("click", function () {
-        reportOut.select();
+        reportOutput.select();
+        document.execCommand("copy");
+        qaStatus.textContent = "Copied QA report.";
+      });
+
+      document.getElementById("dlReportBtn").addEventListener("click", function () {
+        if (!reportOutput.value.trim()) document.getElementById("buildReportBtn").click();
+        const blob = new Blob([reportOutput.value + "\n"], { type: "text/plain;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "trtt_qa_report.txt";
+        a.click();
+      });
+
+      // Tabs
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+          document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
+          btn.classList.add("active");
+          document.getElementById(btn.getAttribute("data-tab")).classList.add("active");
+        });
+      });
+
+      // Excel / CSV Cleaner
+      function cleanCsvData() {
+        const raw = document.getElementById("rawCsvInput").value;
+        const lines = raw.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+        const seen = new Set();
+        const cleaned = [];
+        lines.forEach((line) => {
+          const normalized = line.split(",").map((cell) => cell.trim()).join(", ");
+          const key = normalized.toLowerCase();
+          if (!seen.has(key)) {
+            seen.add(key);
+            cleaned.push(normalized);
+          }
+        });
+        document.getElementById("cleanCsvOutput").value = cleaned.join("\n");
+        document.getElementById("csvStats").textContent = cleaned.length + " unique rows (removed " + (lines.length - cleaned.length) + " duplicates)";
+      }
+
+      document.getElementById("cleanCsvBtn").addEventListener("click", cleanCsvData);
+      document.getElementById("dlCsvBtn").addEventListener("click", function () {
+        cleanCsvData();
+        const blob = new Blob([document.getElementById("cleanCsvOutput").value + "\n"], { type: "text/csv;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "cleaned_data.csv";
+        a.click();
+      });
+
+      // 10-Point Passport
+      function compilePassport() {
+        const lines = [
+          "=== 10-POINT REPOSITORY PASSPORT ===",
+          "1. Repo & Branch: " + document.getElementById("p1").value.trim(),
+          "2. Purpose & Owner: " + document.getElementById("p2").value.trim(),
+          "3. Branch / Commit / PR: " + document.getElementById("p3").value.trim(),
+          "4. Stack & Commands: " + document.getElementById("p4").value.trim(),
+          "5. Folder & Entry Points: " + document.getElementById("p5").value.trim(),
+          "6. Deps, License & Secrets: " + document.getElementById("p6").value.trim(),
+          "7. Issues, PRs & CI: " + document.getElementById("p7").value.trim(),
+          "8. Standards & SOPs: " + document.getElementById("p8").value.trim(),
+          "9. Scope & Out-of-Scope: " + document.getElementById("p9").value.trim(),
+          "10. Evidence & Status: " + document.getElementById("p10").value.trim()
+        ];
+        document.getElementById("passportOut").value = lines.join("\n");
+      }
+
+      document.getElementById("genPassportBtn").addEventListener("click", compilePassport);
+      document.getElementById("copyPassportBtn").addEventListener("click", function () {
+        compilePassport();
+        const out = document.getElementById("passportOut");
+        out.select();
         document.execCommand("copy");
       });
+
+      renderChecklist();
+      cleanCsvData();
+      compilePassport();
     })();
   </script>
 </body>
