@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TRTT Voyage — Sovereign AI-OS Blueprint &amp; QA Portal</title>
-  <meta name="description" content="TRTT Voyage Sovereign AI-OS portal: Localhost Website QA Runner, 10-Language Switcher, Repository Passport, Truth Gates, and Excel/CSV Cleaner.">
+  <title>TRTT Voyage — Localhost QA &amp; Sovereign AI-OS Portal</title>
+  <meta name="description" content="TRTT Voyage Sovereign AI-OS portal: Localhost Website QA Runner at top, Viewport Tester, Excel/CSV Cleaner, 10-Point Repo Passport, and Truth Gates.">
   <style>
     :root {
       --bg: #0B1021;
@@ -24,8 +24,8 @@
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", "Noto Sans Arabic", sans-serif;
-      line-height: 1.55;
-      padding: 18px;
+      line-height: 1.5;
+      padding: 14px;
     }
     .wrap { max-width: 1240px; margin: 0 auto; }
     .topbar {
@@ -33,24 +33,24 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       background: var(--panel);
       border: 1px solid var(--border);
       border-top: 3px solid var(--gold);
       border-radius: 12px;
-      padding: 16px 20px;
-      margin-bottom: 14px;
+      padding: 12px 16px;
+      margin-bottom: 12px;
     }
-    .topbar h1 { font-size: 1.35rem; color: var(--gold); }
-    .sub { font-size: 0.84rem; color: var(--muted); }
-    .badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .topbar h1 { font-size: 1.2rem; color: var(--gold); }
+    .sub { font-size: 0.8rem; color: var(--muted); }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; }
     .badge {
       background: #1E293B;
       border: 1px solid var(--amber);
       color: var(--gold);
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 800;
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
     }
     .lang-bar {
@@ -62,18 +62,18 @@
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 9px 14px;
-      margin-bottom: 14px;
-      font-size: 0.82rem;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      font-size: 0.78rem;
     }
-    .lang-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .lang-list { display: flex; flex-wrap: wrap; gap: 5px; }
     .lang-btn {
       background: var(--bg);
       color: var(--muted);
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 3px 8px;
-      font-size: 0.76rem;
+      padding: 3px 7px;
+      font-size: 0.74rem;
       cursor: pointer;
       font-weight: 600;
     }
@@ -86,16 +86,16 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .tab-btn {
       background: var(--panel);
       color: var(--muted);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 9px 14px;
+      padding: 8px 13px;
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       cursor: pointer;
     }
     .tab-btn.active {
@@ -105,15 +105,28 @@
     }
     .view { display: none; }
     .view.active { display: block; }
+    .hero-qa {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--cyan);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .hero-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .hero-head h2 { font-size: 1rem; color: var(--cyan); }
     .control-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 10px;
     }
     input, select, textarea {
       background: var(--bg);
@@ -121,17 +134,17 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 8px 11px;
-      font-size: 0.87rem;
+      font-size: 0.85rem;
     }
-    input.grow { flex: 1; min-width: 230px; }
+    input.grow { flex: 1; min-width: 220px; }
     button.btn {
       background: var(--cyan);
       color: #0B1021;
       border: none;
       border-radius: 8px;
-      padding: 8px 13px;
+      padding: 8px 12px;
       font-weight: 800;
-      font-size: 0.83rem;
+      font-size: 0.8rem;
       cursor: pointer;
     }
     button.btn.gold { background: var(--gold); }
@@ -140,20 +153,61 @@
       color: var(--text);
       border: 1px solid var(--border);
     }
+    .routes-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+    .route-chip {
+      background: var(--card);
+      color: var(--cyan);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+    .route-chip:hover { border-color: var(--gold); color: var(--gold); }
+    .frame-shell {
+      background: #FFFFFF;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid var(--border);
+      min-height: 360px;
+    }
+    iframe {
+      width: 100%;
+      height: 360px;
+      border: none;
+      display: block;
+      margin: 0 auto;
+      transition: width 0.2s ease;
+    }
+    .hint-box {
+      margin-top: 10px;
+      background: var(--bg);
+      border-left: 3px solid var(--gold);
+      border-radius: 6px;
+      padding: 9px 12px;
+      font-size: 0.79rem;
+      color: var(--muted);
+    }
     .grid {
       display: grid;
-      grid-template-columns: 390px 1fr;
+      grid-template-columns: 1fr 1fr;
       gap: 16px;
     }
     .card {
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 16px;
+      padding: 15px;
       margin-bottom: 16px;
     }
     .card h2 {
-      font-size: 1rem;
+      font-size: 0.98rem;
       color: var(--cyan);
       margin-bottom: 10px;
       display: flex;
@@ -164,12 +218,12 @@
     .score-pill {
       background: #172554;
       color: var(--green);
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       padding: 2px 9px;
       border-radius: 999px;
       border: 1px solid var(--green);
     }
-    .chk-list { max-height: 215px; overflow-y: auto; margin-bottom: 10px; }
+    .chk-list { max-height: 200px; overflow-y: auto; margin-bottom: 10px; }
     .chk-row {
       display: flex;
       justify-content: space-between;
@@ -178,9 +232,9 @@
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 7px;
-      padding: 7px 10px;
+      padding: 6px 10px;
       margin-bottom: 6px;
-      font-size: 0.83rem;
+      font-size: 0.82rem;
     }
     .chk-row label { display: flex; align-items: center; gap: 8px; cursor: pointer; flex: 1; }
     .del-x { background: transparent; color: var(--pink); border: none; font-weight: 800; cursor: pointer; }
@@ -188,31 +242,12 @@
     .add-row input { flex: 1; }
     textarea {
       width: 100%;
-      min-height: 115px;
+      min-height: 110px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       margin-top: 6px;
     }
-    .routes-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-    .route-chip {
-      background: var(--card);
-      color: var(--cyan);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 4px 9px;
-      font-size: 0.78rem;
-      cursor: pointer;
-    }
-    .route-chip:hover { border-color: var(--gold); color: var(--gold); }
-    .frame-shell {
-      background: #FFFFFF;
-      border-radius: 8px;
-      overflow: hidden;
-      border: 2px solid var(--border);
-      min-height: 460px;
-    }
-    iframe { width: 100%; height: 460px; border: none; display: block; margin: 0 auto; transition: width 0.2s ease; }
-    .status { font-size: 0.8rem; color: var(--gold); margin-top: 8px; }
+    .status { font-size: 0.79rem; color: var(--gold); margin-top: 8px; }
     .two-col, .three-col { display: grid; gap: 14px; }
     .two-col { grid-template-columns: 1fr 1fr; }
     .three-col { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
@@ -222,31 +257,31 @@
       border-radius: 8px;
       padding: 12px;
     }
-    .gates-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.82rem; }
+    .gates-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.8rem; }
     .gates-table th, .gates-table td { border: 1px solid var(--border); padding: 7px 9px; text-align: left; }
     .gates-table th { background: var(--card); color: var(--gold); }
     footer.gov-foot {
-      margin-top: 22px;
+      margin-top: 18px;
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 14px 18px;
-      font-size: 0.8rem;
+      padding: 12px 16px;
+      font-size: 0.78rem;
       color: var(--muted);
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 10px;
     }
-    @media (max-width: 900px) { .grid, .two-col { grid-template-columns: 1fr; } }
+    @media (max-width: 860px) { .grid, .two-col { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header class="topbar">
       <div>
-        <h1 id="portalTitle">TRTT VOYAGE · SOVEREIGN AI-OS &amp; QA PORTAL</h1>
-        <div class="sub" id="portalSub">Founder: Abu Taher (Diamond King) · Truth Before Hype · Localhost QA, Passport &amp; Automation</div>
+        <h1 id="portalTitle">TRTT VOYAGE · LOCALHOST QA &amp; SOVEREIGN AI-OS</h1>
+        <div class="sub" id="portalSub">Founder: Abu Taher (Diamond King) · Truth Before Hype · Localhost Site Preview First</div>
       </div>
       <div class="badges">
         <span class="badge">PRE-PORTAL BLUEPRINT</span>
@@ -275,21 +310,47 @@
     </div>
 
     <nav class="tabs">
-      <button type="button" class="tab-btn active" data-tab="qaTab">1. Localhost QA Runner</button>
+      <button type="button" class="tab-btn active" data-tab="qaTab">1. Localhost Site &amp; QA</button>
       <button type="button" class="tab-btn" data-tab="excelTab">2. Excel / CSV Cleaner</button>
       <button type="button" class="tab-btn" data-tab="passportTab">3. 10-Point Repo Passport</button>
-      <button type="button" class="tab-btn" data-tab="blueprintTab">4. Blueprint, Truth Gates &amp; Rules</button>
+      <button type="button" class="tab-btn" data-tab="blueprintTab">4. Blueprint &amp; Truth Gates</button>
     </nav>
 
-    <!-- TAB 1: WEBSITE QA -->
+    <!-- TAB 1: LOCALHOST SITE FIRST + CHECKLIST & REPORT -->
     <section id="qaTab" class="view active">
-      <div class="control-bar">
-        <input id="baseUrl" class="grow" type="text" value="http://localhost:3000" placeholder="http://localhost:3000 or http://127.0.0.1:8000">
-        <button type="button" class="btn gold" id="loadUrlBtn">Load Preview</button>
-        <button type="button" class="btn" id="openTabBtn">Open in New Tab</button>
-        <button type="button" class="btn ghost" data-width="100%">Desktop (100%)</button>
-        <button type="button" class="btn ghost" data-width="768px">Tablet (768px)</button>
-        <button type="button" class="btn ghost" data-width="390px">Mobile (390px)</button>
+      <div class="hero-qa">
+        <div class="hero-head">
+          <h2>Localhost Website Live Preview (<span id="vpLabel">100% Width</span>)</h2>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn ghost" data-width="100%">Desktop (100%)</button>
+            <button type="button" class="btn ghost" data-width="768px">Tablet (768px)</button>
+            <button type="button" class="btn ghost" data-width="390px">Mobile (390px)</button>
+          </div>
+        </div>
+
+        <div class="control-bar">
+          <input id="baseUrl" class="grow" type="text" value="http://localhost:3000" placeholder="Enter local URL: http://localhost:3000, http://127.0.0.1:8000, http://localhost/app">
+          <button type="button" class="btn gold" id="loadUrlBtn">Load Local Site</button>
+          <button type="button" class="btn" id="openTabBtn">Open in New Tab</button>
+          <button type="button" class="btn ghost" id="demoSampleBtn">Test Sample Page</button>
+        </div>
+
+        <div class="routes-bar">
+          <span class="sub">Quick Routes:</span>
+          <button type="button" class="route-chip" data-path="/">/ (Home)</button>
+          <button type="button" class="route-chip" data-path="/login">/login</button>
+          <button type="button" class="route-chip" data-path="/dashboard">/dashboard</button>
+          <button type="button" class="route-chip" data-path="/admin">/admin</button>
+          <button type="button" class="route-chip" data-path="/contact">/contact</button>
+        </div>
+
+        <div class="frame-shell">
+          <iframe id="qaFrame" src="about:blank" title="Saddam Localhost Preview"></iframe>
+        </div>
+
+        <div class="hint-box" id="frameHint">
+          <strong>Localhost Tip:</strong> If your local server is running on your computer (e.g., <code>localhost:3000</code>, <code>localhost:8080</code>, or XAMPP <code>localhost/site</code>) and Chrome on <code>https://...github.io</code> blocks embedding <code>http://localhost</code> inside an iframe, click <strong>Open in New Tab</strong> to view the live local page directly and mark checks below.
+        </div>
       </div>
 
       <div class="grid">
@@ -318,32 +379,17 @@
 
           <label style="font-size:0.8rem;color:var(--muted);">Bug / Console / Localhost Notes</label>
           <textarea id="qaNotes" style="min-height:70px;" placeholder="Record observed behavior, broken routes, or console notes..."></textarea>
+        </div>
 
-          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+        <div class="card">
+          <h2><span>QA Audit Report Output</span></h2>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
             <button type="button" class="btn gold" id="buildReportBtn">Build QA Report</button>
             <button type="button" class="btn ghost" id="copyReportBtn">Copy Report</button>
             <button type="button" class="btn ghost" id="dlReportBtn">Download .TXT</button>
           </div>
-
-          <textarea id="reportOutput" readonly placeholder="Evidence-based QA report appears here..."></textarea>
-          <div class="status" id="qaStatus">Ready. Enter localhost target or pick a route chip.</div>
-        </div>
-
-        <div class="card">
-          <h2>
-            <span>Live Viewport Sandbox</span>
-            <span style="font-size:0.78rem;color:var(--muted);" id="vpLabel">100% Width</span>
-          </h2>
-          <div class="routes-bar">
-            <button type="button" class="route-chip" data-path="/">/ (Home)</button>
-            <button type="button" class="route-chip" data-path="/login">/login</button>
-            <button type="button" class="route-chip" data-path="/dashboard">/dashboard</button>
-            <button type="button" class="route-chip" data-path="/admin">/admin</button>
-            <button type="button" class="route-chip" data-path="/contact">/contact</button>
-          </div>
-          <div class="frame-shell">
-            <iframe id="qaFrame" src="about:blank" title="Localhost Preview Frame"></iframe>
-          </div>
+          <textarea id="reportOutput" style="min-height:215px;" readonly placeholder="Click 'Build QA Report' to generate timestamped report..."></textarea>
+          <div class="status" id="qaStatus">Ready. Enter localhost URL above and click Load Local Site.</div>
         </div>
       </div>
     </section>
@@ -383,35 +429,35 @@ Karim Ahmed, 01900-000003, Sylhet</textarea>
         <div class="two-col">
           <div class="box">
             <label style="font-size:0.78rem;color:var(--muted);">1. Repo Name, URL, Visibility &amp; Default Branch</label>
-            <input id="p1" type="text" value="TRTT-VOYAGE/TheRules · Public · main" style="width:100%;margin-top:4px;margin-bottom:8px;">
+            <input id="p1" type="text" value="TRTT-VOYAGE/GitHub-SEO-Spider-Web- · Public · main" style="width:100%;margin-top:4px;margin-bottom:8px;">
 
             <label style="font-size:0.78rem;color:var(--muted);">2. Purpose, Classification &amp; Owner</label>
-            <input id="p2" type="text" value="Governance & Blueprint Hub · Owner: Abu Taher" style="width:100%;margin-top:4px;margin-bottom:8px;">
+            <input id="p2" type="text" value="Localhost QA & SEO Spider Portal · Owner: Abu Taher" style="width:100%;margin-top:4px;margin-bottom:8px;">
 
             <label style="font-size:0.78rem;color:var(--muted);">3. Current Branch / Commit / PR Context</label>
-            <input id="p3" type="text" value="branch: inspect-current · PR: none" style="width:100%;margin-top:4px;margin-bottom:8px;">
+            <input id="p3" type="text" value="branch: main · live GitHub Pages" style="width:100%;margin-top:4px;margin-bottom:8px;">
 
             <label style="font-size:0.78rem;color:var(--muted);">4. Stack, Build/Test Commands &amp; Target</label>
             <input id="p4" type="text" value="Vanilla HTML/CSS/JS · GitHub Pages" style="width:100%;margin-top:4px;margin-bottom:8px;">
 
             <label style="font-size:0.78rem;color:var(--muted);">5. Folder Map &amp; Key Entry Points</label>
-            <input id="p5" type="text" value="index.html, docs/archive/README-PRE-PORTAL-2026-12-10.md" style="width:100%;margin-top:4px;">
+            <input id="p5" type="text" value="index.html, local_site_qa_demo.html, README.md" style="width:100%;margin-top:4px;">
           </div>
           <div class="box">
             <label style="font-size:0.78rem;color:var(--muted);">6. Dependencies, Licenses, Secrets &amp; External Services</label>
             <input id="p6" type="text" value="Zero paid APIs · No secrets in client code" style="width:100%;margin-top:4px;margin-bottom:8px;">
 
             <label style="font-size:0.78rem;color:var(--muted);">7. Issues, Open PRs, CI &amp; Recent Changes</label>
-            <input id="p7" type="text" value="Inspect live repo state before fleet/branch edits" style="width:100%;margin-top:4px;margin-bottom:8px;">
+            <input id="p7" type="text" value="Localhost frame moved to top of QA tab" style="width:100%;margin-top:4px;margin-bottom:8px;">
 
             <label style="font-size:0.78rem;color:var(--muted);">8. Applicable Standards, Design &amp; SOPs</label>
             <input id="p8" type="text" value="TheRules · Truth Gates · Free-First · Owner Merge" style="width:100%;margin-top:4px;margin-bottom:8px;">
 
             <label style="font-size:0.78rem;color:var(--muted);">9. Requested Outcome, Acceptance &amp; Out-of-Scope</label>
-            <input id="p9" type="text" value="Localhost QA & CSV demo · No direct main push or deploy" style="width:100%;margin-top:4px;margin-bottom:8px;">
+            <input id="p9" type="text" value="Top-placed localhost QA & CSV cleaner · Owner approves merge" style="width:100%;margin-top:4px;margin-bottom:8px;">
 
             <label style="font-size:0.78rem;color:var(--muted);">10. Evidence Links, Risks &amp; Status</label>
-            <input id="p10" type="text" value="NOT VERIFIED until live browser/command evidence recorded" style="width:100%;margin-top:4px;">
+            <input id="p10" type="text" value="NOT VERIFIED on target localhost until tested on host machine" style="width:100%;margin-top:4px;">
           </div>
         </div>
         <div style="display:flex;gap:8px;margin-top:12px;">
@@ -468,16 +514,16 @@ Karim Ahmed, 01900-000003, Sylhet</textarea>
   <script>
     (function () {
       const I18N = {
-        en: { title: "TRTT VOYAGE · SOVEREIGN AI-OS & QA PORTAL", sub: "Founder: Abu Taher (Diamond King) · Truth Before Hype · Localhost QA, Passport & Automation" },
-        bn: { title: "TRTT VOYAGE · SOVEREIGN AI-OS ও QA পোর্টাল", sub: "ফাউন্ডার: আবু তাহের (Diamond King) · সত্য আগে · লোকালহোস্ট QA, পাসপোর্ট ও অটোমেশন" },
-        it: { title: "TRTT VOYAGE · SOVEREIGN AI-OS & PORTALE QA", sub: "Fondatore: Abu Taher (Diamond King) · Verità prima dell'hype · QA locale e automazione" },
-        ar: { title: "TRTT VOYAGE · بوابة SOVEREIGN AI-OS وفحص الجودة", sub: "المؤسس: أبو طاهر · الحقيقة أولاً · فحص المواقع المحلية والأتمتة" },
-        hi: { title: "TRTT VOYAGE · SOVEREIGN AI-OS और QA पोर्टल", sub: "संस्थापक: अबू ताहेर · लोकलहोस्ट QA, पासपोर्ट और ऑटोमेशन" },
-        es: { title: "TRTT VOYAGE · SOVEREIGN AI-OS Y PORTAL QA", sub: "Fundador: Abu Taher · Verdad antes que hype · QA local y automatización" },
-        fr: { title: "TRTT VOYAGE · PORTAIL SOVEREIGN AI-OS & QA", sub: "Fondateur : Abu Taher · Vérité avant tout · QA local et automatisation" },
-        de: { title: "TRTT VOYAGE · SOVEREIGN AI-OS & QA-PORTAL", sub: "Gründer: Abu Taher · Wahrheit vor Hype · Lokales QA & Automatisierung" },
-        "zh-CN": { title: "TRTT VOYAGE · SOVEREIGN AI-OS 与 QA 门户", sub: "创始人：Abu Taher · 事实优先 · 本地 QA、档案与自动化" },
-        ja: { title: "TRTT VOYAGE · SOVEREIGN AI-OS & QA ポータル", sub: "創設者: Abu Taher · 事実優先 · ローカルQA・パスポート・自動化" }
+        en: { title: "TRTT VOYAGE · LOCALHOST QA & SOVEREIGN AI-OS", sub: "Founder: Abu Taher (Diamond King) · Truth Before Hype · Localhost Site Preview First" },
+        bn: { title: "TRTT VOYAGE · লোকালহোস্ট QA ও SOVEREIGN AI-OS", sub: "ফাউন্ডার: আবু তাহের (Diamond King) · সত্য আগে · লোকাল সাইট প্রিভিউ সবার ওপরে" },
+        it: { title: "TRTT VOYAGE · QA LOCALE & SOVEREIGN AI-OS", sub: "Fondatore: Abu Taher (Diamond King) · Verità prima dell'hype · Anteprima locale in alto" },
+        ar: { title: "TRTT VOYAGE · فحص المواقع المحلية و SOVEREIGN AI-OS", sub: "المؤسس: أبو طاهر · الحقيقة أولاً · معاينة الموقع المحلي أولاً" },
+        hi: { title: "TRTT VOYAGE · लोकलहोस्ट QA और SOVEREIGN AI-OS", sub: "संस्थापक: अबू ताहेर · लोकल साइट प्रीव्यू सबसे ऊपर" },
+        es: { title: "TRTT VOYAGE · QA LOCAL Y SOVEREIGN AI-OS", sub: "Fundador: Abu Taher · Verdad antes que hype · Vista previa local arriba" },
+        fr: { title: "TRTT VOYAGE · QA LOCAL & SOVEREIGN AI-OS", sub: "Fondateur : Abu Taher · Vérité avant tout · Aperçu local en haut" },
+        de: { title: "TRTT VOYAGE · LOKALES QA & SOVEREIGN AI-OS", sub: "Gründer: Abu Taher · Wahrheit vor Hype · Lokale Vorschau oben" },
+        "zh-CN": { title: "TRTT VOYAGE · 本地 QA 与 SOVEREIGN AI-OS", sub: "创始人：Abu Taher · 本地站点预览置顶" },
+        ja: { title: "TRTT VOYAGE · ローカルQA & SOVEREIGN AI-OS", sub: "創設者: Abu Taher · ローカルサイトプレビューを上部に表示" }
       };
 
       document.querySelectorAll(".lang-btn").forEach((btn) => {
@@ -495,12 +541,12 @@ Karim Ahmed, 01900-000003, Sylhet</textarea>
         });
       });
 
-      const STORAGE_KEY = "trtt_blueprint_qa_checks_v2";
+      const STORAGE_KEY = "trtt_top_qa_checks_v3";
       const defaultChecks = [
-        { text: "Page renders on localhost without blank screen / HTTP error", done: false },
-        { text: "Navigation links, routes & interactive controls respond", done: false },
+        { text: "Local site opens & renders without blank screen / HTTP error", done: false },
+        { text: "Navigation links, routes & interactive buttons work", done: false },
         { text: "Forms, inputs & validation behave as expected", done: false },
-        { text: "Mobile (390px) & Tablet (768px) layout has no overflow", done: false },
+        { text: "Desktop, Tablet (768px) & Mobile (390px) layout has no overflow", done: false },
         { text: "No critical console errors or broken assets observed", done: false }
       ];
 
@@ -582,15 +628,23 @@ Karim Ahmed, 01900-000003, Sylhet</textarea>
         const url = normalizeUrl(baseUrl.value);
         if (!url) return;
         baseUrl.value = url;
+        qaFrame.removeAttribute("srcdoc");
         qaFrame.src = url;
-        qaStatus.textContent = "Loaded " + url + " in preview (use Open in New Tab if iframe is blocked).";
+        qaStatus.textContent = "Loading " + url + "... If iframe stays blank due to HTTPS->HTTP policy, click Open in New Tab.";
       });
 
       document.getElementById("openTabBtn").addEventListener("click", function () {
         const url = normalizeUrl(baseUrl.value);
         if (!url) return;
         window.open(url, "_blank", "noopener");
-        qaStatus.textContent = "Opened " + url + " in new tab.";
+        qaStatus.textContent = "Opened " + url + " in a new tab.";
+      });
+
+      document.getElementById("demoSampleBtn").addEventListener("click", function () {
+        const sampleHtml = "<!DOCTYPE html><html><body style='font-family:sans-serif;padding:24px;background:#f8fafc;color:#0f172a'><h2>Sample Local App Preview</h2><p>Viewport & layout check working inside frame.</p><button onclick=\"this.innerText='Clicked!'\">Test Button</button></body></html>";
+        qaFrame.src = "about:blank";
+        qaFrame.srcdoc = sampleHtml;
+        qaStatus.textContent = "Loaded built-in sample preview to verify frame & button responsiveness.";
       });
 
       document.querySelectorAll("[data-width]").forEach((btn) => {
@@ -598,7 +652,7 @@ Karim Ahmed, 01900-000003, Sylhet</textarea>
           const w = btn.getAttribute("data-width");
           qaFrame.style.width = w;
           vpLabel.textContent = w + " Width";
-          qaStatus.textContent = "Viewport switched to " + w + ".";
+          qaStatus.textContent = "Viewport set to " + w + ".";
         });
       });
 
@@ -606,8 +660,9 @@ Karim Ahmed, 01900-000003, Sylhet</textarea>
         chip.addEventListener("click", function () {
           const root = normalizeUrl(baseUrl.value).replace(/\/+$/, "");
           const full = root + chip.getAttribute("data-path");
+          qaFrame.removeAttribute("srcdoc");
           qaFrame.src = full;
-          qaStatus.textContent = "Previewing route: " + full;
+          qaStatus.textContent = "Testing route: " + full;
         });
       });
 
@@ -651,7 +706,6 @@ Karim Ahmed, 01900-000003, Sylhet</textarea>
         a.click();
       });
 
-      // Tabs
       document.querySelectorAll(".tab-btn").forEach((btn) => {
         btn.addEventListener("click", function () {
           document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
@@ -661,7 +715,6 @@ Karim Ahmed, 01900-000003, Sylhet</textarea>
         });
       });
 
-      // Excel / CSV Cleaner
       function cleanCsvData() {
         const raw = document.getElementById("rawCsvInput").value;
         const lines = raw.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
@@ -689,7 +742,6 @@ Karim Ahmed, 01900-000003, Sylhet</textarea>
         a.click();
       });
 
-      // 10-Point Passport
       function compilePassport() {
         const lines = [
           "=== 10-POINT REPOSITORY PASSPORT ===",
