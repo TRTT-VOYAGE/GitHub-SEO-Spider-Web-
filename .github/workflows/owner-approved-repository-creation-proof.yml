@@ -1,0 +1,60 @@
+name: Owner-approved repository creation proof
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: owner-approved-repository-creation-proof
+  cancel-in-progress: false
+
+jobs:
+  create-one-proof-repository:
+    name: Create one public proof repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Confirm the repository-creation secret is available
+        env:
+          GH_TOKEN: ${{ secrets.TRTT_GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "${GH_TOKEN:-}" ]]; then
+            echo "::error::TRTT_GITHUB_TOKEN is missing or unavailable to this workflow."
+            exit 1
+          fi
+          echo "PASS: TRTT_GITHUB_TOKEN is present. Its value is not displayed."
+
+      - name: Create exactly one named proof repository
+        env:
+          GH_TOKEN: ${{ secrets.TRTT_GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo_name="TRTT-ASHEN-TOKEN-PROOF"
+          api_path="/repos/TRTT-VOYAGE/${repo_name}"
+
+          if gh api "${api_path}" >/dev/null 2>&1; then
+            echo "::error::${api_path} already exists. No repository was created."
+            exit 1
+          fi
+
+          created_url="$(
+            gh api --method POST "/orgs/TRTT-VOYAGE/repos" \
+              -F name="${repo_name}" \
+              -F description="Owner-authorized proof that TRTT_GITHUB_TOKEN can create a TRTT-VOYAGE repository." \
+              -F private=false \
+              -F has_issues=false \
+              -F has_projects=false \
+              -F has_wiki=false \
+              --jq '.html_url'
+          )"
+
+          if [[ -z "${created_url}" ]]; then
+            echo "::error::GitHub did not return the new repository URL."
+            exit 1
+          fi
+
+          echo "PASS: Created exactly one repository: ${created_url}"
