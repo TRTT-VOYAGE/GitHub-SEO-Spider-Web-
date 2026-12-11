@@ -1,0 +1,139 @@
+name: Owner-approved creation of 12 curated TRTT repositories
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/create-12-curated-trtt-repositories.yml"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: create-12-curated-trtt-repositories
+  cancel-in-progress: false
+
+jobs:
+  create-curated-repositories:
+    name: Create the fixed allowlist of 12 public repositories
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Verify the owner token without exposing it
+        env:
+          GH_TOKEN: \${{ secrets.TRTT_GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "\${GH_TOKEN:-}" ]]; then
+            echo "::error::TRTT_GITHUB_TOKEN is missing or unavailable."
+            exit 1
+          fi
+          actual_owner="$(gh api /user --jq '.login')"
+          if [[ "$actual_owner" != "TRTT-VOYAGE" ]]; then
+            echo "::error::Token account mismatch. Expected TRTT-VOYAGE; received $actual_owner."
+            exit 1
+          fi
+          echo "PASS: Token identity verified as TRTT-VOYAGE. Token value was not displayed."
+
+      - name: Create exactly the 12 approved public workspaces
+        env:
+          GH_TOKEN: \${{ secrets.TRTT_GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          owner="TRTT-VOYAGE"
+          created=0
+          already_present=0
+
+          while IFS='|' read -r repo_name description upstream license; do
+            [[ -z "$repo_name" ]] && continue
+
+            if [[ ! "$repo_name" =~ ^trtt-[a-z0-9-]+$ ]]; then
+              echo "::error::Rejected repository name outside the fixed TRTT allowlist: $repo_name"
+              exit 1
+            fi
+
+            if existing="$(gh api "/repos/$owner/$repo_name" 2>/dev/null)"; then
+              existing_owner="$(printf '%s' "$existing" | jq -r '.owner.login')"
+              existing_private="$(printf '%s' "$existing" | jq -r '.private')"
+              if [[ "$existing_owner" != "$owner" || "$existing_private" != "false" ]]; then
+                echo "::error::Existing repository $owner/$repo_name is not the expected public owner repository. No changes made to it."
+                exit 1
+              fi
+              echo "SKIP: $owner/$repo_name already exists and is public."
+              already_present=$((already_present + 1))
+              continue
+            fi
+
+            gh api --method POST /user/repos \
+              -f name="$repo_name" \
+              -f description="$description" \
+              -F private=false \
+              -F auto_init=true \
+              -F has_issues=true \
+              -F has_projects=false \
+              -F has_wiki=false \
+              -F has_discussions=false >/dev/null
+
+            repo_json="$(gh api "/repos/$owner/$repo_name")"
+            repo_url="$(printf '%s' "$repo_json" | jq -r '.html_url')"
+            readme_sha="$(gh api "/repos/$owner/$repo_name/contents/README.md" --jq '.sha')"
+
+            readme="$(cat <<EOF
+          # $repo_name
+
+          **TRTT Voyage repository workspace**
+
+          $description
+
+          ## Upstream project
+          - Source: $upstream
+          - Upstream license reported during the selection audit: $license
+
+          ## Provenance and implementation status
+          This is a newly created TRTT Voyage repository workspace. The upstream source code has **NOT BEEN IMPORTED**. No claim is made that this repository is an official upstream project or a completed derivative.
+
+          Before importing or modifying upstream code, review the source repository's current license, notices, attribution requirements, trademarks, dependencies, security posture, and contribution terms. Preserve required copyright and license notices.
+
+          **Status:** Repository created; source import and independent implementation verification pending.
+          **Owner:** TRTT-VOYAGE
+          EOF
+          )"
+            encoded_readme="$(printf '%s' "$readme" | base64 -w0)"
+            gh api --method PUT "/repos/$owner/$repo_name/contents/README.md" \
+              -f message="docs: initialize TRTT repository workspace" \
+              -f content="$encoded_readme" \
+              -f sha="$readme_sha" >/dev/null
+
+            verified="$(gh api "/repos/$owner/$repo_name")"
+            verified_owner="$(printf '%s' "$verified" | jq -r '.owner.login')"
+            verified_private="$(printf '%s' "$verified" | jq -r '.private')"
+            if [[ "$verified_owner" != "$owner" || "$verified_private" != "false" ]]; then
+              echo "::error::Post-creation verification failed for $owner/$repo_name."
+              exit 1
+            fi
+
+            echo "CREATED: $repo_url"
+            created=$((created + 1))
+          done <<'REPOSITORIES'
+          trtt-local-ai-model-runner|TRTT workspace for running local and self-hosted AI models.|https://github.com/ollama/ollama|MIT
+          trtt-ai-model-framework|TRTT workspace for transformer-based machine-learning models.|https://github.com/huggingface/transformers|Apache-2.0
+          trtt-ai-web-crawler-data-extractor|TRTT workspace for web crawling and structured data extraction.|https://github.com/firecrawl/firecrawl|AGPL-3.0
+          trtt-nextjs-web-application-framework|TRTT workspace for React and Next.js web application development.|https://github.com/vercel/next.js|MIT
+          trtt-python-django-backend-framework|TRTT workspace for Python and Django backend development.|https://github.com/django/django|BSD-3-Clause
+          trtt-tailwind-css-design-framework|TRTT workspace for utility-first responsive CSS design.|https://github.com/tailwindlabs/tailwindcss|MIT
+          trtt-react-ui-component-library|TRTT workspace for React UI components and design systems.|https://github.com/ant-design/ant-design|MIT
+          trtt-text-to-diagram-flowchart-engine|TRTT workspace for text-based diagrams and flowcharts.|https://github.com/mermaid-js/mermaid|MIT
+          trtt-bootstrap-responsive-web-framework|TRTT workspace for responsive mobile-first web interfaces.|https://github.com/twbs/bootstrap|MIT
+          trtt-free-programming-learning-platform|TRTT workspace for programming education and learning resources.|https://github.com/freeCodeCamp/freeCodeCamp|BSD-3-Clause
+          trtt-free-api-directory|TRTT workspace for discovering public APIs and developer resources.|https://github.com/public-apis/public-apis|MIT
+          trtt-free-programming-books-library|TRTT workspace for an attributed directory of free programming books.|https://github.com/EbookFoundation/free-programming-books|CC-BY-4.0
+          REPOSITORIES
+
+          if [[ "$created" -ne 12 && "$already_present" -ne 12 ]]; then
+            echo "NOTICE: Created $created new repositories; $already_present already existed. Total approved names checked: $((created + already_present))."
+          else
+            echo "PASS: All 12 approved repository names are present or were created."
+          fi
