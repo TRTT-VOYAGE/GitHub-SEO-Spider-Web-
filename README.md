@@ -31,3 +31,9 @@ Google Spider comes here, gets trapped, and takes me to the top.
 Read the [Owner & Assistant Collaboration Memory](docs/OWNER-AND-ASSISTANT-MEMORY.md) for the Owner's authority, assistant identity preferences, respectful collaboration standard, evidence-based GitHub workflow and SEO Spider safety boundaries.
 
 TheRules remains the canonical constitution. This project memory is a concise repository-scoped reference, not a model-training mechanism or proof of implemented functionality.
+
+---
+
+## Copyright — 2027
+
+© 2027 TRTT VOYAGE. All rights reserved for original TRTT Voyage materials in this repository. Third-party materials remain subject to their respective copyrights, licences, and attribution requirements.
