@@ -22,7 +22,7 @@ jobs:
     steps:
       - name: Verify the owner token without exposing it
         env:
-          GH_TOKEN: \${{ secrets.TRTT_GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.TRTT_GITHUB_TOKEN }}
         shell: bash
         run: |
           set -euo pipefail
@@ -39,7 +39,7 @@ jobs:
 
       - name: Create exactly the 12 approved public workspaces
         env:
-          GH_TOKEN: \${{ secrets.TRTT_GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.TRTT_GITHUB_TOKEN }}
         shell: bash
         run: |
           set -euo pipefail
