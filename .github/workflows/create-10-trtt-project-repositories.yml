@@ -1,0 +1,142 @@
+name: Owner-approved creation of 10 TRTT project repositories
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/create-10-trtt-project-repositories.yml"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: create-10-trtt-project-repositories
+  cancel-in-progress: false
+
+jobs:
+  create-project-repositories:
+    name: Create the fixed allowlist of 10 public TRTT project repositories
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Verify the owner token
+        env:
+          GH_TOKEN: ${{ secrets.TRTT_GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          actual_owner="$(gh api /user --jq '.login')"
+          if [[ "$actual_owner" != "TRTT-VOYAGE" ]]; then
+            echo "::error::Token account mismatch. Expected TRTT-VOYAGE; received $actual_owner."
+            exit 1
+          fi
+          echo "PASS: Token identity verified as TRTT-VOYAGE. Token value was not displayed."
+
+      - name: Create exactly the 10 approved public project workspaces
+        env:
+          GH_TOKEN: ${{ secrets.TRTT_GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          owner="TRTT-VOYAGE"
+          created=0
+          already_present=0
+
+          while IFS='|' read -r repo_name description purpose related search_terms; do
+            [[ -z "$repo_name" ]] && continue
+
+            if [[ ! "$repo_name" =~ ^trtt-[a-z0-9-]+$ ]]; then
+              echo "::error::Rejected repository name outside the fixed TRTT allowlist: $repo_name"
+              exit 1
+            fi
+
+            if existing="$(gh api "/repos/$owner/$repo_name" 2>/dev/null)"; then
+              existing_owner="$(printf '%s' "$existing" | jq -r '.owner.login')"
+              existing_private="$(printf '%s' "$existing" | jq -r '.private')"
+              if [[ "$existing_owner" != "$owner" || "$existing_private" != "false" ]]; then
+                echo "::error::Existing repository $owner/$repo_name is not the expected public owner repository. No changes made to it."
+                exit 1
+              fi
+              echo "SKIP: $owner/$repo_name already exists and is public."
+              already_present=$((already_present + 1))
+              continue
+            fi
+
+            gh api --method POST /user/repos \
+              -f name="$repo_name" \
+              -f description="$description" \
+              -F private=false \
+              -F auto_init=true \
+              -F has_issues=true \
+              -F has_projects=false \
+              -F has_wiki=false \
+              -F has_discussions=false >/dev/null
+
+            readme="$(cat <<EOF
+          # $repo_name
+
+          **TRTT Voyage · Original Project Workspace**
+
+          ## Purpose
+          $description
+
+          ## Project role
+          $purpose
+
+          ## GitHub and TRTT ecosystem
+          - **TRTT Voyage GitHub:** https://github.com/TRTT-VOYAGE
+          - **Master Spider Web directory:** https://github.com/TRTT-VOYAGE/GitHub-SEO-Spider-Web-
+          - **Governance and engineering rules:** https://github.com/TRTT-VOYAGE/TheRules
+          - **Related TRTT projects:** $related
+
+          ## Search and discovery
+          $search_terms
+
+          This repository uses a descriptive project name and plain-language documentation to help people understand its purpose. A repository name or README does not guarantee Google indexing, ranking, traffic, or search visibility. Search discovery depends on useful, crawlable, original content and Google's systems.
+
+          ## Implementation status
+          **Status:** Repository workspace created. Product code, integrations, tests, security review, deployment, and production readiness are **NOT IMPLEMENTED / NOT VERIFIED** until supported by later commits and evidence.
+
+          This is an original TRTT Voyage project workspace, not an official upstream project. No third-party source code has been imported. Any future dependency or code reuse must be reviewed for license compatibility, attribution, security, and notices before use.
+
+          **Owner:** TRTT-VOYAGE
+          **Copyright:** © 2027 TRTT VOYAGE. Third-party materials, if later added, remain subject to their own terms.
+          EOF
+          )"
+            encoded_readme="$(printf '%s' "$readme" | base64 -w0)"
+            readme_sha="$(gh api "/repos/$owner/$repo_name/contents/README.md" --jq '.sha')"
+            gh api --method PUT "/repos/$owner/$repo_name/contents/README.md" \
+              -f message="docs: initialize TRTT project workspace" \
+              -f content="$encoded_readme" \
+              -f sha="$readme_sha" >/dev/null
+
+            verified="$(gh api "/repos/$owner/$repo_name")"
+            verified_owner="$(printf '%s' "$verified" | jq -r '.owner.login')"
+            verified_private="$(printf '%s' "$verified" | jq -r '.private')"
+            if [[ "$verified_owner" != "$owner" || "$verified_private" != "false" ]]; then
+              echo "::error::Post-creation verification failed for $owner/$repo_name."
+              exit 1
+            fi
+
+            echo "CREATED: https://github.com/$owner/$repo_name"
+            created=$((created + 1))
+          done <<'REPOSITORIES'
+          trtt-seo-technical-audit-engine|TRTT technical SEO audit engine for authorized websites.|Crawl permitted sites and report indexability, canonical, metadata, broken links, performance signals, and actionable technical SEO findings.|GitHub-SEO-Spider-Web-; trtt-ai-web-crawler-data-extractor; trtt-local-ai-model-runner|technical SEO audit, website SEO checker, crawl audit, canonical and metadata validation
+          trtt-google-search-console-insights|TRTT Google Search Console analytics and search performance workspace.|Import authorized Search Console exports or approved API data and explain clicks, impressions, CTR, queries, pages, and trends.|TRTTVOYAGE; GitHub-SEO-Spider-Web-|Google Search Console analytics, search performance report, query and page insights
+          trtt-website-sitemap-robots-manager|TRTT sitemap XML and robots.txt validation and management tools.|Generate and validate crawlable XML sitemaps and robots.txt rules for websites under Owner authorization.|GitHub-SEO-Spider-Web-; trtt-ai-web-crawler-data-extractor|XML sitemap generator, robots.txt validator, website crawl directives
+          trtt-schema-markup-generator|TRTT structured data and Schema.org markup toolkit.|Create and validate accurate JSON-LD for relevant pages without inventing reviews, ratings, products, or business facts.|TRTT-Voyage-Publishing-Website; GitHub-SEO-Spider-Web-|Schema.org generator, JSON-LD structured data, website schema validator
+          trtt-headless-content-publishing-pipeline|TRTT headless content publishing and editorial automation pipeline.|Prepare reusable content workflows from approved sources to reviewable publishing outputs with human approval gates.|TRTT-Voyage-Publishing-Website; TRTTVOYAGE; DR-DK-SOVEREIGN-AI-OS|headless CMS publishing, content automation pipeline, editorial workflow
+          trtt-blogger-publishing-automation|TRTT Blogger publishing integration and content management automation.|Build safe Blogger API workflows for drafts, metadata, labels, images, and Owner-approved publishing.|TRTTVOYAGE; TRTT-Voyage-Publishing-Website|Blogger API automation, Blogger publishing tool, blog content workflow
+          trtt-travel-affiliate-link-manager|TRTT travel affiliate link governance and performance tracking.|Organize approved travel affiliate links, destination references, disclosures, and click reporting with transparent user-facing disclosures.|TRTTVOYAGE; TRTT-Voyage-Publishing-Website|travel affiliate link manager, travel monetization analytics, affiliate disclosure workflow
+          trtt-erp-crm-business-platform|TRTT modular ERP and CRM business management platform.|Plan modular customer, sales, inventory, invoicing, and business workflow capabilities with privacy and access controls.|DR-DK-SAAS-NEW; DR-DK-SOVEREIGN-AI-OS|ERP CRM platform, small business CRM, business management software
+          trtt-telegram-bot-miniapp-platform|TRTT Telegram bot and Mini App integration platform.|Develop consent-based Telegram bot and Mini App workflows for news, support, translation, and approved account experiences.|DR-DK-SOVEREIGN-AI-OS; TRTTVOYAGE|Telegram bot platform, Telegram Mini App, Telegram automation
+          trtt-github-gitops-pr-governance|TRTT GitHub Actions GitOps and pull request governance automation.|Build evidence-first repository workflows for checks, release gates, PR readiness, audit trails, and human Owner approval.|GitHub-SEO-Spider-Web-; DR-DK-SOVEREIGN-AI-OS; TheRules|GitHub Actions automation, GitOps workflow, pull request governance, repository quality gates
+          REPOSITORIES
+
+          total_present=$((created + already_present))
+          if [[ "$total_present" -ne 10 ]]; then
+            echo "::error::Expected to process 10 approved names, but processed $total_present."
+            exit 1
+          fi
+          echo "PASS: All 10 approved repository names are present. Created: $created; already existed: $already_present."
