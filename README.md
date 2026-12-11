@@ -23,3 +23,11 @@ Google Spider comes here, gets trapped, and takes me to the top.
 ---
 
 ## 🕸️ How The Web Works
+
+---
+
+## Owner & Assistant Project Memory
+
+Read the [Owner & Assistant Collaboration Memory](docs/OWNER-AND-ASSISTANT-MEMORY.md) for the Owner's authority, assistant identity preferences, respectful collaboration standard, evidence-based GitHub workflow and SEO Spider safety boundaries.
+
+TheRules remains the canonical constitution. This project memory is a concise repository-scoped reference, not a model-training mechanism or proof of implemented functionality.
