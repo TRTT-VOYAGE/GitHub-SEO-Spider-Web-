@@ -42,7 +42,7 @@ jobs:
           fi
 
           created_url="$(
-            gh api --method POST "/orgs/TRTT-VOYAGE/repos" \
+            gh api --method POST "/user/repos" \
               -F name="${repo_name}" \
               -F description="Owner-authorized proof that TRTT_GITHUB_TOKEN can create a TRTT-VOYAGE repository." \
               -F private=false \
