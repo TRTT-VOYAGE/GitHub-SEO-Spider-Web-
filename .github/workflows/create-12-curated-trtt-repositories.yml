@@ -132,8 +132,9 @@ jobs:
           trtt-free-programming-books-library|TRTT workspace for an attributed directory of free programming books.|https://github.com/EbookFoundation/free-programming-books|CC-BY-4.0
           REPOSITORIES
 
-          if [[ "$created" -ne 12 && "$already_present" -ne 12 ]]; then
-            echo "NOTICE: Created $created new repositories; $already_present already existed. Total approved names checked: $((created + already_present))."
-          else
-            echo "PASS: All 12 approved repository names are present or were created."
+          total_present=$((created + already_present))
+          if [[ "$total_present" -ne 12 ]]; then
+            echo "::error::Expected to process 12 approved names, but processed $total_present."
+            exit 1
           fi
+          echo "PASS: All 12 approved repository names are present. Created: $created; already existed: $already_present."
