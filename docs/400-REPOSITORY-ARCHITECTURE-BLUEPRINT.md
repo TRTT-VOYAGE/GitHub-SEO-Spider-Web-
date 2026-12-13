@@ -17,7 +17,7 @@
 
 ## 2. What this catalog means
 
-This document proposes **400 candidate repository names**: 200 factory/tooling candidates for AI-OS and 200 product/module candidates for ClientFlow. They are a planning inventory, not 400 existing repositories, not 400 approved builds, and not a requirement to split every feature into its own repository.
+This document proposes **400 candidate repository names**: 200 factory/tooling candidates for AI-OS, 198 product/module candidates for ClientFlow, and 2 blog growth/publishing candidates. They are a planning inventory, not 400 existing repositories, not 400 approved builds, and not a requirement to split every feature into its own repository.
 
 A candidate becomes a repository only after it passes the admission gate below. Prefer a module inside an existing repository when independent versioning, ownership, release cadence, reuse or security isolation does not justify a separate repository. Do not create empty repositories or make repetitive changes to manufacture contribution activity. Repository count and contribution volume are not success metrics.
 
@@ -41,7 +41,8 @@ Before creating any candidate repository, record and approve:
 | Workstream | Candidates | Responsibility |
 |---|---:|---|
 | DR-DK AI-OS factory/tooling | 200 | Build, inspect, repair, test, coordinate and evidence software work |
-| TRTT-CLIENTFLOW product/modules | 200 | Customer-facing CRM product capabilities and supporting modules |
+| TRTT-CLIENTFLOW product/modules | 198 | Customer-facing CRM product capabilities and supporting modules |
+| TRTT Voyage Blog growth/publishing | 2 | Organic discovery, editorial publishing and customer conversion |
 | **Total candidate names** | **400** | Proposed inventory only |
 
 ## 5. Candidate repository catalog
@@ -483,7 +484,7 @@ Before creating any candidate repository, record and approve:
 - `TRTT-CLIENTFLOW-SECURITY-TEST-SUITE`
 - `TRTT-CLIENTFLOW-COMPLIANCE-DOCUMENTATION`
 
-### CLIENTFLOW / UX, ACCESSIBILITY & RELEASE (20)
+### CLIENTFLOW / UX, ACCESSIBILITY & RELEASE (18)
 
 - `TRTT-CLIENTFLOW-DESIGN-TOKENS`
 - `TRTT-CLIENTFLOW-COMPONENT-LIBRARY`
@@ -500,11 +501,14 @@ Before creating any candidate repository, record and approve:
 - `TRTT-CLIENTFLOW-ERROR-MESSAGES`
 - `TRTT-CLIENTFLOW-EMPTY-STATES`
 - `TRTT-CLIENTFLOW-ONBOARDING-FLOWS`
-- `TRTT-CLIENTFLOW-HELP-CENTER-UI`
-- `TRTT-CLIENTFLOW-USER-FEEDBACK`
 - `TRTT-CLIENTFLOW-RELEASE-NOTES`
 - `TRTT-CLIENTFLOW-MIGRATION-GUIDES`
 - `TRTT-CLIENTFLOW-CLIENTFLOW-UI-SDK`
+
+### TRTT VOYAGE BLOG / GROWTH & PUBLISHING (2)
+
+- `TRTT-BLOG-SEO-GROWTH`
+- `TRTT-BLOG-HEADLESS-PUBLISHING`
 
 ## 6. Naming and availability
 
