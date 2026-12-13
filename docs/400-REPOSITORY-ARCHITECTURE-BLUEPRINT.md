@@ -43,7 +43,6 @@ Before creating any candidate repository, record and approve:
 | DR-DK AI-OS factory/tooling | 200 | Build, inspect, repair, test, coordinate and evidence software work |
 | TRTT-CLIENTFLOW product/modules | 198 | Customer-facing CRM product capabilities and supporting modules |
 | TRTT Voyage Blog growth/publishing | 2 | Organic discovery, editorial publishing and customer conversion |
-| TRTT-CLIENTFLOW product/modules | 200 | Customer-facing CRM product capabilities and supporting modules |
 | **Total candidate names** | **400** | Proposed inventory only |
 
 ## 5. Candidate repository catalog
