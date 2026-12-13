@@ -57,3 +57,32 @@ Check link targets, canonical names, duplicate records, schema consistency, stal
 
 ### Owner approval
 Owner approval is required before exposing new repository relationships, changing repository identity/visibility, or modifying external navigation and deployment settings.
+
+---
+
+## TRTT Voyage Diamond Hub Gallery
+
+The five coordinated visual identities below represent the connected TRTT Voyage operating hubs. Each image is a local, scalable SVG asset stored in this repository.
+
+### DR-DK SOVEREIGN AI OS — FACTORY
+
+![DR-DK SOVEREIGN AI OS — FACTORY](assets/brand/hub-identities/01-sovereign-ai-os.svg)
+
+### TRTT CLIENTFLOW — PRODUCT
+
+![TRTT CLIENTFLOW — PRODUCT](assets/brand/hub-identities/02-clientflow.svg)
+
+### TRTT VOYAGE PUBLISHING — EDITORIAL
+
+![TRTT VOYAGE PUBLISHING — EDITORIAL](assets/brand/hub-identities/03-publishing.svg)
+
+### BLOGGER THEME DESIGN — PRESENTATION
+
+![BLOGGER THEME DESIGN — PRESENTATION](assets/brand/hub-identities/04-blogger-theme.svg)
+
+### GITHUB SEO SPIDER WEB — DISCOVERY
+
+![GITHUB SEO SPIDER WEB — DISCOVERY](assets/brand/hub-identities/05-github-seo-spider-web.svg)
+
+> **HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**
+
