@@ -218,3 +218,17 @@ The assistant may prepare a scoped proposal or PR. The Owner reviews and merges.
 
 **TRTT VOYAGE · TRUTH FIRST · EVIDENCE BEFORE CLAIMS**  
 **HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**
+
+
+## 11. Initial live inventory probe — 2026-12-13
+
+A read-only GitHub connector inventory probe was performed after this plan was drafted:
+
+- `list_repositories(owner=TRTT-VOYAGE, page_size=100, page_offset=0)` returned 100 repository records.
+- The same query at offsets 100, 200 and 300 returned 0 records each.
+- `list_repositories_by_affiliation(affiliation=owner, page_size=100, page_offset=0)` also returned 100 records; offsets 100 and 200 returned 0.
+- These results are a connector-visible sample, **not a complete GitHub inventory**. The two endpoints returned different 100-item sets, so they must not be added together as a unique count.
+- The connector response did not provide sufficient fork/private/archived metadata for a complete ownership and provenance classification in this probe.
+- Therefore total repository count, first-party versus fork counts, private repository inventory, and 400-name collision status remain **NOT VERIFIED**.
+
+**P0 outcome:** inventory reconciliation is **BLOCKED / INCOMPLETE** pending a complete, paginated, owner-authorized source. No repository was created, changed, or classified from this partial sample. Do not publish the sample as a complete inventory or use it to claim all 400 names are available.
