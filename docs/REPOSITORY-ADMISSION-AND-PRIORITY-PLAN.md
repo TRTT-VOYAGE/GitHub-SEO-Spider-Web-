@@ -23,6 +23,7 @@ No empty repositories, placeholder commits, bulk creation, contribution farming,
 | **DR-DK SOVEREIGN AI OS** | Software-factory governance, orchestration, GitOps, source/provenance checks, tests, security gates, evidence and recovery | The customer-facing CRM or a second ClientFlow runtime |
 | **TRTT-CLIENTFLOW** | Customer-facing CRM product, UI, domain logic, data contracts and approved product workflows | A collection of unrelated factory tools |
 | **TRTT Voyage Publishing Website** | Website, editorial/news, travel content, digital tools and publishing handoff | An unreviewed autonomous publisher |
+| **TRTT Blog Growth / Publishing candidates** | Two separately scoped proposals for organic search growth and controlled headless publishing | A reason to split every blog task into a repository |
 | **GitHub SEO Spider Web** | Read-only repository/site discovery and evidence map, registry, ownership, upstream/provenance, dependency and status links | A source-of-truth for unverified claims or permission to crawl/modify third-party sites |
 | **TheRules** | Constitution, owner authority, security, privacy, licensing, cost and contribution policy | A public vault for private plans, credentials or sensitive source |
 
@@ -71,6 +72,13 @@ This is a documentation-level evidence snapshot, not a complete code, security, 
 
 ### P2 — Improve the website's organic discovery and customer conversion
 
+**Reserved blog allocation: 2 of the 400 candidates.** These are proposals, not existing repositories or approved creation requests:
+
+- `TRTT-BLOG-SEO-GROWTH` — technical SEO audit tooling, structured-data and sitemap validation, internal-link analysis, Search Console evidence reporting and content-quality checklists. It must not promise rankings or use manipulative SEO tactics.
+- `TRTT-BLOG-HEADLESS-PUBLISHING` — reviewed content intake, editorial approval, media/provenance checks, Blogger-compatible publishing handoff and publish-status evidence. It must not auto-publish or alter production without explicit Owner approval.
+
+Both candidates should first be evaluated as modules within `TRTT-Voyage-Publishing-Website`; a separate repository is justified only by independent release, reuse, ownership or security requirements.
+
 **Goal:** convert useful search traffic into qualified visitors and customer actions.
 
 1. Audit the existing publishing website and live public pages before changing the theme, navigation or content pipeline.
@@ -80,7 +88,7 @@ This is a documentation-level evidence snapshot, not a complete code, security, 
 5. Measure search impressions/clicks, qualified visits, useful engagement and conversion using approved analytics evidence. Do not invent traffic or revenue figures.
 6. Keep Blogger, Vercel, DNS and other production changes separately approval-gated.
 
-**Initial implementation home:** existing `TRTT-Voyage-Publishing-Website` and its approved publishing workflow. No new repository is required for theme, menu, SEO or editorial improvements by default.
+**Initial implementation home:** existing `TRTT-Voyage-Publishing-Website` and its approved publishing workflow. No new repository is required for theme, menu, SEO or editorial improvements by default. The two blog candidates remain module-first until the repository admission gate is satisfied.
 
 ### P3 — Build the minimum useful AI-OS factory inside the existing OS-AI repository
 
@@ -170,6 +178,8 @@ Scores are proposed decision aids, not objective measurements or automatic appro
 | 3 | Define ClientFlow backend, auth, tenant and data-safety gates | ClientFlow | P1 | No |
 | 4 | Verify ClientFlow customer/lead/follow-up acceptance flows | ClientFlow | P1 | No |
 | 5 | Audit publishing website theme, navigation, technical SEO and conversion paths | Publishing Website | P2 | No |
+| 5a | Scope `TRTT-BLOG-SEO-GROWTH` as a module-first candidate | Publishing Website | P2 | No by default |
+| 5b | Scope `TRTT-BLOG-HEADLESS-PUBLISHING` as a module-first candidate | Publishing Website | P2 | No by default |
 | 6 | Audit OS-AI existing registry/GitOps/provenance/test/security/evidence modules | AI-OS | P3 | No |
 | 7 | Record verified repository relationships and statuses | Spider Web | P0/P3 | No |
 | 8 | Evaluate first independent module only after real reuse/ownership evidence | Parent + Spider Web | P4 | Maybe, Owner approval required |
@@ -209,7 +219,7 @@ The assistant may prepare a scoped proposal or PR. The Owner reviews and merges.
 
 - Repository READMEs and TheRules governance documents were read on 2026-12-13.
 - This document is a proposal; it does not implement software, create repositories, enable workflows, connect services, crawl websites, deploy, publish or change production settings.
-- The 400 candidate names have **NOT** been collision-checked against the complete live repository inventory.
+- The 400 candidate names have **NOT** been collision-checked against the complete live repository inventory. The allocation is 200 AI-OS + 198 ClientFlow + 2 Blog; the two blog names are proposals only.
 - ClientFlow backend/security/deployment readiness has **NOT** been independently audited by this planning document; the current README's stated limitations are used as the planning baseline.
 - SEO traffic, rankings, customer conversion and revenue have **NOT** been measured here.
 - No build or runtime tests apply to this documentation-only change.
