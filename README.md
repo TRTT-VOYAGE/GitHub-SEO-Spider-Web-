@@ -147,6 +147,25 @@ The existing Cosmic GitOps Crown hero artwork at the top of this README is inten
 6. Open a pull request for Owner review.
 7. The Owner reviews and merges; the contributor does not self-merge.
 
+## Six-Hub README Image Gallery
+
+The existing six-hub artwork gallery is retained as visual navigation to the corresponding repository READMEs. These previews are not full-page screenshots or proof of a technical integration.
+
+<div align="center">
+<table>
+<tr>
+<td align="center"><a href="https://github.com/TRTT-VOYAGE/TheRules/blob/main/README.md"><img src="https://raw.githubusercontent.com/TRTT-VOYAGE/TheRules/main/assets/brand/trtt-voyage-the-rules-banner.svg" alt="TheRules — Governance README" width="180"></a><br><sub>GOVERNANCE · TheRules</sub></td>
+<td align="center"><a href="https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/blob/main/README.md"><img src="https://raw.githubusercontent.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/main/assets/brand/hub-identities/01-sovereign-ai-os.svg" alt="DR-DK Sovereign AI OS — Factory README" width="180"></a><br><sub>FACTORY · DR-DK SOVEREIGN AI OS</sub></td>
+<td align="center"><a href="https://github.com/TRTT-VOYAGE/TRTT-CLIENTFLOW/blob/main/README.md"><img src="https://raw.githubusercontent.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/main/assets/brand/hub-identities/02-clientflow.svg" alt="TRTT ClientFlow — CRM Product README" width="180"></a><br><sub>CRM PRODUCT · TRTT-CLIENTFLOW</sub></td>
+</tr>
+<tr>
+<td align="center"><a href="https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website/blob/main/README.md"><img src="https://raw.githubusercontent.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/main/assets/brand/hub-identities/03-publishing.svg" alt="TRTT Voyage Publishing — Publishing README" width="180"></a><br><sub>PUBLISHING · TRTT Voyage Publishing</sub></td>
+<td align="center"><a href="https://github.com/TRTT-VOYAGE/TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER/blob/main/README.md"><img src="https://raw.githubusercontent.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/main/assets/brand/hub-identities/04-blogger-theme.svg" alt="Blogger Theme Design Center — Presentation README" width="180"></a><br><sub>BLOGGER THEME · DESIGN CENTER</sub></td>
+<td align="center"><a href="https://github.com/TRTT-VOYAGE/GitHub-SEO-Spider-Web-/blob/main/README.md"><img src="https://raw.githubusercontent.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/main/assets/brand/hub-identities/05-github-seo-spider-web.svg" alt="GitHub SEO Spider Web — Discovery README" width="180"></a><br><sub>DISCOVERY · GITHUB SEO SPIDER WEB</sub></td>
+</tr>
+</table>
+</div>
+
 ## Owner & assistant project memory
 
 Read [Owner & Assistant Collaboration Memory](docs/OWNER-AND-ASSISTANT-MEMORY.md) for the repository-scoped authority, collaboration, evidence and SEO Spider safety boundaries.
