@@ -24,8 +24,6 @@ This repository helps visitors discover selected TRTT Voyage projects and the fo
 
 ## Current implementation status
 
-<text> </text>
-
 | Area | Evidence-based status |
 |---|---|
 | Static directory page | **SOURCE PRESENT** — `index.html` contains the public directory layout and repository links. |
