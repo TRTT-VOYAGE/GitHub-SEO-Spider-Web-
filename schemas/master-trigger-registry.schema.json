@@ -20,7 +20,7 @@
         "additionalProperties": false,
         "required": ["trigger_id", "status", "repository_targets"],
         "properties": {
-          "trigger_id": { "type": "string", "pattern": "^MT-([0-1][0-9]|20)$" },
+          "trigger_id": { "type": "string", "pattern": "^MT-(0[0-9]|1[0-9])$" },
           "status": { "type": "string", "enum": ["PLANNED", "READY", "BLOCKED", "DISABLED"] },
           "repository_targets": {
             "type": "array",
