@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/TRTT-VOYAGE/GitHub-SEO-Spider-Web-/blob/main/schemas/master-trigger-registry.schema.json",
+  "title": "TRTT Voyage Master Trigger Registry",
+  "description": "Schema for governed Master Trigger partitions and repository targets. It defines records; it does not authorize execution.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "mode", "target_count", "master_triggers"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "mode": { "type": "string", "enum": ["PLAN_ONLY", "OWNER_APPROVED_WRITE"] },
+    "target_count": { "type": "integer", "minimum": 0, "maximum": 104 },
+    "inventory_status": { "type": "string", "enum": ["VERIFIED", "PARTIAL", "NOT_VERIFIED", "BLOCKED"] },
+    "master_triggers": {
+      "type": "array",
+      "minItems": 20,
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["trigger_id", "status", "repository_targets"],
+        "properties": {
+          "trigger_id": { "type": "string", "pattern": "^MT-([0-1][0-9]|20)$" },
+          "status": { "type": "string", "enum": ["PLANNED", "READY", "BLOCKED", "DISABLED"] },
+          "repository_targets": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["repository", "eligibility", "evidence_status"],
+              "properties": {
+                "repository": { "type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$" },
+                "eligibility": { "type": "string", "enum": ["ALLOWLISTED", "READ_ONLY", "EXCLUDED", "PENDING_VERIFICATION"] },
+                "evidence_status": { "type": "string", "enum": ["VERIFIED", "PARTIAL", "NOT_VERIFIED", "NOT_TESTED", "BLOCKED"] },
+                "reason": { "type": "string", "maxLength": 500 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "execution_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "default_mode": { "type": "string", "const": "PLAN_ONLY" },
+        "owner_approval_required": { "type": "boolean", "const": true },
+        "auto_merge": { "type": "boolean", "const": false },
+        "default_branch_writes": { "type": "boolean", "const": false },
+        "branch_deletion": { "type": "boolean", "const": false }
+      }
+    }
+  }
+}
