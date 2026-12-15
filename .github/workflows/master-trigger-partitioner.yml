@@ -1,0 +1,38 @@
+name: Master Trigger Partitioner
+
+on:
+  pull_request:
+    paths:
+      - "control_plane/**"
+      - "tests/test_partitioner.py"
+      - "schemas/master-trigger-registry.schema.json"
+      - ".github/workflows/master-trigger-partitioner.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "control_plane/**"
+      - "tests/test_partitioner.py"
+      - "schemas/master-trigger-registry.schema.json"
+      - ".github/workflows/master-trigger-partitioner.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  partitioner-tests:
+    name: Partition planner unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate registry schema JSON
+        run: python -m json.tool schemas/master-trigger-registry.schema.json > /dev/null
+      - name: Compile planner and tests
+        run: python -m compileall -q control_plane tests
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
