@@ -122,6 +122,7 @@ Then open `http://localhost:8000`.
 - [Repository rename audit](docs/REPOSITORY-RENAME-AUDIT.md)
 - [Owner and assistant collaboration memory](docs/OWNER-AND-ASSISTANT-MEMORY.md)
 - [TRTT GitOps evidence ledger blueprint](docs/TRTT-GITOPS-EVIDENCE-LEDGER-BLUEPRINT.md)
+- [One-billion logical Trigger address space](docs/ONE-BILLION-LOGICAL-TRIGGER-ADDRESS-SPACE.md)
 
 ## Owner authority, privacy and safe discovery
 
