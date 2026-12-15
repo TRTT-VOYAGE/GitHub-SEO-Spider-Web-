@@ -14,7 +14,7 @@ It is an address-space implementation, not a claim that one billion Trigger reco
 - Every slot has a stable global identifier: `LT-0000000001` through `LT-1000000000`.
 - A worker-local address is the pair `(master_trigger_id, worker_local_index)`. It can be resolved back to the same global ordinal.
 
-For one billion slots, the first worker receives 52,631,579 slots and each of the remaining 18 workers receives 52,631,578. The sum is exactly one billion.
+For one billion slots, the first 18 workers each receive 52,631,579 slots and the final worker receives 52,631,578. The sum is exactly one billion.
 
 ## Sparse generation
 
