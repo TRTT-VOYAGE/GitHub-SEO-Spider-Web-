@@ -5,6 +5,14 @@ from control_plane.partitioner import (
     WORKER_TRIGGER_IDS,
     build_partition_plan,
 )
+from control_plane.logical_trigger_space import (
+    LOGICAL_TRIGGER_CAPACITY,
+    capacity_manifest,
+    iter_trigger_addresses,
+    resolve_address,
+    resolve_ordinal,
+    worker_capacities,
+)
 
 
 def records(count):
@@ -86,6 +94,70 @@ class BuildPartitionPlanTests(unittest.TestCase):
         self.assertFalse(policy["auto_merge"])
         self.assertFalse(policy["default_branch_writes"])
         self.assertFalse(policy["branch_deletion"])
+
+
+class LogicalTriggerSpaceTests(unittest.TestCase):
+    def test_manifest_declares_one_billion_slots_without_materializing_records(self):
+        manifest = capacity_manifest()
+        self.assertEqual(manifest["logical_trigger_capacity"], 1_000_000_000)
+        self.assertEqual(manifest["materialized_record_count"], 0)
+        self.assertEqual(manifest["master_trigger_count"], 20)
+        self.assertEqual(manifest["coordinator"]["trigger_id"], "MT-00")
+        self.assertEqual(manifest["coordinator"]["worker_capacity"], 0)
+        self.assertEqual(
+            sum(worker["logical_trigger_capacity"] for worker in manifest["workers"]),
+            LOGICAL_TRIGGER_CAPACITY,
+        )
+
+    def test_worker_capacities_are_balanced_and_deterministic(self):
+        capacities = worker_capacities()
+        values = list(capacities.values())
+        self.assertEqual(len(capacities), 19)
+        self.assertLessEqual(max(values) - min(values), 1)
+        self.assertEqual(sum(values), LOGICAL_TRIGGER_CAPACITY)
+        self.assertEqual(values[:1], [52_631_579])
+        self.assertEqual(values[1:], [52_631_578] * 18)
+
+    def test_first_and_last_global_ordinals_resolve(self):
+        first = resolve_ordinal(1)
+        last = resolve_ordinal(LOGICAL_TRIGGER_CAPACITY)
+        self.assertEqual(first["logical_trigger_id"], "LT-0000000001")
+        self.assertEqual(first["master_trigger_id"], "MT-01")
+        self.assertEqual(first["worker_local_index"], 1)
+        self.assertEqual(last["logical_trigger_id"], "LT-1000000000")
+        self.assertEqual(last["master_trigger_id"], "MT-19")
+        self.assertEqual(last["worker_local_index"], 52_631_578)
+
+    def test_global_and_worker_local_addresses_round_trip_at_boundaries(self):
+        for ordinal in (1, 52_631_579, 52_631_580, 500_000_000, LOGICAL_TRIGGER_CAPACITY):
+            address = resolve_ordinal(ordinal)
+            self.assertEqual(
+                resolve_address(address["master_trigger_id"], address["worker_local_index"]),
+                ordinal,
+            )
+
+    def test_invalid_global_and_local_addresses_are_rejected(self):
+        for ordinal in (0, LOGICAL_TRIGGER_CAPACITY + 1, True, 1.5):
+            with self.subTest(ordinal=ordinal), self.assertRaises(ValueError):
+                resolve_ordinal(ordinal)
+        with self.assertRaisesRegex(ValueError, "MT-01 through MT-19"):
+            resolve_address("MT-00", 1)
+        with self.assertRaises(ValueError):
+            resolve_address("MT-01", 0)
+
+    def test_range_iterator_is_bounded_and_lazy(self):
+        iterator = iter_trigger_addresses(LOGICAL_TRIGGER_CAPACITY - 2, LOGICAL_TRIGGER_CAPACITY)
+        self.assertEqual(
+            [item["logical_trigger_id"] for item in iterator],
+            ["LT-0999999998", "LT-0999999999", "LT-1000000000"],
+        )
+
+    def test_manifest_keeps_execution_disabled(self):
+        policy = capacity_manifest()["execution_policy"]
+        self.assertFalse(policy["dispatch_enabled"])
+        self.assertFalse(policy["github_writes_enabled"])
+        self.assertFalse(policy["auto_merge"])
+        self.assertTrue(policy["owner_approval_required"])
 
 
 if __name__ == "__main__":
