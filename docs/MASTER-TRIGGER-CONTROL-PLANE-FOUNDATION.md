@@ -19,17 +19,17 @@ These are design targets, not verified live counts. The current public inventory
 |---|---|---|
 | Spider Web Control Plane | Public repository registry, target selection, partition planning, orchestration status and evidence links | Claim runtime integration from links alone |
 | Master Trigger 00 | Validate request, resolve policy, create a run manifest, dispatch eligible partitions | Bypass policy or Owner approval |
-| Master Triggers 01–20 | Execute bounded, idempotent work batches against explicitly allow-listed repositories | Discover arbitrary write targets or merge PRs |
+| Master Triggers 01–19 | Execute bounded, idempotent work batches against explicitly allow-listed repositories | Discover arbitrary write targets or merge PRs |
 | DR-DK SOVEREIGN AI OS | Prepare scoped changes, tests, evidence and per-repository PR payloads | Become the registry's source of truth without a contract |
 | TheRules | Canonical governance, security, privacy, licensing and Owner authority | Store credentials or private inventory in public files |
 | Repository Owner | Approve consequential scope and review/merge PRs | Delegate merge authority to the automation |
 
 ## 3. Target partition model
 
-- Master Trigger 00 is the coordinator, not an additional repository writer.
-- Master Triggers 01–20 are stable logical partitions.
+- Master Triggers MT-00 through MT-19 are the 20 Master Triggers.
+- MT-00 is the coordinator; MT-01 through MT-19 are the 19 stable worker partitions.
 - The intended 104-repository target is distributed by registry data, not hard-coded assumptions.
-- A balanced partition will normally contain five or six repositories; the actual assignment is generated only after the inventory is verified.
+- A balanced worker partition will normally contain five or six repositories; the actual assignment is generated only after the inventory is verified.
 - A repository may be excluded, read-only, blocked or deferred based on visibility, permissions, archive state, fork/upstream status, policy and project-specific safety.
 - No repository is changed merely to fill a batch.
 
