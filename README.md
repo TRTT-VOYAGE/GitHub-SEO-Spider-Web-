@@ -13,7 +13,21 @@
 
 This repository helps visitors discover selected TRTT Voyage projects and the focused Spider repositories. It keeps repository identity and navigation visible without claiming that every linked project, integration or planned component is operational.
 
-> **HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**
+> ## Public Spider Web Connection
+
+[Explore GitHub SEO Spider Web in the public TRTT Voyage Spider Web directory](https://trtt-voyage.github.io/TRTT-Voyage-Publishing-Website/spider-web.html).
+
+- **Registry identity:** `TRTT-VOYAGE/GitHub-SEO-Spider-Web-`
+- **Spider Web role:** `discovery`
+- **Directory relationship:** `public_portfolio_listing`
+- **Connection status:** public navigation and discovery
+- **Technical dependency:** `false`
+
+This is a public navigation and portfolio-discovery connection only. It does not claim a runtime integration, shared database, API dependency, deployment coupling, or production data exchange.
+
+[Inspect the public Spider Web registry](https://github.com/TRTT-VOYAGE/TheRules/blob/main/registry/public-spider-web-graph.json).
+
+**HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**
 
 ## Project role
 
