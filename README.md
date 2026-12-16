@@ -191,3 +191,16 @@ This file is a concise project reference, not a transcript, model-training mecha
 **HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**
 
 © 2026 TRTT VOYAGE. Original TRTT Voyage materials remain subject to their stated terms. Third-party materials remain subject to their respective copyrights, licences and attribution requirements.
+
+
+## System Map Reference — Discovery Hub Boundary
+
+The [DR-DK SOVEREIGN AI OS System Map proposal, PR #596](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/596) is the proposed canonical layered architecture reference (pending Owner review and merge). This repository's role within that map is **Discovery**:
+
+- Publish public repository navigation and evidence-led project relationship information.
+- Use the public registry as the source for recorded public portfolio relationships.
+- Distinguish public links and SEO-oriented discovery from technical dependencies.
+- Do not infer runtime integration, shared data, API connectivity, deployment coupling, repository ownership or operational status from a diagram, link, name or listing.
+- Keep this repository's discovery workflow read-only toward other repositories unless a separate, explicit Owner authorization defines a scoped change.
+
+The System Map is an architecture and navigation reference, not a claim that the Spider Web is a live crawler, automatic registry synchronizer or search-ranking engine.
