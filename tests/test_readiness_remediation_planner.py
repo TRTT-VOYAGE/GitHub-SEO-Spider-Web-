@@ -97,7 +97,7 @@ class ReadinessRemediationPlannerTests(unittest.TestCase):
         markdown = markdown_report(result)
         self.assertIn("Owner review/approval", markdown)
         self.assertIn("Live verification:** NOT TESTED", markdown)
-        self.assertIn("no Child PR creation", markdown)
+        self.assertIn("no repository changes or Child PR creation", markdown)
 
 
 if __name__ == "__main__":
