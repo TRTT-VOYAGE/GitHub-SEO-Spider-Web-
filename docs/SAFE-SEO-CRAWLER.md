@@ -1,6 +1,6 @@
 # Safe SEO Spider — Read-Only Pilot
 
-**Repository:** \`TRTT-VOYAGE/GitHub-SEO-Spider-Web-\`  
+**Repository:** `TRTT-VOYAGE/GitHub-SEO-Spider-Web-`  
 **Role:** bounded public-page inspection for SEO metadata  
 **Governance:** [TheRules — Owner-Governed GitOps Pipeline](https://github.com/TRTT-VOYAGE/TheRules/blob/main/docs/governance/OWNER-GOVERNED-GITOPS-PIPELINE.md)
 
@@ -12,29 +12,29 @@ The crawler:
 - Requires explicit start URLs and an explicit hostname allowlist.
 - Supports HTTP and HTTPS only; rejects URL credentials, IP-literal hosts and non-standard ports.
 - Resolves hosts and rejects non-public IP addresses before each request.
-- Checks \`robots.txt\`; a robots server error or unavailable policy fails closed. A standard 404 means no robots file was published.
+- Checks `robots.txt`; a robots server error or unavailable policy fails closed. A standard 404 means no robots file was published.
 - Does not follow redirects, submit forms, authenticate, execute JavaScript, or change remote content.
 - Uses GET only, a fixed user agent, minimum one-second request spacing, bounded timeouts, response-size caps, maximum 50 pages and maximum depth 3.
 - Analyses server-delivered HTML only and emits metadata findings; it does not calculate a ranking score or promise search performance.
 - Does not write to GitHub, other repositories, databases, or external services.
 
-The default command is **PLAN_ONLY** and performs no network request. Network activity requires the explicit \`--run\` flag.
+The default command is **PLAN_ONLY** and performs no network request. Network activity requires the explicit `--run` flag.
 
 ## Local usage
 
 Run a plan first:
 
-\`\`\`bash
+```bash
 python -m spider.crawler --start-url https://example.com/ --allow-domain example.com
-\`\`\`
+```
 
 Only after confirming that the target is yours to inspect and the allowlist is correct, opt into a bounded crawl:
 
-\`\`\`bash
+```bash
 python -m spider.crawler --start-url https://example.com/ --allow-domain example.com --run --max-pages 20 --max-depth 1 --delay-seconds 1
-\`\`\`
+```
 
-Repeat \`--start-url\` and \`--allow-domain\` only for additional explicitly authorized targets. The crawler never expands the allowlist from discovered links.
+Repeat `--start-url` and `--allow-domain` only for additional explicitly authorized targets. The crawler never expands the allowlist from discovered links.
 
 ## Output
 
