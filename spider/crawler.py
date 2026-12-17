@@ -14,7 +14,7 @@ import time
 import urllib.error
 import urllib.request
 from collections import deque
-from dataclasses import asdict, dataclass
+from dataclasses import dataclass
 from html.parser import HTMLParser
 from typing import Callable, Iterable
 from urllib.parse import urldefrag, urljoin, urlsplit, urlunsplit
@@ -205,7 +205,12 @@ class ReadOnlyCrawler:
         host = parsed.hostname or ""
         if not _host_is_allowed(host, self.config.allowed_domains):
             raise CrawlError(f"URL host is outside the explicit allowlist: {host}")
-        self.resolver(host)
+        addresses = self.resolver(host)
+        if not addresses:
+            raise CrawlError(f"DNS returned no addresses for {host}")
+        for address in addresses:
+            if not ipaddress.ip_address(address).is_global:
+                raise CrawlError(f"host resolves to a non-public address: {host}")
         return normalised
 
     def _request(self, url: str) -> FetchResult:
@@ -226,8 +231,8 @@ class ReadOnlyCrawler:
             self._safe_url(robots_url)
             result = self._request(robots_url)
         except CrawlError:
-            self._robots_cache[origin] = None
-            return None
+            self._robots_cache[origin] = False
+            return False
         if result.status == 404:
             self._robots_cache[origin] = None
             return None
