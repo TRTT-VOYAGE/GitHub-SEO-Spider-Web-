@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "team_id": "GUP-SPIDER-PILOT-09",
+  "team_name": "GUP Spider Web Pilot Team",
+  "coordinator": {
+    "repository": "TRTT-VOYAGE/GitHub-SEO-Spider-Web-",
+    "role": "GUP_COORDINATOR",
+    "responsibility": "Plan, sequence, validate and report bounded work; no autonomous merge or target-repository writes."
+  },
+  "owner": "TRTT-VOYAGE",
+  "governance": {
+    "principle": "HUMAN LEADS. AI ASSISTS. GITHUB PROVES.",
+    "owner_approval_required_for_target_changes": true,
+    "direct_main_writes": false,
+    "automatic_child_pr_creation": false,
+    "private_repositories_in_scope": false,
+    "live_claims_from_configuration": false
+  },
+  "source_evidence": {
+    "audit_observed_at_utc": "2026-12-17T23:26:07+00:00",
+    "classification_policy": "core-readiness-v1",
+    "scope": "public_repositories_only",
+    "selected_from_class": "PARTIAL",
+    "selection_filter": {
+      "visibility": "public",
+      "archived": false,
+      "fork": false,
+      "default_branch": "main"
+    },
+    "common_readiness_signals": {
+      "readme_status": "BLOCK_NOT_PRESENT",
+      "pages_configuration_status": "CONFIGURED",
+      "caller_workflow_status": "NOT_INSTALLED",
+      "live_status": "NOT_TESTED"
+    },
+    "evidence_limit": "Role assignments are proposed from repository names and portfolio intent; source code was not audited to prove implementation capability."
+  },
+  "members": [
+    {
+      "member_id": "GUP-01",
+      "repository": "TRTT-VOYAGE/TRTT-Spider-Agent-Engine",
+      "role": "AGENT_OPERATIONS_LEAD",
+      "proposed_mission": "Proposed agent-task coordination and bounded task execution adapter.",
+      "onboarding_status": "SELECTED_FOR_PILOT",
+      "role_implementation_status": "NOT_CODE_VERIFIED",
+      "readme_status": "BLOCK_NOT_PRESENT",
+      "pages_configuration_status": "CONFIGURED",
+      "caller_workflow_status": "NOT_INSTALLED",
+      "live_status": "NOT_TESTED",
+      "target_repo_modified": false,
+      "child_pr_created": false
+    },
+    {
+      "member_id": "GUP-02",
+      "repository": "TRTT-VOYAGE/TRTT-Spider-Graph-Engine",
+      "role": "GRAPH_TOPOLOGY_LEAD",
+      "proposed_mission": "Proposed repository relationship, dependency graph and traversal model.",
+      "onboarding_status": "SELECTED_FOR_PILOT",
+      "role_implementation_status": "NOT_CODE_VERIFIED",
+      "readme_status": "BLOCK_NOT_PRESENT",
+      "pages_configuration_status": "CONFIGURED",
+      "caller_workflow_status": "NOT_INSTALLED",
+      "live_status": "NOT_TESTED",
+      "target_repo_modified": false,
+      "child_pr_created": false
+    },
+    {
+      "member_id": "GUP-03",
+      "repository": "TRTT-VOYAGE/TRTT-Spider-Repo-Standards",
+      "role": "POLICY_AND_COMPLIANCE_GATE",
+      "proposed_mission": "Proposed repository standards, policy checks and evidence gate.",
+      "onboarding_status": "SELECTED_FOR_PILOT",
+      "role_implementation_status": "NOT_CODE_VERIFIED",
+      "readme_status": "BLOCK_NOT_PRESENT",
+      "pages_configuration_status": "CONFIGURED",
+      "caller_workflow_status": "NOT_INSTALLED",
+      "live_status": "NOT_TESTED",
+      "target_repo_modified": false,
+      "child_pr_created": false
+    },
+    {
+      "member_id": "GUP-04",
+      "repository": "TRTT-VOYAGE/TRTT-Spider-Web-Framework",
+      "role": "INTEGRATION_CONTRACT_STEWARD",
+      "proposed_mission": "Proposed shared interfaces and integration contracts for Spider components.",
+      "onboarding_status": "SELECTED_FOR_PILOT",
+      "role_implementation_status": "NOT_CODE_VERIFIED",
+      "readme_status": "BLOCK_NOT_PRESENT",
+      "pages_configuration_status": "CONFIGURED",
+      "caller_workflow_status": "NOT_INSTALLED",
+      "live_status": "NOT_TESTED",
+      "target_repo_modified": false,
+      "child_pr_created": false
+    },
+    {
+      "member_id": "GUP-05",
+      "repository": "TRTT-VOYAGE/TRTT-Spider-API-Directory",
+      "role": "API_CATALOG_STEWARD",
+      "proposed_mission": "Proposed API inventory, endpoint metadata and discovery catalogue.",
+      "onboarding_status": "SELECTED_FOR_PILOT",
+      "role_implementation_status": "NOT_CODE_VERIFIED",
+      "readme_status": "BLOCK_NOT_PRESENT",
+      "pages_configuration_status": "CONFIGURED",
+      "caller_workflow_status": "NOT_INSTALLED",
+      "live_status": "NOT_TESTED",
+      "target_repo_modified": false,
+      "child_pr_created": false
+    },
+    {
+      "member_id": "GUP-06",
+      "repository": "TRTT-VOYAGE/TRTT-Spider-GitHub-Insights",
+      "role": "GITHUB_EVIDENCE_ANALYST",
+      "proposed_mission": "Proposed GitHub metadata, workflow and contribution evidence analysis.",
+      "onboarding_status": "SELECTED_FOR_PILOT",
+      "role_implementation_status": "NOT_CODE_VERIFIED",
+      "readme_status": "BLOCK_NOT_PRESENT",
+      "pages_configuration_status": "CONFIGURED",
+      "caller_workflow_status": "NOT_INSTALLED",
+      "live_status": "NOT_TESTED",
+      "target_repo_modified": false,
+      "child_pr_created": false
+    },
+    {
+      "member_id": "GUP-07",
+      "repository": "TRTT-VOYAGE/TRTT-Spider-DOM-Parser",
+      "role": "CONTENT_PARSING_SPECIALIST",
+      "proposed_mission": "Proposed HTML/DOM parsing adapter for public, permitted web content.",
+      "onboarding_status": "SELECTED_FOR_PILOT",
+      "role_implementation_status": "NOT_CODE_VERIFIED",
+      "readme_status": "BLOCK_NOT_PRESENT",
+      "pages_configuration_status": "CONFIGURED",
+      "caller_workflow_status": "NOT_INSTALLED",
+      "live_status": "NOT_TESTED",
+      "target_repo_modified": false,
+      "child_pr_created": false
+    },
+    {
+      "member_id": "GUP-08",
+      "repository": "TRTT-VOYAGE/TRTT-Spider-Project-Directory",
+      "role": "PROJECT_REGISTRY_STEWARD",
+      "proposed_mission": "Proposed project/repository registry and canonical identity mapping.",
+      "onboarding_status": "SELECTED_FOR_PILOT",
+      "role_implementation_status": "NOT_CODE_VERIFIED",
+      "readme_status": "BLOCK_NOT_PRESENT",
+      "pages_configuration_status": "CONFIGURED",
+      "caller_workflow_status": "NOT_INSTALLED",
+      "live_status": "NOT_TESTED",
+      "target_repo_modified": false,
+      "child_pr_created": false
+    },
+    {
+      "member_id": "GUP-09",
+      "repository": "TRTT-VOYAGE/TRTT-Spider-SEO-Portal",
+      "role": "SEO_OUTPUT_AND_REPORTING",
+      "proposed_mission": "Proposed SEO-facing status and reporting surface.",
+      "onboarding_status": "SELECTED_FOR_PILOT",
+      "role_implementation_status": "NOT_CODE_VERIFIED",
+      "readme_status": "BLOCK_NOT_PRESENT",
+      "pages_configuration_status": "CONFIGURED",
+      "caller_workflow_status": "NOT_INSTALLED",
+      "live_status": "NOT_TESTED",
+      "target_repo_modified": false,
+      "child_pr_created": false
+    }
+  ],
+  "execution_policy": {
+    "initial_mode": "READ_ONLY",
+    "allowed_initial_actions": [
+      "inventory",
+      "metadata_validation",
+      "dependency_mapping",
+      "readiness_reporting"
+    ],
+    "prohibited_without_separate_owner_approval": [
+      "target_repository_file_changes",
+      "workflow_installation",
+      "branch_creation_in_member_repositories",
+      "child_pr_creation",
+      "deployment",
+      "settings_changes"
+    ],
+    "concurrency": 3,
+    "batch_size": 3,
+    "retry_policy": "No blind retries; inspect prior result and preserve idempotency.",
+    "failure_policy": "Fail closed and report BLOCKED or NOT_VERIFIED."
+  },
+  "summary": {
+    "selected_members": 9,
+    "public_metadata_verified": 9,
+    "non_archived_verified": 9,
+    "non_fork_verified": 9,
+    "default_branch_main_verified": 9,
+    "readiness_class_partial": 9,
+    "target_repositories_changed": 0,
+    "child_prs_created": 0,
+    "live_verified": 0
+  }
+}
