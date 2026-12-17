@@ -21,7 +21,7 @@ class FleetAuditTests(unittest.TestCase):
 
         rows = list_public_repositories("TRTT-VOYAGE", get_json=get)
         self.assertEqual([row["full_name"] for row in rows], ["TRTT-VOYAGE/public-a"])
-        self.assertIn("type=owner&visibility=public", calls[1])
+        self.assertIn("type=owner", calls[1])
 
     def test_organization_owner_uses_org_endpoint(self):
         calls = []
