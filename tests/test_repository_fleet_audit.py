@@ -16,12 +16,12 @@ class FleetAuditTests(unittest.TestCase):
             if path.endswith("/pages"):
                 return {"html_url":"https://example.github.io","build_type":"workflow"}
             raise AssertionError(path)
-        row=audit_repository(repo,get)
+        row=audit_repository(repo,get_json=get)
         self.assertEqual(row["readme_status"],"CONNECTED_BLOCK_PRESENT")
         self.assertEqual(row["caller_workflow_status"],"PRESENT")
         self.assertEqual(row["pages_configuration_status"],"CONFIGURED")
     def test_missing_and_disabled(self):
-        row=audit_repository({"full_name":"TRTT-VOYAGE/no-pages","has_pages":False},lambda path:None)
+        row=audit_repository({"full_name":"TRTT-VOYAGE/no-pages","has_pages":False},get_json=lambda path:None)
         self.assertEqual(row["readme_status"],"MISSING")
         self.assertEqual(row["caller_workflow_status"],"NOT_INSTALLED")
         self.assertEqual(row["pages_configuration_status"],"NOT_ENABLED")
@@ -30,7 +30,7 @@ class FleetAuditTests(unittest.TestCase):
             if path.endswith("/readme?ref=main"): return enc("# README")
             if "/contents/" in path: return None
             return {"_error":403}
-        row=audit_repository({"full_name":"TRTT-VOYAGE/limited","has_pages":True},get)
+        row=audit_repository({"full_name":"TRTT-VOYAGE/limited","has_pages":True},get_json=get)
         self.assertEqual(row["pages_configuration_status"],"NOT_VERIFIED")
     def test_summary(self):
         rows=[{"readme_status":"CONNECTED_BLOCK_PRESENT","pages_configuration_status":"CONFIGURED","caller_workflow_status":"PRESENT"},

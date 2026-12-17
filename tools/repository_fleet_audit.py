@@ -57,10 +57,11 @@ def _optional(path, token):
     return api_get(path, token)
 
 
-def audit_repository(repo, token=""):
+def audit_repository(repo, token="", get_json=None):
+    getter = get_json or (lambda path: api_get(path, token))
     full = repo.get("full_name","")
     branch = urllib.parse.quote(repo.get("default_branch") or "main", safe="")
-    readme = _optional(f"/repos/{full}/readme?ref={branch}", token)
+    readme = getter(f"/repos/{full}/readme?ref={branch}")
     if readme is None:
         readme_status = "MISSING"
     elif readme.get("_error"):
@@ -78,13 +79,13 @@ def audit_repository(repo, token=""):
         else:
             readme_status = "AMBIGUOUS_MARKERS"
 
-    caller = _optional(f"/repos/{full}/contents/{CALLER}?ref={branch}", token)
+    caller = getter(f"/repos/{full}/contents/{CALLER}?ref={branch}")
     caller_status = "NOT_INSTALLED" if caller is None else ("NOT_VERIFIED" if caller.get("_error") else "PRESENT")
 
     if repo.get("has_pages") is not True:
         pages_status, pages_url, build_type = "NOT_ENABLED", None, None
     else:
-        pages = _optional(f"/repos/{full}/pages", token)
+        pages = getter(f"/repos/{full}/pages")
         if pages is None:
             pages_status, pages_url, build_type = "CONFIG_NOT_FOUND", None, None
         elif pages.get("_error"):
