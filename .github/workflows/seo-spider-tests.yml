@@ -1,0 +1,35 @@
+name: Safe SEO Spider Tests
+
+on:
+  pull_request:
+    paths:
+      - "spider/**"
+      - "tests/test_spider_crawler.py"
+      - "docs/SAFE-SEO-CRAWLER.md"
+      - ".github/workflows/seo-spider-tests.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "spider/**"
+      - "tests/test_spider_crawler.py"
+      - ".github/workflows/seo-spider-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  crawler-tests:
+    name: Read-only crawler unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile crawler and tests
+        run: python -m compileall -q spider tests
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v

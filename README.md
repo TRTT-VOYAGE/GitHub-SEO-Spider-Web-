@@ -40,6 +40,13 @@ This is a public navigation and portfolio-discovery connection only. It does not
 - **Canonical governance:** [TheRules](https://github.com/TRTT-VOYAGE/TheRules).
 - **Human authority:** Abu Taher / TRTT-VOYAGE is the Owner and final decision-maker.
 
+> **Repo Name:** TRTT-VOYAGE/GitHub-SEO-Spider-Web-  
+> **Job:** Public repository discovery directory plus an opt-in, bounded, read-only SEO metadata crawler.  
+> **Connects To:** Public navigation to TRTT Voyage projects; no verified runtime or shared-data integration.  
+> **Input:** Authored directory links; explicitly supplied start URLs and hostname allowlists for local crawl runs.  
+> **Output:** Static directory page and local JSON metadata reports; no remote content or repository writes.  
+> **Rule:** [TheRules — Owner-Governed GitOps Pipeline](https://github.com/TRTT-VOYAGE/TheRules/blob/main/docs/governance/OWNER-GOVERNED-GITOPS-PIPELINE.md).
+
 ## Current implementation status
 
 | Area | Evidence-based status |
@@ -51,7 +58,8 @@ This is a public navigation and portfolio-discovery connection only. It does not
 | Accessibility foundations | **SOURCE PRESENT** — skip link, focus-visible styling and reduced-motion CSS are present. Browser-level accessibility testing is **NOT TESTED**. |
 | Live GitHub Pages deployment | **NOT VERIFIED** in this README review. |
 | Automated repository discovery or registry sync | **NOT VERIFIED**; the inspected page uses authored links. |
-| Web crawling, SEO scoring or ranking improvement | **NOT VERIFIED**; this repository's current page is a directory, not evidence of a crawler runtime. |
+| Local read-only SEO crawler | **SOURCE PRESENT** — opt-in CLI, explicit domain allowlist, robots.txt checks, bounded GET requests and metadata-only JSON report. Live crawl execution is **NOT TESTED**. |
+| SEO scoring or ranking improvement | **NOT PROVIDED / NOT VERIFIED**; metadata findings are diagnostic and do not claim search-ranking impact. |
 | Cross-repository write automation | **NOT AUTHORIZED** by this repository's directory role. |
 
 Statuses above describe source inspection, not a production acceptance test.
@@ -109,7 +117,21 @@ The current `index.html` is a static HTML/CSS page. It presents:
 - responsive layouts for narrower screens;
 - a skip-to-content link, visible keyboard focus and reduced-motion handling.
 
-The repository links are authored in the page source. A link appearing here does not prove that the destination is live, integrated, maintained or production-ready. No automated crawl or ranking behavior is claimed.
+The repository links are authored in the page source. A link appearing here does not prove that the destination is live, integrated, maintained or production-ready. The separate local crawler is opt-in and does not power or automatically update this directory. No ranking behavior is claimed.
+
+## Safe SEO crawler (local and opt-in)
+
+The crawler is a separate read-only CLI tool; it does not crawl automatically when the directory page is viewed or when GitHub Actions run. Its default mode prints a plan and performs no network requests.
+
+See [Safe SEO Crawler — operating boundaries and usage](docs/SAFE-SEO-CRAWLER.md).
+
+Plan only:
+
+```bash
+python -m spider.crawler --start-url https://example.com/ --allow-domain example.com
+```
+
+A network crawl requires the explicit `--run` flag, a target you are authorized to inspect, and a matching explicit hostname allowlist. CI uses mocked/offline unit tests only.
 
 ## Repository structure
 
