@@ -1,11 +1,64 @@
 import base64
 import unittest
-from tools.repository_fleet_audit import audit_repository, summarize
+from tools.repository_fleet_audit import GitHubAPIError, audit_repository, list_public_repositories, summarize
 
 def enc(text):
     return {"encoding":"base64","content":base64.b64encode(text.encode()).decode()}
 
 class FleetAuditTests(unittest.TestCase):
+    def test_user_owner_uses_user_endpoint_and_excludes_private(self):
+        calls = []
+        def get(path):
+            calls.append(path)
+            if path == "/users/TRTT-VOYAGE":
+                return {"type": "User"}
+            if "/users/TRTT-VOYAGE/repos?" in path:
+                return [
+                    {"full_name": "TRTT-VOYAGE/public-a", "private": False},
+                    {"full_name": "TRTT-VOYAGE/private-b", "private": True},
+                ]
+            raise AssertionError(path)
+
+        rows = list_public_repositories("TRTT-VOYAGE", get_json=get)
+        self.assertEqual([row["full_name"] for row in rows], ["TRTT-VOYAGE/public-a"])
+        self.assertIn("type=owner&visibility=public", calls[1])
+
+    def test_organization_owner_uses_org_endpoint(self):
+        calls = []
+        def get(path):
+            calls.append(path)
+            if path == "/users/TRTT-VOYAGE":
+                return {"type": "Organization"}
+            if "/orgs/TRTT-VOYAGE/repos?" in path:
+                return [{"full_name": "TRTT-VOYAGE/public-a", "private": False}]
+            raise AssertionError(path)
+
+        rows = list_public_repositories("TRTT-VOYAGE", get_json=get)
+        self.assertEqual(len(rows), 1)
+        self.assertIn("/orgs/TRTT-VOYAGE/repos?type=public", calls[1])
+
+    def test_user_repository_listing_paginates(self):
+        calls = []
+        page_one = [{"full_name": f"TRTT-VOYAGE/repo-{index:03d}", "private": False} for index in range(100)]
+        page_two = [{"full_name": "TRTT-VOYAGE/repo-100", "private": False}]
+        def get(path):
+            calls.append(path)
+            if path == "/users/TRTT-VOYAGE":
+                return {"type": "User"}
+            if "page=1" in path:
+                return page_one
+            if "page=2" in path:
+                return page_two
+            raise AssertionError(path)
+
+        rows = list_public_repositories("TRTT-VOYAGE", get_json=get)
+        self.assertEqual(len(rows), 101)
+        self.assertIn("page=2", calls[-1])
+
+    def test_unknown_owner_type_fails_closed(self):
+        with self.assertRaises(GitHubAPIError):
+            list_public_repositories("unknown", get_json=lambda path: {"type": "Bot"})
+
     def test_readme_pages_and_caller(self):
         repo={"full_name":"TRTT-VOYAGE/example","default_branch":"main","has_pages":True}
         def get(path):
