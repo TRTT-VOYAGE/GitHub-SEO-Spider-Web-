@@ -78,6 +78,24 @@
     .status { display: inline-flex; align-self: flex-start; margin-top: auto; padding-top: 1rem; color: #f3dca7; font-size: .76rem; font-weight: 700; }
     .notice { margin-top: 1.5rem; padding: 1.2rem 1.3rem; border-left: 3px solid var(--pink); background: rgba(233,139,175,.08); border-radius: 0 12px 12px 0; color: var(--muted); }
     .notice strong { color: var(--text); }
+    .directory-controls {
+      display: grid;
+      grid-template-columns: minmax(220px, 2fr) minmax(170px, 1fr) minmax(170px, 1fr);
+      gap: .8rem;
+      margin: 1.4rem 0 1rem;
+    }
+    .directory-field { display: grid; gap: .35rem; color: var(--muted); font-size: .82rem; font-weight: 700; }
+    .directory-field input, .directory-field select {
+      width: 100%; min-height: 46px; padding: .65rem .8rem; border: 1px solid rgba(184,192,217,.35);
+      border-radius: 10px; background: var(--panel); color: var(--text); font: inherit;
+    }
+    .directory-field input:focus-visible, .directory-field select:focus-visible {
+      outline: 3px solid var(--cyan); outline-offset: 2px;
+    }
+    .directory-grid { margin-top: 1rem; }
+    .directory-card { min-height: 180px; }
+    .directory-meta { color: var(--muted); font-size: .84rem; margin: .25rem 0; overflow-wrap: anywhere; }
+    .directory-card .status { color: var(--cyan); }
     .principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
     .principle { padding: 1.2rem; border-top: 1px solid var(--cyan); background: rgba(21,27,53,.55); border-radius: 12px; }
     .principle h3 { margin: 0 0 .4rem; font-size: 1rem; }
@@ -88,6 +106,7 @@
     @media (max-width: 720px) {
       .facts, .principles { grid-template-columns: 1fr; }
       .grid { grid-template-columns: 1fr; }
+      .directory-controls { grid-template-columns: 1fr; }
       .nav { padding: .8rem 0; }
       nav { gap: .8rem; }
     }
@@ -108,6 +127,7 @@
       <nav aria-label="Main navigation">
         <a href="#featured">Featured projects</a>
         <a href="#repositories">Spider repositories</a>
+        <a href="#network">Public repository index</a>
         <a href="#principles">Principles</a>
         <a href="https://github.com/TRTT-VOYAGE/TheRules">TheRules</a>
       </nav>
@@ -115,7 +135,7 @@
   </header>
   <main id="main" class="wrap">
     <section class="hero" id="top">
-      <div class="eyebrow">One control plane · Six featured TRTT Voyage projects</div>
+      <div class="eyebrow">One public directory · Six featured TRTT Voyage projects</div>
       <h1>Build the web.<br><span>Prove every link.</span></h1>
       <p class="lead">The public directory for the TRTT Voyage GitHub SEO Spider Web. Start with the flagship software factory and customer-facing product, then explore publishing, governance and the wider repository network.</p>
       <div class="actions">
@@ -214,6 +234,28 @@
       </div>
       <div class="notice"><strong>Honest status:</strong> GitHub confirms that all ten public repositories exist. This directory does not claim that their planned components, integrations, tests, or crawler runtime are implemented or operational.</div>
     </section>
+    <section id="network" aria-labelledby="network-title">
+      <div class="section-head">
+        <div>
+          <h2 id="network-title">Public TRTT Voyage repository index</h2>
+          <p>Search the public-only registry maintained in TheRules. Category labels are evidence notes, not a code audit or production-readiness score.</p>
+        </div>
+      </div>
+      <div class="directory-controls" role="search" aria-label="Filter public repositories">
+        <label class="directory-field" for="repository-search">Search by repository or category
+          <input id="repository-search" type="search" autocomplete="off" placeholder="e.g. ClientFlow, SEO, publishing">
+        </label>
+        <label class="directory-field" for="repository-category">Project category
+          <select id="repository-category"><option value="all">All categories</option></select>
+        </label>
+        <label class="directory-field" for="repository-hub">Operational hub
+          <select id="repository-hub"><option value="all">All hubs</option></select>
+        </label>
+      </div>
+      <p id="directory-status" class="directory-meta" role="status" aria-live="polite">Loading the public registry from TheRules…</p>
+      <div id="public-repository-grid" class="grid directory-grid" aria-label="Public repositories"></div>
+      <div class="notice"><strong>Privacy and evidence boundary:</strong> this view loads public records only. Private repository identifiers and counts are excluded by the source registry. Every record is metadata-only; repository code, security, runtime, tests and deployment are not audited here. Unclassified repositories remain unclassified.</div>
+    </section>
     <section id="principles" aria-labelledby="principles-title">
       <div class="section-head">
         <div><h2 id="principles-title">How this web is governed</h2><p>Small, inspectable changes. Clear boundaries. Human approval where it matters.</p></div>
@@ -231,5 +273,6 @@
       <span><a href="https://github.com/TRTT-VOYAGE/GitHub-SEO-Spider-Web-">GitHub</a> · <a href="https://github.com/TRTT-VOYAGE/TheRules">TheRules</a></span>
     </div>
   </footer>
+  <script src="assets/js/public-repository-directory.js" defer></script>
 </body>
 </html>

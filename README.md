@@ -57,8 +57,9 @@ This is a public navigation and portfolio-discovery connection only. It does not
 | Responsive presentation | **SOURCE PRESENT** — responsive CSS rules are present in `index.html`. |
 | Accessibility foundations | **SOURCE PRESENT** — skip link, focus-visible styling and reduced-motion CSS are present. Browser-level accessibility testing is **NOT TESTED**. |
 | Live GitHub Pages deployment | **NOT VERIFIED** in this README review. |
-| Automated repository discovery or registry sync | **NOT VERIFIED**; the inspected page uses authored links. |
+| Registry generation / live GitHub discovery | **NOT VERIFIED** — the browser reads the published public registry snapshot; automated source refresh is not verified. |
 | Local read-only SEO crawler | **SOURCE PRESENT** — opt-in CLI, explicit domain allowlist, robots.txt checks, bounded GET requests and metadata-only JSON report. Live crawl execution is **NOT TESTED**. |
+| Public repository index | **SOURCE PRESENT** — browser-side search/filter view backed by TheRules public-only registry. Registry metadata is not a code audit; private repository identifiers and counts are excluded. |
 | SEO scoring or ranking improvement | **NOT PROVIDED / NOT VERIFIED**; metadata findings are diagnostic and do not claim search-ranking impact. |
 | Cross-repository write automation | **NOT AUTHORIZED** by this repository's directory role. |
 
@@ -156,6 +157,7 @@ Then open `http://localhost:8000`.
 
 ## Documentation
 
+- [Public repository directory — source, privacy and evidence boundaries](docs/PUBLIC-REPOSITORY-DIRECTORY.md)
 - [Repository architecture blueprint](docs/400-REPOSITORY-ARCHITECTURE-BLUEPRINT.md)
 - [Repository admission and priority plan](docs/REPOSITORY-ADMISSION-AND-PRIORITY-PLAN.md)
 - [Repository inventory snapshot](docs/LIVE-REPOSITORY-INVENTORY-SNAPSHOT-2026-12-13.md)
