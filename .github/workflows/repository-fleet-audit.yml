@@ -1,0 +1,37 @@
+name: Public Repository Fleet Readiness Audit
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 4 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: public-repository-fleet-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Audit public repositories
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python tools/repository_fleet_audit.py --owner TRTT-VOYAGE \
+            --json-out repository-fleet-audit.json --markdown-out repository-fleet-audit.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trtt-public-repository-readiness
+          path: |
+            repository-fleet-audit.json
+            repository-fleet-audit.md
+          if-no-files-found: error
+          retention-days: 30

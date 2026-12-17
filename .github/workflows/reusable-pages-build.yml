@@ -1,0 +1,66 @@
+name: Reusable TRTT Static GitHub Pages Build
+
+on:
+  workflow_call:
+    inputs:
+      publish_dir:
+        description: "Directory containing the final static site and index.html"
+        required: false
+        type: string
+        default: "."
+      build_script:
+        description: "Optional repository-local build script path"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.repository }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run optional repository-local build script
+        if: ${{ inputs.build_script != '' }}
+        env:
+          BUILD_SCRIPT: ${{ inputs.build_script }}
+        run: |
+          set -euo pipefail
+          workspace="$(realpath "$GITHUB_WORKSPACE")"
+          script="$(realpath -e "$GITHUB_WORKSPACE/$BUILD_SCRIPT")"
+          case "$script" in "$workspace"/*) ;; *) echo "::error::Build script must stay inside the checkout."; exit 1 ;; esac
+          test -f "$script"
+          bash "$script"
+      - name: Validate static publish directory
+        id: publish
+        env:
+          PUBLISH_DIR: ${{ inputs.publish_dir }}
+        run: |
+          set -euo pipefail
+          workspace="$(realpath "$GITHUB_WORKSPACE")"
+          publish_dir="$(realpath -e "$GITHUB_WORKSPACE/$PUBLISH_DIR")"
+          case "$publish_dir" in "$workspace"|"$workspace"/*) ;; *) echo "::error::Publish path must stay inside the checkout."; exit 1 ;; esac
+          test -d "$publish_dir"
+          test -f "$publish_dir/index.html"
+          echo "path=$publish_dir" >> "$GITHUB_OUTPUT"
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: false
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ steps.publish.outputs.path }}
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
