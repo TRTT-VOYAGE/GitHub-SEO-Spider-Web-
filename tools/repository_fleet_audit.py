@@ -61,7 +61,7 @@ def list_public_repositories(owner, token="", get_json=None):
             )
         else:
             path = (
-                f"/users/{encoded_owner}/repos?type=owner&visibility=public"
+                f"/users/{encoded_owner}/repos?type=owner"
                 f"&sort=full_name&direction=asc&per_page=100&page={page}"
             )
         result = getter(path)
