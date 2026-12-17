@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import ipaddress
 import json
+import re
 import socket
 import time
 import urllib.error
@@ -55,8 +56,9 @@ class CrawlConfig:
             raise CrawlError("timeout_seconds must be between 1 and 20")
         if not 1 <= self.max_bytes_per_page <= 1_000_000:
             raise CrawlError("max_bytes_per_page must be between 1 and 1000000")
+        domain_pattern = re.compile(r"^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)*[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$")
         for domain in self.allowed_domains:
-            if not domain or domain != domain.lower() or domain.startswith(".") or "/" in domain:
+            if not domain or domain != domain.lower() or not domain_pattern.fullmatch(domain):
                 raise CrawlError(f"invalid allowlisted domain: {domain!r}")
         for url in self.start_urls:
             _normalise_url(url)
@@ -70,7 +72,11 @@ def _normalise_url(url: str) -> str:
         raise CrawlError(f"only absolute HTTP(S) URLs are allowed: {url}")
     if parsed.username is not None or parsed.password is not None:
         raise CrawlError("URLs containing user information are forbidden")
-    if parsed.port not in (None, 80, 443):
+    try:
+        port = parsed.port
+    except ValueError as exc:
+        raise CrawlError("invalid URL port") from exc
+    if port not in (None, 80, 443):
         raise CrawlError("non-standard URL ports are forbidden")
     try:
         ipaddress.ip_address(parsed.hostname)
@@ -158,7 +164,7 @@ class _SEOParser(HTMLParser):
             self.description = values.get("content", "").strip()
         elif tag == "link" and "canonical" in values.get("rel", "").lower().split():
             self.canonical = values.get("href", "").strip()
-        elif tag == "a" and values.get("href"):
+        elif tag == "a" and values.get("href") and len(self.links) < 100:
             self.links.append(values["href"])
 
     def handle_endtag(self, tag: str) -> None:
@@ -191,7 +197,7 @@ class ReadOnlyCrawler:
         self.resolver = resolver
         self.sleeper = sleeper
         self._last_request_at: float | None = None
-        self._robots_cache: dict[str, RobotFileParser | None] = {}
+        self._robots_cache: dict[str, RobotFileParser | None | bool] = {}
 
     def _safe_url(self, url: str) -> str:
         normalised = _normalise_url(url)
@@ -226,8 +232,8 @@ class ReadOnlyCrawler:
             self._robots_cache[origin] = None
             return None
         if not 200 <= result.status < 300:
-            self._robots_cache[origin] = False  # type: ignore[assignment]
-            return False  # type: ignore[return-value]
+            self._robots_cache[origin] = False
+            return False
         parser = RobotFileParser()
         parser.set_url(robots_url)
         parser.parse(result.body.decode("utf-8", errors="replace").splitlines())
