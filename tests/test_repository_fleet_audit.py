@@ -1,5 +1,6 @@
 import base64
 import unittest
+import urllib.parse
 from tools.repository_fleet_audit import GitHubAPIError, audit_repository, list_public_repositories, summarize
 
 def enc(text):
@@ -45,9 +46,10 @@ class FleetAuditTests(unittest.TestCase):
             calls.append(path)
             if path == "/users/TRTT-VOYAGE":
                 return {"type": "User"}
-            if "page=1" in path:
+            page = urllib.parse.parse_qs(urllib.parse.urlsplit(path).query).get("page", [None])[0]
+            if page == "1":
                 return page_one
-            if "page=2" in path:
+            if page == "2":
                 return page_two
             raise AssertionError(path)
 
