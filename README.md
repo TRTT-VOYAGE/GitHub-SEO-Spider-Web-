@@ -1,5 +1,9 @@
 <div align="center">
 
+<a href="https://github.com/TRTT-VOYAGE/GitHub-SEO-Spider-Web-/blob/main/SYSTEM%20MAP.jpeg"><img src="https://raw.githubusercontent.com/TRTT-VOYAGE/GitHub-SEO-Spider-Web-/main/SYSTEM%20MAP.jpeg" alt="TRTT Voyage GitHub SEO Spider Web — System Map" width="100%" /></a>
+
+<img src="https://raw.githubusercontent.com/TRTT-VOYAGE/GitHub-SEO-Spider-Web-/main/Progressive%20Autonomous%20GitOps%20Scaling%20%E2%80%94%20Human-Governed%2C%20AI-Executed%2C%20GitHub-Verifi.jpeg" alt="Progressive Autonomous GitOps Scaling — Human-Governed, AI-Executed, GitHub-Verified" width="100%" />
+
 <img src="https://raw.githubusercontent.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/main/TRTT%20Voyage_%20Cosmic%20GitOps%20Crown.png" alt="TRTT Voyage Cosmic GitOps Crown — shared brand identity and six-hub operating network" width="100%" />
 
 <h2>TRTT VOYAGE · COSMIC GITOPS CROWN</h2>
@@ -204,3 +208,57 @@ The [DR-DK SOVEREIGN AI OS System Map proposal, PR #596](https://github.com/TRTT
 - Keep this repository's discovery workflow read-only toward other repositories unless a separate, explicit Owner authorization defines a scoped change.
 
 The System Map is an architecture and navigation reference, not a claim that the Spider Web is a live crawler, automatic registry synchronizer or search-ranking engine.
+---
+
+## BATCH-01 — SYSTEM MAP ROLLOUT CONTROL
+
+**Batch:** `BATCH-01-SYSTEM-MAP`  
+**Spider Web role:** central public discovery index and rollout evidence register.  
+**Shared visual:** the System Map displayed at the top of this README.  
+**Delivery rule:** one repository, one focused pull request, one accurate caption.
+
+### Shared caption
+
+> **TRTT VOYAGE SYSTEM MAP — BATCH 01**  
+> This map is a visual reference to a repository's place in the TRTT Voyage ecosystem. It describes intended portfolio relationships and governance boundaries. It does not, by itself, prove runtime integration, shared data flow, deployment coupling, active releases, or production behavior. Verify each connection against repository-specific evidence.
+
+### Owner-proposed work-item register
+
+| Batch work IDs | Group | Planned slots | Status |
+|---|---|---:|---|
+| PR 001–006 | Hub — six named core repositories | 6 | Inventory / PR state must be checked per repository |
+| PR 007–030 | Voyage — proposed labels TRTT-VOYAGE-007…030 | 24 | Canonical repository mapping NOT VERIFIED |
+| PR 031–050 | Client — proposed labels TRTT-CLIENT-031…050 | 20 | Canonical repository mapping NOT VERIFIED |
+| PR 051–075 | SEO — proposed labels TRTT-SEO-051…075 | 25 | Canonical repository mapping NOT VERIFIED |
+| PR 076–104 | Support — proposed labels TRTT-SUPPORT-076…104 | 29 | Canonical repository mapping NOT VERIFIED |
+| **Total** | **Owner-proposed rollout slots** | **104** | **Plan only; not 104 created or merged PRs** |
+
+### Six named Hub targets
+
+| Batch work ID | Repository | Proposed branch |
+|---|---|---|
+| PR 001 | `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS` | `batch-01-system-map` |
+| PR 002 | `TRTT-VOYAGE/TheRules` | `batch-01-system-map` |
+| PR 003 | `TRTT-VOYAGE/TRTT-CLIENTFLOW` | `batch-01-system-map` |
+| PR 004 | `TRTT-VOYAGE/GitHub-SEO-Spider-Web-` | `batch-01-system-map` |
+| PR 005 | `TRTT-VOYAGE/TRTTVOYAGE` — exact canonical repository identity to confirm | `batch-01-system-map` |
+| PR 006 | `TRTT-VOYAGE/TRTT-Voyage-Publishing-Website` | `batch-01-system-map` |
+
+### Work-item and PR rules
+
+- `PR 001`–`PR 104` are **Batch work-item IDs**, not GitHub-generated pull-request numbers.
+- The numbered Voyage, Client, SEO and Support names are proposed group labels, not verified repository names. Resolve each slot against the live GitHub inventory; never guess, create or rename a repository to fill a slot.
+- Inspect repository instructions, default branch, existing branches and open PRs before editing. Reuse an appropriate open PR; do not create duplicate work.
+- One PR per repository. Keep changes scoped to that repository and its role.
+- Use the shared map artwork, but write a repository-appropriate caption. Do not imply identical capabilities or unverified integrations.
+- Preserve existing files, branches, PRs and history. No deletion, force-push, direct default-branch write, merge, release or deployment is included.
+- This register is a coordination plan, not a live synchronization mechanism or proof that the 104 targets exist.
+
+### Evidence ledger for each repository
+
+Record canonical repository URL, default branch and inspected SHA; branch name; actual GitHub PR URL and number; README path and map source; caption read-back; checks actually run; untested areas; and Owner review/merge status.
+
+**Status vocabulary:** `NOT STARTED`, `INSPECTED`, `PR-READY`, `WAITING FOR OWNER`, `MERGED`, `VERIFIED`, `BLOCKED`. A planned slot is not a PR. A PR is not a merge. A merge is not proof of deployment or runtime behavior.
+
+**Owner gate:** This register documents the batch plan only. It does not grant blanket write permission across the portfolio. Follow TheRules and each repository's current Owner authorization boundary. Owner review and merge remain mandatory.
+
