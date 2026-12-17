@@ -39,18 +39,42 @@ def api_get(path, token=""):
         raise GitHubAPIError(f"GitHub API GET failed for {url}: {exc}") from exc
 
 
-def list_public_repositories(owner, token=""):
+def list_public_repositories(owner, token="", get_json=None):
+    """List only public repositories owned by a GitHub user or organization.
+
+    GitHub exposes separate list endpoints for users and organizations. Detect
+    the owner type first; never fall back to an unscoped repository search.
+    """
+    getter = get_json or (lambda path: api_get(path, token))
+    encoded_owner = urllib.parse.quote(owner, safe="")
+    profile = getter(f"/users/{encoded_owner}")
+    if not isinstance(profile, dict) or profile.get("_error") or profile.get("type") not in ("User", "Organization"):
+        raise GitHubAPIError(f"GitHub owner profile unavailable or unsupported for {owner}")
+
+    owner_type = profile["type"]
     rows, page = [], 1
     while True:
-        path = f"/orgs/{urllib.parse.quote(owner)}/repos?type=public&sort=full_name&direction=asc&per_page=100&page={page}"
-        result = api_get(path, token)
+        if owner_type == "Organization":
+            path = (
+                f"/orgs/{encoded_owner}/repos?type=public&sort=full_name"
+                f"&direction=asc&per_page=100&page={page}"
+            )
+        else:
+            path = (
+                f"/users/{encoded_owner}/repos?type=owner"
+                f"&sort=full_name&direction=asc&per_page=100&page={page}"
+            )
+        result = getter(path)
         if not isinstance(result, list):
             raise GitHubAPIError(f"Public repository listing unavailable for {owner}")
-        rows.extend(r for r in result if r.get("private") is False)
+        rows.extend(
+            repository for repository in result
+            if isinstance(repository, dict) and repository.get("private") is False
+        )
         if len(result) < 100:
             break
         page += 1
-    return sorted(rows, key=lambda r:r.get("full_name","").lower())
+    return sorted(rows, key=lambda repository: repository.get("full_name", "").casefold())
 
 
 def _optional(path, token):
