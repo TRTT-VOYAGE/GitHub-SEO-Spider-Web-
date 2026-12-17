@@ -40,7 +40,7 @@
           (hub === "all" || recordHub === hub);
       })
       .sort(function (a, b) {
-        return a.name.localeCompare(b.name);
+        return String(a.name || a.id).localeCompare(String(b.name || b.id));
       });
   }
 
