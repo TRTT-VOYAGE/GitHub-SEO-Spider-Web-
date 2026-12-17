@@ -10,6 +10,13 @@ on:
       - "tests/public-repository-directory.test.cjs"
       - "docs/SAFE-SEO-CRAWLER.md"
       - ".github/workflows/seo-spider-tests.yml"
+      - "docs/REPOSITORY-AUTO-BUILD-AND-README-CONNECTION.md"
+      - "tools/**"
+      - "templates/**"
+      - "tests/test_repository_fleet_audit.py"
+      - "tests/test_readme_connection.py"
+      - ".github/workflows/repository-fleet-audit.yml"
+      - ".github/workflows/reusable-pages-build.yml"
   push:
     branches:
       - main
@@ -20,6 +27,13 @@ on:
       - "tests/test_spider_crawler.py"
       - "tests/public-repository-directory.test.cjs"
       - ".github/workflows/seo-spider-tests.yml"
+      - "docs/REPOSITORY-AUTO-BUILD-AND-README-CONNECTION.md"
+      - "tools/**"
+      - "templates/**"
+      - "tests/test_repository_fleet_audit.py"
+      - "tests/test_readme_connection.py"
+      - ".github/workflows/repository-fleet-audit.yml"
+      - ".github/workflows/reusable-pages-build.yml"
 
 permissions:
   contents: read

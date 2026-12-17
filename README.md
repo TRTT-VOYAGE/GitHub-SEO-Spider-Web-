@@ -287,3 +287,15 @@ Record canonical repository URL, default branch and inspected SHA; branch name; 
 
 **Owner gate:** This register documents the batch plan only. It does not grant blanket write permission across the portfolio. Follow TheRules and each repository's current Owner authorization boundary. Owner review and merge remain mandatory.
 
+
+
+## Repository Auto-Build Connection
+
+The central, Owner-reviewed standard for README connection blocks, public fleet readiness audits, and reusable GitHub Pages deployment is documented in [Repository Auto-Build and README Connection](docs/REPOSITORY-AUTO-BUILD-AND-README-CONNECTION.md).
+
+- **README updater:** `tools/sync_readme_connection.py` — idempotent, managed-block-only local update.
+- **Fleet audit:** `tools/repository_fleet_audit.py` — public repositories only; GitHub REST GET requests only.
+- **Reusable Pages workflow:** `.github/workflows/reusable-pages-build.yml` — opt-in per repository through the caller template.
+- **Caller template:** `templates/trtt-pages-caller.yml`.
+
+**Status:** central tooling is proposed until Owner review and merge. This PR does not modify other repositories, enable Pages, or claim fleet-wide activation.
