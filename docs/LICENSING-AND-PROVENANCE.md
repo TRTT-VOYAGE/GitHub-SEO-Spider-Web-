@@ -18,8 +18,12 @@ The repository-wide MIT notice does not relicense third-party components. Third-
 | Five `assets/architecture/*.svg` diagrams added in this PR | MIT as original project diagrams, subject to applicable law | Keep diagram source in version control |
 | GitHub Actions referenced by immutable upstream commit SHA | Upstream license remains applicable | Retain upstream attribution and license obligations |
 | Python `jsonschema==4.23.0` test dependency | Upstream package license remains applicable | Consult package metadata / upstream license; do not relicense |
-| Existing `SYSTEM MAP.jpeg` and any other pre-existing media | **PROVENANCE NOT VERIFIED** | Owner must confirm authorship or permission before claiming it is covered by this project's MIT grant |
+| `SYSTEM MAP.jpeg` | **OWNER-ATTESTED ORIGINAL WORK** | ABU TAHER confirms he created this image and authorizes its inclusion under this repository's MIT license; attribution is recorded here |
 | Trademarks, logos, repository names and third-party marks | Not granted by this software license unless expressly stated | Follow applicable trademark and brand rules |
+
+## Owner provenance attestation
+
+ABU TAHER, repository Owner, confirms that `SYSTEM MAP.jpeg` is his original creation and that he has the rights to release it under the MIT License. This attestation applies to this named image only; it does not extend to other pre-existing media or third-party assets.
 
 ## Transparency and security
 
