@@ -17,26 +17,16 @@ from control_plane.gup import build_gup_plan
 
 
 def synthetic_portfolio() -> list[dict[str, str]]:
-    """Build a reproducible 89-public / 15-private-opaque test portfolio."""
-    public = [
+    """Build a reproducible public-only synthetic planning input."""
+    return [
         {
             "repository": f"TRTT-VOYAGE/synthetic-public-{i:03d}",
             "visibility": "PUBLIC",
             "eligibility": "ALLOWLISTED",
             "evidence_status": "VERIFIED",
         }
-        for i in range(1, 90)
+        for i in range(1, 65)
     ]
-    private = [
-        {
-            "placeholder": f"PRIVATE-OPAQUE-{i:03d}",
-            "visibility": "PRIVATE",
-            "eligibility": "BLOCKED_PRIVATE_LANE",
-            "evidence_status": "OPAQUE_ONLY",
-        }
-        for i in range(1, 16)
-    ]
-    return public + private
 
 
 def run_benchmark(iterations: int = 1000, warmup: int = 50) -> dict[str, Any]:
@@ -49,10 +39,9 @@ def run_benchmark(iterations: int = 1000, warmup: int = 50) -> dict[str, Any]:
     task = {
         "task_id": "GUP-SYNTHETIC-BENCHMARK",
         "objective": "Measure deterministic local planning performance",
-        "scope": "Synthetic public inventory and opaque private placeholders only",
+        "scope": "Synthetic public-only inventory",
         "acceptance_criteria": [
-            "All public synthetic targets are planned",
-            "All private synthetic targets remain blocked",
+            "All synthetic public targets are planned",
             "The plan remains PLAN_ONLY",
         ],
         "mode": "PLAN_ONLY",
@@ -83,11 +72,7 @@ def run_benchmark(iterations: int = 1000, warmup: int = 50) -> dict[str, Any]:
         "benchmark": "gup_local_plan_only_synthetic",
         "iterations": iterations,
         "warmup_iterations": warmup,
-        "portfolio": {
-            "total": 104,
-            "public_synthetic": 89,
-            "private_opaque_synthetic": 15,
-        },
+        "portfolio": {"public_synthetic_targets": len(repositories)},
         "latency_ms": {
             "min": round(min(ordered), 4),
             "median": round(statistics.median(ordered), 4),
@@ -108,7 +93,7 @@ def run_benchmark(iterations: int = 1000, warmup: int = 50) -> dict[str, Any]:
             "python": platform.python_version(),
         },
         "limitations": [
-            "Synthetic data only; not a live 104-repository audit",
+            "Synthetic public-only data; not a portfolio-wide audit",
             "Local planner latency only; not GPU acceleration or hardware benchmarking",
             "No GitHub API, network, branch, commit, PR, dispatch, or deployment activity",
         ],

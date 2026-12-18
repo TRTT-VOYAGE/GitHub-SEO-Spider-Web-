@@ -14,7 +14,6 @@
     "dependencies",
     "worker_partitions",
     "public_tasks",
-    "private_tasks",
     "summary",
     "execution_policy"
   ],
@@ -65,10 +64,7 @@
       "const": "PLAN_ONLY"
     },
     "status": {
-      "enum": [
-        "PLAN_READY",
-        "PLAN_READY_WITH_PRIVATE_LANE_BLOCKED"
-      ]
+      "const": "PLAN_READY"
     },
     "role_pipeline": {
       "type": "array",
@@ -207,49 +203,12 @@
         }
       }
     },
-    "private_tasks": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": [
-          "task_key",
-          "placeholder",
-          "visibility",
-          "status",
-          "reason",
-          "master_trigger_id"
-        ],
-        "properties": {
-          "task_key": {
-            "type": "string"
-          },
-          "placeholder": {
-            "type": "string",
-            "pattern": "^PRIVATE-OPAQUE-[0-9]{3}$"
-          },
-          "visibility": {
-            "const": "PRIVATE"
-          },
-          "status": {
-            "const": "BLOCKED_PRIVATE_LANE"
-          },
-          "reason": {
-            "type": "string"
-          },
-          "master_trigger_id": {
-            "type": "null"
-          }
-        }
-      }
-    },
     "summary": {
       "type": "object",
       "required": [
         "portfolio_targets",
         "public_verified_targets",
-        "private_opaque_targets",
         "public_tasks_planned",
-        "private_tasks_blocked",
         "dependency_edges",
         "worker_partitions"
       ],
@@ -257,27 +216,17 @@
         "portfolio_targets": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 104
+          "maximum": 256
         },
         "public_verified_targets": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 104
-        },
-        "private_opaque_targets": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 104
+          "maximum": 256
         },
         "public_tasks_planned": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 104
-        },
-        "private_tasks_blocked": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 104
+          "maximum": 256
         },
         "dependency_edges": {
           "type": "integer",

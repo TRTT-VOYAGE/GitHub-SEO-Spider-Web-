@@ -29,18 +29,18 @@ The logical_trigger_space module provides worker_capacities, capacity_manifest, 
 | Stable global and worker-local addressing | IMPLEMENTED IN CODE |
 | Balanced 19-partition capacity map | IMPLEMENTED IN CODE |
 | Lazy bounded range iteration | IMPLEMENTED IN CODE |
-| Regression tests | INCLUDED IN THE 102-TEST PYTHON SUITE; exact-head CI run and SHA are recorded in the PR description; rerun after every PR-head change. |
+| Regression tests | INCLUDED IN THE PYTHON TEST SUITE; exact-head CI run and SHA are recorded in the PR description; rerun after every PR-head change. |
 | One million persisted Trigger records | NOT IMPLEMENTED |
 | Live Trigger dispatch or queue processing | NOT IMPLEMENTED |
 | GitHub API calls, branch/commit/PR creation by the planner | NOT IMPLEMENTED |
-| Cross-repository writes across the 104 repositories | NOT AUTHORIZED / NOT IMPLEMENTED |
+| Cross-repository writes to other repositories | NOT AUTHORIZED / NOT IMPLEMENTED |
 | Production-scale throughput or load testing | NOT TESTED |
 
 The manifest sets dispatch_enabled=false, github_writes_enabled=false and auto_merge=false. This implementation grants no GitHub App permissions and changes no repository protections.
 
 ## Relationship to GUP and repository planning
 
-The GUP planner coordinates verified public repository tasks and keeps private placeholders opaque and blocked. Repository targets (maximum 104) and logical Trigger addresses (1,000,000) are separate dimensions and must never be conflated.
+The GUP planner coordinates verified public repository tasks and rejects non-public inputs from public planning. Repository planning and logical Trigger addresses (1,000,000) are separate dimensions and must never be conflated.
 
 ## Next implementation boundary
 

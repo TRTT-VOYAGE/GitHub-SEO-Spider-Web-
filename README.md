@@ -27,7 +27,7 @@ TRTT VOYAGE Discovery Hub is the **Discovery Hub** in the TRTT Voyage six-hub po
 **It is:**
 - A static public directory (`index.html`) with search/filter behavior and public repository links.
 - A consumer of TheRules' public-only repository graph; the browser reads the public raw JSON snapshot without GitHub credentials.
-- A local `PLAN_ONLY` GUP controller that validates task scope, public/private boundaries, evidence and dependency order, then emits deterministic work plans.
+- A local `PLAN_ONLY` GUP controller that validates task scope, public-only boundaries, evidence and dependency order, then emits deterministic work plans.
 - A local `PLAN_ONLY` repository partition planner and sparse one-million Trigger address resolver.
 - A local, opt-in crawler that inspects server-delivered HTML metadata on websites the operator is authorized to inspect.
 
