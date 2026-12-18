@@ -6,11 +6,13 @@ REGISTRY_PATH = Path(__file__).resolve().parents[1] / "config" / "public_reposit
 class PublicRepositoryFleetTests(unittest.TestCase):
     def setUp(self): self.data = json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))
     def test_complete_public_and_opaque_private_registry_is_valid(self):
-        self.assertEqual(len(self.data["nodes"]), 352); self.assertEqual(len(self.data["private_inventory"]["nodes"]), 15); self.assertEqual(validate_registry(self.data), [])
+        self.assertEqual(len(self.data["nodes"]), 352); self.assertEqual(len(self.data["private_inventory"]["nodes"]), 15); self.assertEqual(self.data["summary"]["total_forks_verified"], 367); self.assertEqual(validate_registry(self.data), [])
     def test_private_visibility_is_rejected_in_named_public_nodes(self):
         self.data["nodes"][0]["visibility"] = "private"; self.assertTrue(validate_registry(self.data))
     def test_duplicate_public_repository_is_rejected(self):
         self.data["nodes"][1]["repository"] = self.data["nodes"][0]["repository"]; self.assertTrue(validate_registry(self.data))
+    def test_fork_status_must_be_verified(self):
+        self.data["nodes"][0]["fork_status"] = "NOT_VERIFIED"; self.assertTrue(validate_registry(self.data))
     def test_private_metadata_is_rejected_from_opaque_nodes(self):
         self.data["private_inventory"]["nodes"][0]["repository"] = "TRTT-VOYAGE/secret"; self.assertTrue(validate_registry(self.data))
     def test_private_scope_cannot_be_enabled_for_public_metadata(self):
