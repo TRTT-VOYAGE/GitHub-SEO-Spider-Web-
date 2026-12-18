@@ -16,6 +16,8 @@ on:
       - "control_plane/**"
       - "tests/**"
       - "schemas/**"
+      - "docs/**"
+      - "README.md"
       - ".github/workflows/master-trigger-partitioner.yml"
 
 permissions:
