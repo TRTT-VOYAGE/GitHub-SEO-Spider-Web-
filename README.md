@@ -2,7 +2,10 @@
 
 <div align="center">
 
-<a href="https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/blob/main/SYSTEM%20MAP.jpeg"><img src="https://raw.githubusercontent.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/main/SYSTEM%20MAP.jpeg" alt="TRTT Voyage TRTT VOYAGE Discovery Hub system map" width="100%" /></a>
+<img src="assets/architecture/01-master-architecture.svg" alt="TRTT Voyage Discovery Hub master architecture — original project diagram" width="100%" />
+
+> **Media provenance note:** The pre-existing `SYSTEM MAP.jpeg` is retained in the repository but is not used as the README hero because its authorship/redistribution permission has not yet been verified. See [Licensing and provenance](docs/LICENSING-AND-PROVENANCE.md).
+
 
 **TRTT VOYAGE · DISCOVERY HUB**
 **HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**
