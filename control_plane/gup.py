@@ -11,7 +11,7 @@ WORKER_TRIGGER_IDS = MASTER_TRIGGER_IDS[1:]
 MAX_PORTFOLIO_TARGETS = 104
 _PUBLIC = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 _PRIVATE = re.compile(r"^PRIVATE-OPAQUE-[0-9]{3}$")
-_PRIVATE_FORBIDDEN = {"repository", "name", "url", "id", "repository_id", "branch", "default_branch", "description", "source", "clone_url", "html_url"}
+_PRIVATE_ALLOWED = {"placeholder", "visibility", "eligibility", "evidence_status"}
 
 
 def _text(value: Any, label: str) -> str:
@@ -41,7 +41,7 @@ def _targets(records: list[dict[str, Any]]) -> tuple[list[dict[str, str]], list[
             seen.add(key)
             public.append({"repository": name, "visibility": "PUBLIC", "eligibility": "ALLOWLISTED", "evidence_status": "VERIFIED"})
         elif record.get("visibility") == "PRIVATE":
-            if _PRIVATE_FORBIDDEN.intersection(record):
+            if set(record) - _PRIVATE_ALLOWED:
                 raise ValueError("private records must not contain repository identity or source fields")
             placeholder = record.get("placeholder")
             if not isinstance(placeholder, str) or not _PRIVATE.fullmatch(placeholder):
@@ -66,6 +66,10 @@ def _topological_order(names: set[str], edges: list[dict[str, Any]]) -> tuple[li
         source = _text(edge.get("repository"), f"dependency {i} repository")
         target = _text(edge.get("depends_on"), f"dependency {i} depends_on")
         evidence = _text(edge.get("evidence_ref"), f"dependency {i} evidence_ref")
+        if len(evidence) > 512 or any(ch.isspace() for ch in evidence):
+            raise ValueError("dependency evidence_ref must be a compact public evidence pointer")
+        if not (evidence.startswith(f"https://github.com/{source}/") or evidence.startswith("source:")):
+            raise ValueError("dependency evidence_ref must point to the source repository or a source-relative path")
         kind = edge.get("relationship_type")
         if kind not in {"source_verified_dependency", "runtime_verified_dependency"}:
             raise ValueError("dependency relationship_type is not evidence-verified")

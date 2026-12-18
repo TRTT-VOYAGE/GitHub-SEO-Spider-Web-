@@ -97,9 +97,9 @@ class BuildPartitionPlanTests(unittest.TestCase):
 
 
 class LogicalTriggerSpaceTests(unittest.TestCase):
-    def test_manifest_declares_one_billion_slots_without_materializing_records(self):
+    def test_manifest_declares_one_million_slots_without_materializing_records(self):
         manifest = capacity_manifest()
-        self.assertEqual(manifest["logical_trigger_capacity"], 1_000_000_000)
+        self.assertEqual(manifest["logical_trigger_capacity"], 1_000_000)
         self.assertEqual(manifest["materialized_record_count"], 0)
         self.assertEqual(manifest["master_trigger_count"], 20)
         self.assertEqual(manifest["coordinator"]["trigger_id"], "MT-00")
@@ -115,8 +115,8 @@ class LogicalTriggerSpaceTests(unittest.TestCase):
         self.assertEqual(len(capacities), 19)
         self.assertLessEqual(max(values) - min(values), 1)
         self.assertEqual(sum(values), LOGICAL_TRIGGER_CAPACITY)
-        self.assertEqual(values[:18], [52_631_579] * 18)
-        self.assertEqual(values[18:], [52_631_578])
+        self.assertEqual(values[:18], [52_632] * 11)
+        self.assertEqual(values[18:], [52_631] * 8)
 
     def test_first_and_last_global_ordinals_resolve(self):
         first = resolve_ordinal(1)
@@ -124,12 +124,12 @@ class LogicalTriggerSpaceTests(unittest.TestCase):
         self.assertEqual(first["logical_trigger_id"], "LT-0000000001")
         self.assertEqual(first["master_trigger_id"], "MT-01")
         self.assertEqual(first["worker_local_index"], 1)
-        self.assertEqual(last["logical_trigger_id"], "LT-1000000000")
+        self.assertEqual(last["logical_trigger_id"], "LT-0001000000")
         self.assertEqual(last["master_trigger_id"], "MT-19")
-        self.assertEqual(last["worker_local_index"], 52_631_578)
+        self.assertEqual(last["worker_local_index"], 52_631)
 
     def test_global_and_worker_local_addresses_round_trip_at_boundaries(self):
-        for ordinal in (1, 52_631_579, 52_631_580, 500_000_000, LOGICAL_TRIGGER_CAPACITY):
+        for ordinal in (1, 52_632, 52_633, 500_000, LOGICAL_TRIGGER_CAPACITY):
             address = resolve_ordinal(ordinal)
             self.assertEqual(
                 resolve_address(address["master_trigger_id"], address["worker_local_index"]),
@@ -149,7 +149,7 @@ class LogicalTriggerSpaceTests(unittest.TestCase):
         iterator = iter_trigger_addresses(LOGICAL_TRIGGER_CAPACITY - 2, LOGICAL_TRIGGER_CAPACITY)
         self.assertEqual(
             [item["logical_trigger_id"] for item in iterator],
-            ["LT-0999999998", "LT-0999999999", "LT-1000000000"],
+            ["LT-0000999998", "LT-0000999999", "LT-0001000000"],
         )
 
     def test_manifest_keeps_execution_disabled(self):

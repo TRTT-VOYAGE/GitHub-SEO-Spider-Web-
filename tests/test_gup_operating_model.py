@@ -30,7 +30,7 @@ class GupOperatingModelTests(unittest.TestCase):
                 self.assertTrue(role["outputs"])
                 self.assertTrue(role["forbidden"])
 
-    def test_one_million_namespace_is_canonical_but_reconciliation_is_blocked(self):
+    def test_one_million_namespace_matches_canonical_code_contract(self):
         namespace = self.model["trigger_namespace"]
         self.assertEqual(namespace["formula"], [20, 10, 10, 500])
         self.assertEqual(20 * 10 * 10 * 500, namespace["canonical_target"])
