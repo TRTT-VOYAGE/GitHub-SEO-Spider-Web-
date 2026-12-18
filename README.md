@@ -442,9 +442,29 @@ Do not dispatch these workflows, change their triggers, or modify their target a
 | GUP role assignment for this node | `UNASSIGNED` in the current fleet configuration. |
 | Full code/security audit of all listed repositories | `NOT PERFORMED` by this README. |
 
+
+## 10. GUP self-target README test — evidence and limits
+
+This section records a controlled documentation test against the Discovery Hub itself. The test is deliberately narrow: it checks whether the proposed GUP control plane can be treated as an autonomous repository operator, and records the actual boundary before any wider rollout.
+
+| Check | Result | Evidence / meaning |
+|---|---|---|
+| Target identity | **PASS — public target** | `TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB` is listed in the dated public-only registry snapshot. This is snapshot evidence, not a live fleet refresh. |
+| README inspection | **PASS — manually inspected** | README content was read from the exact parent PR #39 head before editing. The stale image-provenance sentence was inconsistent with the Owner attestation already recorded in the licensing document; this PR corrects that sentence. |
+| Owner image provenance | **PASS — attested** | The licensing document records ABU TAHER's explicit attestation for `SYSTEM MAP.jpeg` only. No broader ownership claim is made. |
+| GUP planner source | **PASS — code inspected** | `control_plane/gup.py` exposes `build_gup_plan()`, accepts caller-supplied public eligibility/evidence assertions and emits a deterministic `PLAN_ONLY` manifest. |
+| GUP live README/source inspection | **NOT IMPLEMENTED** | The planner does not fetch GitHub, read repository files, resolve URLs or independently verify the supplied evidence assertions. |
+| GUP branch / commit / PR creation | **DISABLED BY DESIGN** | The generated execution policy sets GitHub API access, branch creation, commit creation and PR creation to false. |
+| GUP cross-repository writes / merge / deployment | **DISABLED BY DESIGN** | The controller has no write or dispatch path; owner approval is required before any future write-capable implementation. |
+| 104-repository end-to-end control | **NOT TESTED** | The public registry snapshot contains 89 public non-fork records; this is not evidence of 104 verified targets or live fleet control. |
+
+**Test interpretation:** this PR demonstrates an Owner-authorized, evidence-led README correction prepared on a dedicated branch and submitted as a child PR against PR #39's branch. It does **not** demonstrate that GUP autonomously performed the inspection, changed a file, created a branch, or opened this PR. Those capabilities are absent from the current PLAN_ONLY controller.
+
+**Acceptance boundary:** review this child PR's exact diff and CI results. If accepted, merging this child PR updates the PR #39 working branch only; PR #39 itself remains open and unmerged until the Owner separately decides otherwise.
+
 The `Master Trigger Partitioner` GitHub Actions workflow declares `permissions: contents: read` and runs on pull requests and pushes to `main` when changes match `control_plane/**`, `tests/**`, `schemas/**`, `docs/**`, `README.md`, or the workflow file itself. It validates the registry and GUP schema JSON, installs the pinned `jsonschema==4.23.0` dependency, compiles `control_plane` and `tests`, runs the Python unit suite, and executes the bounded synthetic GUP benchmark. The workflow retains its pre-existing `workflow_dispatch` manual entry point; manually starting it runs only this same read-only validation job and does not dispatch GUP, write to target repositories, or deploy. `actions/checkout` and `actions/setup-python` are pinned to immutable upstream commit SHAs, and checkout credentials are not persisted. This workflow does not run the Node public-directory test; that test must be run separately when validating directory behavior. A README-only change does trigger this workflow because `README.md` is explicitly included in both path filters. Report the exact run link and result in the PR; do not treat missing workflow evidence as a pass.
 
-**License:** original TRTT-VOYAGE contributions in this repository are released under the [MIT License](LICENSE), subject to the ownership/authority and provenance limits in [Licensing and Provenance](docs/LICENSING-AND-PROVENANCE.md). Third-party dependencies and materials retain their own licenses. The pre-existing `SYSTEM MAP.jpeg` asset is marked **PROVENANCE NOT VERIFIED** and is not represented as an independently verified TRTT-VOYAGE-owned work.
+**License:** original TRTT-VOYAGE contributions in this repository are released under the [MIT License](LICENSE), subject to the ownership/authority and provenance limits in [Licensing and Provenance](docs/LICENSING-AND-PROVENANCE.md). Third-party dependencies and materials retain their own licenses. `SYSTEM MAP.jpeg` is **OWNER-ATTESTED ORIGINAL WORK**. ABU TAHER confirms that he created the image and authorizes its inclusion under this repository's MIT license; the image-specific attestation is recorded in [Licensing and Provenance](docs/LICENSING-AND-PROVENANCE.md). This attestation does not extend to other pre-existing or third-party assets.
 
 ## Contribution and change control
 
