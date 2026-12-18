@@ -1,27 +1,24 @@
 # Spider Web — Complete Repository Fleet Registry
 
-## Discovery snapshot
+## Repository and fork inventory snapshot
 
-On 18 Dec 2026, authenticated GitHub search returned 352 public repositories and 15 private repositories for TRTT-VOYAGE.
+Authenticated GitHub repository search on 18 Dec 2026 returned:
+- 352 public repositories matching `user:TRTT-VOYAGE is:public`.
+- 352 public fork repositories matching `user:TRTT-VOYAGE is:fork is:public` (four pages: 100 + 100 + 100 + 52).
+- 15 private repositories matching `user:TRTT-VOYAGE is:private`.
+- 15 private fork repositories matching `user:TRTT-VOYAGE is:fork is:private` (one page).
 
-All 352 public repositories are registered as named public nodes. All 15 private repositories are represented only as opaque placeholders, PRIVATE-OPAQUE-001 through PRIVATE-OPAQUE-015. The private search result verified count and visibility but did not expose names or IDs for this registry. No private identity has been inferred or fabricated.
+**Fork inventory result: 367 repositories, all 367 matched GitHub's `is:fork` search filter.** This establishes fork status from search results; it does not mean all are active, deployed, or live.
+
+All 352 public repositories are registered as named public nodes with `fork_status: FORK_VERIFIED`. The 15 private repositories are represented only as opaque placeholders, PRIVATE-OPAQUE-001 through PRIVATE-OPAQUE-015, with `fork_status: FORK_VERIFIED_OPAQUE`. Private names, URLs, actual IDs, branches, descriptions, source code and secrets are not stored in this public repository.
 
 ## Private privacy boundary
 
-This repository is public. The private inventory therefore contains no repository names, URLs, actual GitHub IDs, default branches, descriptions, source code, or secrets. The real mapping must remain in the Owner private Vault. Opaque placeholders account for private fleet membership but do not enable access or resolve individual repositories.
+The actual private-to-opaque mapping remains in the Owner's Private Vault. The opaque placeholders account for private fleet membership but do not expose identity or grant access.
 
 ## Registry behavior
 
-Inventory/enrollment only. No code, workflows, secrets, webhooks, agents, settings, target branches, or deployments are changed. Public nodes remain NOT_TESTED for live status and NOT_CODE_VERIFIED for role implementation. Private nodes remain DISCOVERED_OPAQUE, with metadata exposure and code access false.
-
-## Governance
-
-- Public repository metadata may be listed by name in this public registry.
-- Private repositories are represented only by generated opaque IDs.
-- The private-to-opaque mapping stays in the Private Vault.
-- No private code or secrets are read or published by this change.
-- Owner approval remains required for any target-repository change.
-- No direct main writes, automatic Child PRs, workflow installation, or deployment occur.
+Inventory only. No target repository was modified; no Child PRs, workflows, secrets, webhooks, agents, settings or deployments were created. Live status remains NOT_TESTED; proposed GUP roles remain NOT_CODE_VERIFIED. Fork status is verified from GitHub search filters, not from code inspection.
 
 ## Validation
 
