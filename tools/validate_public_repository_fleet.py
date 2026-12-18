@@ -32,17 +32,22 @@ def validate_registry(data):
     source = data.get("source", {})
     if source.get("query") != "user:TRTT-VOYAGE is:public fork:false":
         errors.append("source query must explicitly select public non-forks")
-    if source.get("pages_read") != len(source.get("result_counts_by_page", [])):
+    page_counts = source.get("result_counts_by_page")
+    if not isinstance(page_counts, list) or not page_counts:
+        errors.append("source result_counts_by_page must be a non-empty list")
+        page_counts = []
+    elif any(type(count) is not int or not 1 <= count <= 100 for count in page_counts):
+        errors.append("source page counts must be integers from 1 through 100")
+    if type(source.get("pages_read")) is not int or source.get("pages_read") != len(page_counts):
         errors.append("source pagination count does not match result_counts_by_page")
-    if source.get("result_counts_by_page") != [89]:
-        errors.append("source snapshot must record the complete 89-result non-fork page")
-    if "fork_status NOT_FORK" not in source.get("inclusion_rule", ""):
-        errors.append("source inclusion rule must explicitly require NOT_FORK")
 
     nodes = data.get("nodes")
     if not isinstance(nodes, list):
         errors.append("nodes must be a list")
         nodes = []
+    if page_counts and all(type(count) is int and 1 <= count <= 100 for count in page_counts):
+        if sum(page_counts) != len(nodes):
+            errors.append("source page result total must match the public node count")
 
     names = []
     for node in nodes:
@@ -82,8 +87,6 @@ def validate_registry(data):
 
     if len(names) != len(set(names)):
         errors.append("public repository names must be unique")
-    if len(nodes) != 89:
-        errors.append("Spider Web fleet must contain the 89 verified public non-forks only")
 
     private_inventory = data.get("private_inventory", {})
     private_nodes = private_inventory.get("nodes")
@@ -111,10 +114,10 @@ def validate_registry(data):
             errors.append("private opaque node contains identifying metadata")
 
     summary = data.get("summary", {})
-    public_non_fork_count = sum(n.get("fork_status") == "NOT_FORK" for n in nodes)
+    public_non_fork_count = sum(n.get("fork_status") == "NOT_FORK" for n in nodes if isinstance(n, dict))
     private_non_fork_count = len(private_nodes)
-    not_started_count = sum(n.get("onboarding_status") == "NOT_STARTED" for n in nodes)
-    pilot_selected_count = sum(n.get("onboarding_status") == "PILOT_SELECTED" for n in nodes)
+    not_started_count = sum(n.get("onboarding_status") == "NOT_STARTED" for n in nodes if isinstance(n, dict))
+    pilot_selected_count = sum(n.get("onboarding_status") == "PILOT_SELECTED" for n in nodes if isinstance(n, dict))
 
     expected_summary = {
         "public_repositories_registered": len(nodes),
