@@ -16,6 +16,12 @@ EXPECTED_TOP_LEVEL_KEYS = {
     "schema_version", "registry_id", "owner", "observed_on", "source",
     "scope", "mode", "governance", "summary", "nodes", "excluded_fork_index",
 }
+EXPECTED_NODE_KEYS = {
+    "repository", "repository_id", "default_branch", "visibility", "archived",
+    "fork_status", "fleet_status", "onboarding_status", "gup_role",
+    "role_implementation_status", "live_status", "target_repository_modified",
+    "child_pr_created", "repository_origin_status",
+}
 EXPECTED_SUMMARY_KEYS = {
     "public_repositories_registered", "pilot_selected", "onboarding_not_started",
     "archived_public_repositories", "public_forks_verified",
@@ -95,6 +101,8 @@ def validate_registry(data):
         if not isinstance(node, dict):
             errors.append("each public node must be an object")
             continue
+        if set(node) != EXPECTED_NODE_KEYS:
+            errors.append("node keys must match the strict public-only repository contract")
         name = node.get("repository")
         names.append(name)
         if not isinstance(name, str) or not name.startswith("TRTT-VOYAGE/"):

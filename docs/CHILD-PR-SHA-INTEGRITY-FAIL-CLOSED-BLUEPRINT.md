@@ -1,6 +1,6 @@
 # Child PR SHA Integrity — Fail-Closed Blueprint
 
-**Status:** Implemented in this PR branch; CI evidence pending on the resulting commit.  
+**Status:** Implemented and CI-verified on the audited PR head `b901ea380b1b22d5491ee3a39d46c81a1781a77c`; rerun required for every subsequent head.  
 **Scope:** Public GitHub pull-request workflow in this repository.  
 **Rule:** HUMAN LEADS. AI ASSISTS. GITHUB PROVES.
 
@@ -95,17 +95,25 @@ These are unit tests of the guard logic. GitHub Actions logs on the resulting PR
 
 | Requirement | Evidence / status |
 |---|---|
-| Exact PR-head checkout | Implemented; CI pending |
-| Full SHA comparison before tests | Implemented; CI pending |
-| Full SHA comparison after tests | Implemented; CI pending |
-| Merge candidate SHA comparison | Implemented; CI pending |
-| PR merge parent order validation | Implemented; CI pending |
-| Merge queue SHA validation | Implemented; CI pending |
-| Stale-run cancellation per PR | Implemented; CI pending |
+| Exact PR-head checkout | PASS — run `50299337357` on audited head `b901ea380b1b22d5491ee3a39d46c81a1781a77c` |
+| Full SHA comparison before tests | PASS — run `50299337357` on audited head `b901ea380b1b22d5491ee3a39d46c81a1781a77c` |
+| Full SHA comparison after tests | PASS — run `50299337357` on audited head `b901ea380b1b22d5491ee3a39d46c81a1781a77c` |
+| Merge candidate SHA comparison | PASS — run `50299337357` on audited head `b901ea380b1b22d5491ee3a39d46c81a1781a77c` |
+| PR merge parent order validation | PASS — run `50299337357` on audited head `b901ea380b1b22d5491ee3a39d46c81a1781a77c` |
+| Merge queue SHA validation | Implemented; merge-queue event NOT TESTED in this PR |
+| Stale-run cancellation per PR | Implemented; live cancellation race NOT TESTED |
 | Old SHA PASS cannot stand in for new SHA | Enforced by commit-bound check identity; Owner must require checks |
 | Required branch protection / ruleset | Owner configuration required; NOT ENFORCED until verified |
 | Thousands-of-PR live load test | NOT TESTED |
 | Zero-failure guarantee | Not claimed; impossible to certify from this blueprint |
+
+## Recorded CI evidence and failure history
+
+- Successful run: [Child PR SHA Integrity run 50299337357](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/actions/runs/50299337357), on PR head `b901ea380b1b22d5491ee3a39d46c81a1781a77c`.
+- Both `Exact PR HEAD` and `Merge candidate` jobs completed SUCCESS. Each ran Python compilation, 114 Python unit tests, Node public-directory tests, and its final SHA identity check. The merge-candidate job also verified ordered base/head parents.
+- First attempt [run 50299147266](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/actions/runs/50299147266) failed closed because the shallow checkout did not expose the merge parents. `fetch-depth: 2` was added; the successful second run proves the fix on that earlier head.
+- These results apply only to the recorded SHA above. This documentation/workflow update creates a new head and requires fresh CI before merge consideration.
+- Python 3.12 and `jsonschema==4.23.0` are now installed explicitly in both workflow jobs; no reliance on hosted-runner preinstalled packages is intended.
 
 ## Operational rule
 

@@ -199,12 +199,15 @@ This blueprint follows the DR-DK OS-AI Owner Memory & GitHub Operating Rules and
 | GUP role clarity | Nine roles have duties, inputs, outputs and prohibited actions; plan-only pipeline and Owner gate are tested. | PASS — SPEC + REGRESSION TESTS |
 | Spider Web contract | Public-only validation, non-public input rejection, evidence gates and dependency DAG validation implemented and tested. | PASS — PLAN_ONLY REGRESSION TESTS |
 | README audit standard | Six-field identity and operational README checks defined; individual repository README audits remain a later Owner-authorized phase. | DESIGNED — FLEET AUDIT NOT RUN |
-| One-million namespace | Canonical arithmetic, sparse resolver and boundary tests aligned to TheRules. | PASS — EXACT PR-HEAD CI / 102 PYTHON TESTS + GENERATED PLAN SCHEMA VALIDATION |
+| One-million namespace | Canonical arithmetic, sparse resolver and boundary tests aligned to TheRules. | PASS — EXACT PR-HEAD CI / 114 PYTHON TESTS + GENERATED PLAN SCHEMA VALIDATION |
 | No automation | The existing repository-scoped test workflow includes tests, schemas, docs and README path filters on pull requests and main-branch pushes; it performs registry/GUP schema JSON syntax checks, installs pinned `jsonschema==4.23.0`, runs tests and the bounded synthetic benchmark. The workflow retains a pre-existing `workflow_dispatch` manual entry point; that event runs only the same `contents: read` validation job and does not dispatch GUP or perform repository writes. No privileged workflow, GUP dispatcher, secret, permission expansion or target-repository change was introduced; the GUP planner has no network/write path. The CI actions are pinned to immutable upstream commit SHAs and checkout credentials are not persisted. | PASS — DIFF + EXACT-HEAD CI |
 | Memory alignment | Append-only, non-sensitive, separated memory layers and evidence vocabulary defined; no portfolio-wide memory ingestion performed. | DESIGNED — FLEET AUDIT NOT RUN |
 | Runtime / fleet execution | No live GUP or cross-repository execution is claimed. | NOT IMPLEMENTED / NOT TESTED |
 
 ### PR-head CI evidence — 2026-12-18
+
+The previously audited head `b901ea380b1b22d5491ee3a39d46c81a1781a77c` passed Child PR SHA Integrity run `50299337357` (both jobs; 114 Python tests and Node tests), Master Trigger Partitioner run `50299337517`, and Safe SEO Spider Tests run `50299337461`. These runs are historical evidence for that exact SHA only; this follow-up commit requires new exact-head CI before merge consideration.
+
 
 The authoritative run ID, exact current PR head SHA, test count, and benchmark measurements are recorded in the PR description after the final documentation commit. The run must be on the exact current PR head and show **SUCCESS** before this acceptance gate is treated as passed.
 

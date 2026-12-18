@@ -1,6 +1,6 @@
 # Public Repository Directory
 
-**Repository:** `TRTT-VOYAGE/GitHub-SEO-Spider-Web-`  
+**Repository:** `TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB`  
 **Registry source:** [TheRules public Spider Web graph](https://github.com/TRTT-VOYAGE/TheRules/blob/main/registry/public-spider-web-graph.json)  
 **Runtime source URL:** `https://raw.githubusercontent.com/TRTT-VOYAGE/TheRules/main/registry/public-spider-web-graph.json`
 

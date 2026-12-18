@@ -72,6 +72,10 @@ class PublicRepositoryFleetTests(unittest.TestCase):
         self.data["governance"]["public_scope_only"] = False
         self.assertTrue(validate_registry(self.data))
 
+    def test_unrecognized_non_public_identity_field_is_rejected(self):
+        self.data["nodes"][0]["non_public_repository_name"] = "SYNTHETIC-FORBIDDEN-IDENTITY"
+        self.assertTrue(validate_registry(self.data))
+
     def test_private_visibility_is_rejected_in_named_public_nodes(self):
         self.data["nodes"][0]["visibility"] = "private"
         self.assertTrue(validate_registry(self.data))
