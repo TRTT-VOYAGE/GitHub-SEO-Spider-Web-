@@ -1,0 +1,70 @@
+name: GUP Spider Web Quality Gates
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gup-spider-quality-${{ github.repository }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Exact-commit quality gates
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout immutable PR head
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+
+      - name: Install pinned validation tools
+        run: python -m pip install --disable-pip-version-check jsonschema==4.23.0 bandit==1.8.6
+
+      - name: Verify exact PR head before checks
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha }}
+        run: python tools/child_pr_sha_guard.py exact --expected "$EXPECTED_SHA" --actual "$(git rev-parse HEAD)"
+
+      - name: Compile Python sources
+        run: python -m compileall -q control_plane spider tools tests
+
+      - name: Run Python unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Run public repository directory tests
+        run: node --test tests/public-repository-directory.test.cjs
+
+      - name: Validate schemas, public boundary and changed documentation
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: python tools/quality_gates.py --base "$BASE_SHA" --head "$HEAD_SHA"
+
+      - name: Run Bandit on changed Python files
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        shell: bash
+        run: |
+          mapfile -t changed_python < <(git diff --name-only --diff-filter=ACMRT "$BASE_SHA...$HEAD_SHA" -- '*.py')
+          if (( ${#changed_python[@]} > 0 )); then
+            bandit -q --severity-level high --confidence-level high "${changed_python[@]}"
+          else
+            echo 'SKIP: no changed Python files for Bandit.'
+          fi
+
+      - name: Reconfirm immutable PR head after checks
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha }}
+        run: python tools/child_pr_sha_guard.py exact --expected "$EXPECTED_SHA" --actual "$(git rev-parse HEAD)"
