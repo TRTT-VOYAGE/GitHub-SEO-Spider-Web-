@@ -5,16 +5,13 @@
   "observed_on": "2026-12-18",
   "source": {
     "method": "GitHub repository search",
-    "query": "user:TRTT-VOYAGE is:public",
-    "pages_read": 4,
+    "query": "user:TRTT-VOYAGE is:public fork:false",
+    "pages_read": 1,
     "result_counts_by_page": [
-      100,
-      100,
-      100,
-      52
+      89
     ],
-    "inclusion_rule": "Only results with owner TRTT-VOYAGE and visibility public are included.",
-    "evidence_limit": "Search metadata verifies public discovery, default branch and archived flag only. Fork status, source-code role capability, workflows, deployment and live HTTP status were not verified."
+    "inclusion_rule": "Only repositories returned by the explicit public non-fork query for TRTT-VOYAGE are included; every named node must have visibility public and fork_status NOT_FORK.",
+    "evidence_limit": "This search snapshot verifies public visibility, GitHub non-fork classification, default branch and archived flag. It does not verify source-code role capability, workflows, deployment, live HTTP status or ongoing maintenance."
   },
   "scope": "public_repositories_only",
   "mode": "registry_only",
@@ -30,7 +27,7 @@
   "summary": {
     "public_repositories_registered": 89,
     "pilot_selected": 9,
-    "onboarding_not_started": 343,
+    "onboarding_not_started": 80,
     "archived_public_repositories": 0,
     "fork_status_not_verified": 0,
     "target_repositories_modified": 0,
