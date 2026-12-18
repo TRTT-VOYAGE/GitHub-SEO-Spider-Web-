@@ -1,0 +1,204 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/blob/main/schemas/gup-104-repository-operating-model.schema.json",
+  "title": "GUP 104 Repository Operating Model",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "document_id",
+    "status",
+    "inventory",
+    "architecture",
+    "gup_roles",
+    "trigger_namespace",
+    "memory_policy",
+    "execution_policy"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "document_id": {
+      "const": "TRTT-GUP-SPIDER-104-MASTER-001"
+    },
+    "status": {
+      "const": "BLUEPRINT_PROPOSAL"
+    },
+    "observed_at_utc": {
+      "type": "string"
+    },
+    "owner": {
+      "const": "TRTT-VOYAGE"
+    },
+    "inventory": {
+      "type": "object",
+      "required": [
+        "public_non_fork_count",
+        "private_non_fork_count",
+        "total_non_fork_count",
+        "public_fork_count",
+        "private_representation",
+        "private_identifiers_in_public_blueprint"
+      ],
+      "properties": {
+        "public_non_fork_count": {
+          "const": 89
+        },
+        "private_non_fork_count": {
+          "const": 15
+        },
+        "total_non_fork_count": {
+          "const": 104
+        },
+        "public_fork_count": {
+          "const": 263
+        },
+        "private_representation": {
+          "const": "opaque_placeholders_only"
+        },
+        "private_identifiers_in_public_blueprint": {
+          "const": false
+        }
+      }
+    },
+    "architecture": {
+      "type": "object",
+      "required": [
+        "gup_status",
+        "automation_enabled",
+        "dispatch_enabled",
+        "cross_repository_writes_enabled",
+        "auto_merge"
+      ],
+      "properties": {
+        "gup_status": {
+          "const": "PROPOSED_NOT_LIVE"
+        },
+        "automation_enabled": {
+          "const": false
+        },
+        "dispatch_enabled": {
+          "const": false
+        },
+        "cross_repository_writes_enabled": {
+          "const": false
+        },
+        "auto_merge": {
+          "const": false
+        }
+      }
+    },
+    "gup_roles": {
+      "type": "array",
+      "minItems": 9,
+      "maxItems": 9
+    },
+    "trigger_namespace": {
+      "type": "object",
+      "required": [
+        "canonical_target",
+        "formula",
+        "execution_enabled",
+        "reconciliation_status",
+        "conflict"
+      ],
+      "properties": {
+        "canonical_target": {
+          "const": 1000000
+        },
+        "formula": {
+          "const": [
+            20,
+            10,
+            10,
+            500
+          ]
+        },
+        "execution_enabled": {
+          "const": false
+        },
+        "reconciliation_status": {
+          "const": "BLOCKED"
+        },
+        "conflict": {
+          "type": "object",
+          "properties": {
+            "the_rules_capacity": {
+              "const": 1000000
+            },
+            "current_spider_web_logical_trigger_space_capacity": {
+              "const": 1000000000
+            }
+          }
+        }
+      }
+    },
+    "memory_policy": {
+      "type": "object",
+      "required": [
+        "public_memory_sensitive_data_allowed",
+        "raw_private_conversations_allowed",
+        "chatgpt_memory_is_github_ledger"
+      ],
+      "properties": {
+        "public_memory_sensitive_data_allowed": {
+          "const": false
+        },
+        "raw_private_conversations_allowed": {
+          "const": false
+        },
+        "chatgpt_memory_is_github_ledger": {
+          "const": false
+        }
+      }
+    },
+    "execution_policy": {
+      "type": "object",
+      "required": [
+        "mode",
+        "automation_enabled",
+        "workflow_dispatch_added",
+        "workflows_changed",
+        "secrets_changed",
+        "permissions_changed",
+        "target_repositories_modified",
+        "child_prs_created",
+        "owner_approval_required_before_future_rollout",
+        "owner_merges"
+      ],
+      "properties": {
+        "mode": {
+          "const": "BLUEPRINT_ONLY"
+        },
+        "automation_enabled": {
+          "const": false
+        },
+        "workflow_dispatch_added": {
+          "const": false
+        },
+        "workflows_changed": {
+          "const": false
+        },
+        "secrets_changed": {
+          "const": false
+        },
+        "permissions_changed": {
+          "const": false
+        },
+        "target_repositories_modified": {
+          "const": false
+        },
+        "child_prs_created": {
+          "const": false
+        },
+        "owner_approval_required_before_future_rollout": {
+          "const": true
+        },
+        "owner_merges": {
+          "const": true
+        }
+      }
+    }
+  }
+}

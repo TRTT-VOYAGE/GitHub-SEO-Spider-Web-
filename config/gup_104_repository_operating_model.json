@@ -1,0 +1,251 @@
+{
+  "schema_version": "1.0.0",
+  "document_id": "TRTT-GUP-SPIDER-104-MASTER-001",
+  "status": "BLUEPRINT_PROPOSAL",
+  "observed_at_utc": "2026-12-18",
+  "owner": "TRTT-VOYAGE",
+  "inventory": {
+    "scope": "Owner-identified 104 self-created repositories; GitHub classification evidence is non-fork status, not an authorship audit.",
+    "source_queries": {
+      "public_non_fork": "user:TRTT-VOYAGE is:public fork:false",
+      "private_non_fork": "user:TRTT-VOYAGE is:private fork:false"
+    },
+    "public_non_fork_count": 89,
+    "private_non_fork_count": 15,
+    "total_non_fork_count": 104,
+    "public_fork_count": 263,
+    "forks_in_operating_portfolio": false,
+    "public_registry_path": "config/public_repository_fleet.json#/public_inventory/nodes",
+    "private_registry_path": "config/public_repository_fleet.json#/private_inventory/nodes",
+    "private_representation": "opaque_placeholders_only",
+    "private_identifiers_in_public_blueprint": false
+  },
+  "architecture": {
+    "governance": "TheRules",
+    "factory": "DR-DK SOVEREIGN AI OS",
+    "discovery_registry": "TRTT-VOYAGE-DISCOVERY-HUB",
+    "owner": "ABU TAHER",
+    "ai_engineering_partner": "DIAMOND KING",
+    "gup_status": "PROPOSED_NOT_LIVE",
+    "spider_web_status": "PUBLIC_REGISTRY_AND_PLAN_ONLY_TOOLS",
+    "automation_enabled": false,
+    "dispatch_enabled": false,
+    "cross_repository_writes_enabled": false,
+    "auto_merge": false
+  },
+  "gup_roles": [
+    {
+      "id": "GUP-00",
+      "name": "Commander / Intake",
+      "responsibility": "Resolve Owner request, scope, priority, permission and acceptance criteria.",
+      "inputs": [
+        "Owner brief",
+        "active context",
+        "TheRules contract"
+      ],
+      "outputs": [
+        "task record",
+        "scope",
+        "approval checklist"
+      ],
+      "forbidden": [
+        "invent approval",
+        "expand scope"
+      ]
+    },
+    {
+      "id": "GUP-01",
+      "name": "Spider Web Registry",
+      "responsibility": "Maintain public inventory, private opaque enrollment, stable identities and evidence-backed graph edges.",
+      "inputs": [
+        "GitHub metadata",
+        "approved public registry",
+        "opaque private counts"
+      ],
+      "outputs": [
+        "visibility split",
+        "registry diff",
+        "provenance"
+      ],
+      "forbidden": [
+        "publish private identifiers",
+        "infer dependencies"
+      ]
+    },
+    {
+      "id": "GUP-02",
+      "name": "Governance & Safety",
+      "responsibility": "Check TheRules, permissions, privacy, licences, provenance and secret boundaries.",
+      "inputs": [
+        "policy versions",
+        "target metadata",
+        "proposed diff"
+      ],
+      "outputs": [
+        "policy decision",
+        "risk list"
+      ],
+      "forbidden": [
+        "relax policy",
+        "self-grant privileges"
+      ]
+    },
+    {
+      "id": "GUP-03",
+      "name": "Repository Readiness & README",
+      "responsibility": "Inspect each repository six-field identity, README, setup, tests and status.",
+      "inputs": [
+        "public source",
+        "approved private-side evidence"
+      ],
+      "outputs": [
+        "readiness report",
+        "README gaps"
+      ],
+      "forbidden": [
+        "generic README without source inspection"
+      ]
+    },
+    {
+      "id": "GUP-04",
+      "name": "Architecture & Dependency",
+      "responsibility": "Map actual interfaces and technical dependencies.",
+      "inputs": [
+        "imports",
+        "APIs",
+        "schemas",
+        "workflows",
+        "contracts"
+      ],
+      "outputs": [
+        "evidence-backed graph",
+        "ordered work plan"
+      ],
+      "forbidden": [
+        "infer from names or directory links"
+      ]
+    },
+    {
+      "id": "GUP-05",
+      "name": "Engineering Workers",
+      "responsibility": "Prepare bounded repository-specific implementation tasks.",
+      "inputs": [
+        "approved task",
+        "target branch",
+        "standards",
+        "test plan"
+      ],
+      "outputs": [
+        "scoped change",
+        "candidate commit"
+      ],
+      "forbidden": [
+        "default-branch writes",
+        "unrelated repository changes",
+        "merge"
+      ]
+    },
+    {
+      "id": "GUP-06",
+      "name": "QA / Security",
+      "responsibility": "Run applicable tests and security/privacy checks.",
+      "inputs": [
+        "exact proposed commit",
+        "acceptance criteria"
+      ],
+      "outputs": [
+        "test report",
+        "risks",
+        "untested areas"
+      ],
+      "forbidden": [
+        "mark unrun checks PASS"
+      ]
+    },
+    {
+      "id": "GUP-07",
+      "name": "Evidence & PR Steward",
+      "responsibility": "Read back changes, detect duplicates and assemble one coherent PR.",
+      "inputs": [
+        "diff",
+        "commit",
+        "test logs",
+        "policy decision"
+      ],
+      "outputs": [
+        "PR payload",
+        "changed paths",
+        "evidence index"
+      ],
+      "forbidden": [
+        "duplicate PR",
+        "claim merge or deployment"
+      ]
+    },
+    {
+      "id": "GUP-08",
+      "name": "Memory & Audit",
+      "responsibility": "Maintain append-only, non-sensitive decision and execution records.",
+      "inputs": [
+        "Owner decisions",
+        "task and PR IDs",
+        "SHAs",
+        "checks",
+        "blockers"
+      ],
+      "outputs": [
+        "dated audit entry",
+        "traceable history"
+      ],
+      "forbidden": [
+        "store secrets",
+        "private source",
+        "rewrite history"
+      ]
+    }
+  ],
+  "trigger_namespace": {
+    "canonical_target": 1000000,
+    "formula": [
+      20,
+      10,
+      10,
+      500
+    ],
+    "formula_text": "20 domains × 10 branches × 10 modules × 500 Trigger slots = 1,000,000 logical Trigger IDs",
+    "master_trigger_ids": [
+      "MT-00",
+      "MT-01..MT-19"
+    ],
+    "mt_00_role": "coordinator",
+    "mt_01_to_19_role": "logical_worker_partitions",
+    "materialized_records_by_this_blueprint": 0,
+    "execution_enabled": false,
+    "reconciliation_status": "BLOCKED",
+    "conflict": {
+      "the_rules_capacity": 1000000,
+      "current_spider_web_logical_trigger_space_capacity": 1000000000,
+      "source": "control_plane/logical_trigger_space.py",
+      "resolution": "Owner-approved contract reconciliation required; this PR does not change implementation."
+    }
+  },
+  "memory_policy": {
+    "repository_memory": "append_only_git_records",
+    "public_memory_sensitive_data_allowed": false,
+    "raw_private_conversations_allowed": false,
+    "chatgpt_memory_is_github_ledger": false,
+    "git_sqlite_cloud_memory_are_fully_synchronized": false
+  },
+  "execution_policy": {
+    "mode": "BLUEPRINT_ONLY",
+    "automation_enabled": false,
+    "workflow_dispatch_added": false,
+    "workflows_changed": false,
+    "secrets_changed": false,
+    "permissions_changed": false,
+    "target_repositories_modified": false,
+    "child_prs_created": false,
+    "owner_approval_required_before_future_rollout": true,
+    "owner_merges": true
+  }
+}

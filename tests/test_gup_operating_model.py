@@ -1,0 +1,67 @@
+import json
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class GupOperatingModelTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.model = json.loads((ROOT / "config/gup_104_repository_operating_model.json").read_text())
+
+    def test_visibility_split_reconciles_to_104_non_fork_repositories(self):
+        inventory = self.model["inventory"]
+        self.assertEqual(inventory["public_non_fork_count"], 89)
+        self.assertEqual(inventory["private_non_fork_count"], 15)
+        self.assertEqual(inventory["public_non_fork_count"] + inventory["private_non_fork_count"], 104)
+        self.assertEqual(inventory["total_non_fork_count"], 104)
+        self.assertEqual(inventory["public_fork_count"], 263)
+        self.assertFalse(inventory["private_identifiers_in_public_blueprint"])
+
+    def test_gup_roles_have_unique_ids_and_complete_contracts(self):
+        roles = self.model["gup_roles"]
+        self.assertEqual(len(roles), 9)
+        self.assertEqual(len({role["id"] for role in roles}), 9)
+        for role in roles:
+            with self.subTest(role=role["id"]):
+                self.assertTrue(role["responsibility"])
+                self.assertTrue(role["inputs"])
+                self.assertTrue(role["outputs"])
+                self.assertTrue(role["forbidden"])
+
+    def test_one_million_namespace_is_canonical_but_reconciliation_is_blocked(self):
+        namespace = self.model["trigger_namespace"]
+        self.assertEqual(namespace["formula"], [20, 10, 10, 500])
+        self.assertEqual(20 * 10 * 10 * 500, namespace["canonical_target"])
+        self.assertEqual(namespace["canonical_target"], 1_000_000)
+        self.assertEqual(namespace["conflict"]["current_spider_web_logical_trigger_space_capacity"], 1_000_000_000)
+        self.assertEqual(namespace["reconciliation_status"], "BLOCKED")
+        self.assertFalse(namespace["execution_enabled"])
+
+    def test_no_automation_or_cross_repository_writes_are_enabled(self):
+        architecture = self.model["architecture"]
+        execution = self.model["execution_policy"]
+        self.assertFalse(architecture["automation_enabled"])
+        self.assertFalse(architecture["dispatch_enabled"])
+        self.assertFalse(architecture["cross_repository_writes_enabled"])
+        self.assertFalse(execution["automation_enabled"])
+        self.assertFalse(execution["workflow_dispatch_added"])
+        self.assertFalse(execution["workflows_changed"])
+        self.assertFalse(execution["secrets_changed"])
+        self.assertFalse(execution["permissions_changed"])
+        self.assertFalse(execution["target_repositories_modified"])
+        self.assertFalse(execution["child_prs_created"])
+        self.assertTrue(execution["owner_approval_required_before_future_rollout"])
+        self.assertTrue(execution["owner_merges"])
+
+    def test_memory_boundaries_are_explicit(self):
+        memory = self.model["memory_policy"]
+        self.assertFalse(memory["public_memory_sensitive_data_allowed"])
+        self.assertFalse(memory["raw_private_conversations_allowed"])
+        self.assertFalse(memory["chatgpt_memory_is_github_ledger"])
+        self.assertFalse(memory["git_sqlite_cloud_memory_are_fully_synchronized"])
+
+
+if __name__ == "__main__":
+    unittest.main()
