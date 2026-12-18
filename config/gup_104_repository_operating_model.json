@@ -250,6 +250,6 @@
     "commit_creation": false,
     "pr_creation": false,
     "deployment": false,
-    "workflow_change_scope": "Existing repository-scoped test workflow only: include tests/**, schemas/**, docs/** and README.md in pull_request and main-branch push path filters; retain the pre-existing workflow_dispatch entry point, which runs only the same contents:read validation job and does not dispatch GUP or write to target repositories; run registry and GUP schema JSON syntax checks, install pinned jsonschema==4.23.0 for generated run-plan instance validation, and run the bounded synthetic GUP planner benchmark. Pin actions/checkout v7.0.1 and actions/setup-python v7.1.0 by immutable commit SHA, and disable checkout credential persistence. No privileged workflow, GUP dispatcher, permission expansion, secret or deployment change."
+    "workflow_change_scope": "Existing repository-scoped validation workflows only: the Master Trigger Partitioner workflow covers tests/**, schemas/**, docs/** and README.md in pull_request and main-branch push path filters; the Safe SEO Spider Tests workflow installs the same pinned jsonschema==4.23.0 dependency because it discovers the full Python unittest suite; both workflows pin actions/checkout v7.0.1 and actions/setup-python v7.1.0 by immutable commit SHA, and checkout credential persistence is disabled. No privileged workflow, GUP dispatcher, permission expansion, secret or deployment change."
   }
 }

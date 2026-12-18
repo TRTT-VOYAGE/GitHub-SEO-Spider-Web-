@@ -61,7 +61,7 @@ class GupOperatingModelTests(unittest.TestCase):
         self.assertFalse(execution["automation_enabled"])
         self.assertFalse(execution["workflow_dispatch_added"])
         self.assertTrue(execution["workflows_changed"])
-        self.assertIn("test workflow only", execution["workflow_change_scope"])
+        self.assertIn("test workflows only", execution["workflow_change_scope"])
         self.assertFalse(execution["secrets_changed"])
         self.assertFalse(execution["permissions_changed"])
         self.assertFalse(execution["target_repositories_modified"])
