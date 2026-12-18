@@ -242,7 +242,7 @@
     "mode": "GUP_PLAN_ONLY",
     "automation_enabled": false,
     "workflow_dispatch_added": false,
-    "workflows_changed": false,
+    "workflows_changed": true,
     "secrets_changed": false,
     "permissions_changed": false,
     "target_repositories_modified": false,
@@ -255,6 +255,7 @@
     "branch_creation": false,
     "commit_creation": false,
     "pr_creation": false,
-    "deployment": false
+    "deployment": false,
+    "workflow_change_scope": "Existing repository-scoped test workflow only: broaden tests/** and schemas/** path filters and run the bounded synthetic GUP planner benchmark; no privileged workflow, dispatch, permissions, secrets or deployment change."
   }
 }
