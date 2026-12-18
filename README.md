@@ -1,8 +1,8 @@
-# GitHub SEO Spider Web
+# TRTT VOYAGE Discovery Hub
 
 <div align="center">
 
-<a href="https://github.com/TRTT-VOYAGE/GitHub-SEO-Spider-Web-/blob/main/SYSTEM%20MAP.jpeg"><img src="https://raw.githubusercontent.com/TRTT-VOYAGE/GitHub-SEO-Spider-Web-/main/SYSTEM%20MAP.jpeg" alt="TRTT Voyage GitHub SEO Spider Web system map" width="100%" /></a>
+<a href="https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/blob/main/SYSTEM%20MAP.jpeg"><img src="https://raw.githubusercontent.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/main/SYSTEM%20MAP.jpeg" alt="TRTT Voyage TRTT VOYAGE Discovery Hub system map" width="100%" /></a>
 
 **TRTT VOYAGE · DISCOVERY HUB**
 **HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**
@@ -13,7 +13,7 @@
 
 ## Repository identity — TheRules six-field contract
 
-> **Repo Name:** `TRTT-VOYAGE/GitHub-SEO-Spider-Web-`
+> **Repo Name:** `TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB`
 > **Job:** Discovery Hub — publish public repository navigation, consume the approved public portfolio registry, and provide local plan-only repository partitioning plus an opt-in read-only SEO metadata crawler.
 > **Connects To:** [TheRules public Spider Web graph](https://github.com/TRTT-VOYAGE/TheRules/blob/main/registry/public-spider-web-graph.json) as a read-only public data source; [TheRules GitOps policy](https://github.com/TRTT-VOYAGE/TheRules/blob/main/docs/governance/OWNER-GOVERNED-GITOPS-PIPELINE.md) as governance. These are registry/data and policy relationships, not permission to write to other repositories.
 > **Input:** Public registry JSON, authored public project links, explicitly allowlisted repository manifests for local planning, and explicitly supplied website start URLs plus hostname allowlists for crawler runs.
@@ -22,7 +22,7 @@
 
 ## 1. What this repository is — and is not
 
-GitHub SEO Spider Web is the **Discovery Hub** in the TRTT Voyage six-hub portfolio. It helps a visitor find public projects and understand their documented portfolio roles. It also contains two separate local tools: a deterministic, fail-closed Master Trigger partition planner and a bounded website metadata crawler.
+TRTT VOYAGE Discovery Hub is the **Discovery Hub** in the TRTT Voyage six-hub portfolio. It helps a visitor find public projects and understand their documented portfolio roles. It also contains two separate local tools: a deterministic, fail-closed Master Trigger partition planner and a bounded website metadata crawler.
 
 **It is:**
 - A static public directory (`index.html`) with search/filter behavior and public repository links.
@@ -44,7 +44,7 @@ The intended responsibility split is:
 |---|---|
 | **TheRules — Governance** | Defines Owner authority, security/privacy boundaries, required approvals, evidence and GitOps rules. |
 | **DR-DK SOVEREIGN AI OS — Factory / Orchestration** | Owns the proposed Master PR workflow: task scope, execution coordination, validation, PR preparation and evidence collection under Owner authorization. |
-| **GitHub SEO Spider Web — Discovery** | Supplies public target discovery, repository metadata links and a deterministic plan-only partition of an explicitly verified/allowlisted manifest. |
+| **TRTT VOYAGE Discovery Hub — Discovery** | Supplies public target discovery, repository metadata links and a deterministic plan-only partition of an explicitly verified/allowlisted manifest. |
 | **Target repository — Implementation** | Receives its own scoped change through its own branch and PR; it owns its code and product behavior. |
 
 ### What is implemented here
@@ -84,8 +84,8 @@ Useful canonical references:
 ### A. Get the repository
 
 ```bash
-git clone https://github.com/TRTT-VOYAGE/GitHub-SEO-Spider-Web-.git
-cd GitHub-SEO-Spider-Web-
+git clone https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB.git
+cd TRTT-VOYAGE-DISCOVERY-HUB
 python --version
 ```
 
@@ -132,7 +132,7 @@ The Python suite covers crawler, partitioner, registry and readiness-related mod
 - **Portfolio hub:** `discovery` — one of the six operating hubs, alongside Factory, Governance, CRM Product, Publishing and Presentation.
 - **Public graph position:** one of the **89 public non-fork repository records** in TheRules public graph snapshot observed on 2026-12-17. This is a membership statement, not a rank or maturity score.
 - **104-record context:** the Spider fleet configuration represents 104 non-fork records in its snapshot: 89 public and 15 private opaque placeholders. Private repository names, URLs, IDs, branches and code are intentionally excluded from public output.
-- **Evidence caveat:** the current main-branch fleet configuration's source-query metadata is inconsistent with its 89 registered public nodes. [PR #35](https://github.com/TRTT-VOYAGE/GitHub-SEO-Spider-Web-/pull/35) proposes reconciling the query and onboarding counts; it remains a separate Owner-review item until merged.
+- **Evidence caveat:** the current main-branch fleet configuration's source-query metadata is inconsistent with its 89 registered public nodes. [PR #35](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/pull/35) proposes reconciling the query and onboarding counts; it remains a separate Owner-review item until merged.
 - **This repository's node status in the current fleet config:** `DISCOVERED`, `onboarding: NOT_STARTED`, `gup_role: UNASSIGNED`, `role implementation: NOT_CODE_VERIFIED`, `live status: NOT_TESTED`.
 
 Therefore, Spider Web is **one public Discovery repository within the 104-record non-fork portfolio snapshot**. It is not “repository number one”, not the owner of the other 103 repositories, and not proof that all 104 are integrated or operational. Counts are dated evidence, not a real-time guarantee.
