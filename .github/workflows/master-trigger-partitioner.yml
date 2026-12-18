@@ -5,16 +5,16 @@ on:
   pull_request:
     paths:
       - "control_plane/**"
-      - "tests/test_partitioner.py"
-      - "schemas/master-trigger-registry.schema.json"
+      - "tests/**"
+      - "schemas/**"
       - ".github/workflows/master-trigger-partitioner.yml"
   push:
     branches:
       - main
     paths:
       - "control_plane/**"
-      - "tests/test_partitioner.py"
-      - "schemas/master-trigger-registry.schema.json"
+      - "tests/**"
+      - "schemas/**"
       - ".github/workflows/master-trigger-partitioner.yml"
 
 permissions:
