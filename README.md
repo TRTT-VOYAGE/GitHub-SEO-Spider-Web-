@@ -11,6 +11,141 @@
 
 > **One-line purpose:** A public, evidence-led directory for discovering TRTT Voyage repositories, with a separate opt-in, bounded, read-only crawler for inspecting authorized websites' basic SEO metadata.
 
+## 0. Owner's visual master dashboard — GitHub / GUP / GPU plan
+
+> **Purpose:** Let ABU TAHER inspect the public-facing portfolio map, logical GPU/MT plan, GUP responsibilities, evidence state and approval gates before deciding whether to merge PR #39.
+>
+> **Important truth label:** “GPU plan” here means the proposed logical planning/allocation architecture. This repository does **not** prove that physical GPUs, 20 deployed workers, live GUP agents, or automated cross-repository execution exist. The implemented controller is local and `PLAN_ONLY`.
+
+### At-a-glance — dated public evidence
+
+| View | Current evidence | What it does not prove |
+|---|---|---|
+| Public Spider Web registry | **89 public, non-fork repository records**, observed 2026-12-18 | Complete account inventory, private-repository totals, code audit or live integration |
+| Logical Trigger address space | **1,000,000 sparse logical addresses** | One million active jobs, stored records or executions |
+| Master Trigger layout | **MT-00 coordinator + MT-01…MT-19 planning partitions** | 20 physical GPUs or deployed worker agents |
+| GUP roles | **GUP-00…GUP-08** documented responsibilities | Nine running agents or autonomous permissions |
+| GUP controller | Local deterministic **PLAN_ONLY** planner | GitHub API writes, dispatch, child-PR creation, merge or deployment |
+| Child PR SHA guard | Exact-head and merge-candidate identity checks implemented; current PR head CI evidence linked below | Zero failures, guaranteed runner availability or enforced branch protection |
+| Fleet audit | Public metadata / registry snapshot only | Full source, security, README and runtime audit of every repository |
+
+### The six public operating hubs
+
+These are responsibility groupings and navigation links—not six merge authorities and not proof of technical integration.
+
+| Hub | Repository | Intended responsibility |
+|---|---|---|
+| **Governance** | [TheRules](https://github.com/TRTT-VOYAGE/TheRules) | Owner rules, privacy, GitOps policy and evidence contracts |
+| **Factory / OS-AI** | [DR-DK SOVEREIGN AI OS](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS) | Future governed orchestration and engineering workflow |
+| **Discovery** | [TRTT-VOYAGE-DISCOVERY-HUB](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB) | Public repository directory, Spider Web map and PLAN_ONLY planning |
+| **CRM Product** | [TRTT-CLIENTFLOW](https://github.com/TRTT-VOYAGE/TRTT-CLIENTFLOW) | CRM product source and product runtime |
+| **Publishing** | [TRTT-Voyage-Publishing-Website](https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website) | Publishing website and editorial workflow |
+| **Presentation** | [TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER](https://github.com/TRTT-VOYAGE/TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER) | Blog theme, presentation and UI work |
+
+### Master architecture — who decides, plans and owns code
+
+```mermaid
+flowchart TD
+    OWNER["ABU TAHER<br/>Owner · priority · approval · merge"] --> RULES["TheRules<br/>Governance · privacy · GitOps"]
+    RULES --> GUP["GUP-00…GUP-08<br/>Local PLAN_ONLY planning"]
+    GUP --> WEB["Spider Web<br/>Public registry + evidence graph"]
+    WEB --> MT["Master Trigger layout<br/>MT-00 coordinator"]
+    MT --> PARTS["MT-01…MT-19<br/>Logical planning partitions"]
+    PARTS --> TARGETS["Individually approved target repositories"]
+    TARGETS -. "separate scoped PRs only" .-> OWNER
+    OS["DR-DK SOVEREIGN AI OS<br/>Future Factory / orchestration"] -. "planned coordination" .-> GUP
+```
+
+**Read the arrows carefully:** the diagram describes responsibility and intended information flow. The implemented GUP and MT tools produce local plans only; they do not call GitHub, create target branches, open child PRs, or execute work. Every target repository remains its own source of truth.
+
+### GPU / Master Trigger logical layout
+
+| Logical slot | Planned responsibility | Current state |
+|---|---|---|
+| **MT-00** | Coordinator / plan assembly; receives no repository targets | Documented planning role |
+| **MT-01…MT-19** | 19 bounded worker partitions for eligible, verified public targets | Deterministic local partition plan only |
+| **Trigger address space** | 20 × 10 × 10 × 500 = **1,000,000** logical addresses | Sparse resolver implemented; zero records materialized |
+
+The partitioner accepts only canonical repository names with `eligibility: ALLOWLISTED` and `evidence_status: VERIFIED`. It rejects malformed, duplicate, unapproved or unverified records. The documented 104-target value is a planner capacity limit—not evidence that 104 targets have been inventoried, approved or loaded. See [Master Trigger Partitioner](docs/MASTER-TRIGGER-PARTITIONER.md) and [Logical Trigger Address Space](docs/ONE-BILLION-LOGICAL-TRIGGER-ADDRESS-SPACE.md).
+
+### GUP responsibility map
+
+| Role | Planned responsibility | Authority boundary |
+|---|---|---|
+| **GUP-00** | Owner intake, task scope and acceptance | Cannot invent approval |
+| **GUP-01** | Public Spider Web registry and provenance | Public records only |
+| **GUP-02** | Governance, privacy, safety and licence checks | Cannot grant itself privileges |
+| **GUP-03** | Repository readiness and README inspection | Reports evidence; does not claim unrun audits |
+| **GUP-04** | Dependency validation and ordering | Checks supplied assertions/graph shape; does not independently prove external dependencies |
+| **GUP-05** | Owner approval gate | Waits for explicit Owner decision |
+| **GUP-06** | Quality, tests and SHA evidence | Reports exact commit-bound results |
+| **GUP-07** | PR preparation and evidence package | No self-approval or merge |
+| **GUP-08** | Audit ledger and status reporting | Records PASS / FAIL / NOT TESTED / NOT VERIFIED / BLOCKED |
+
+These are nine documented logical responsibilities—not nine deployed agents. See the [GUP + Spider Web Master Blueprint](docs/GUP-SPIDER-WEB-104-REPOSITORY-MASTER-BLUEPRINT.md).
+
+### Public Spider Web — inspect the actual repository list
+
+- [Open the public repository directory](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB) — browse the searchable directory UI.
+- [Open the public graph JSON](https://github.com/TRTT-VOYAGE/TheRules/blob/main/registry/public-spider-web-graph.json) — inspect the dated public-only node records and relationship semantics.
+- [Open the six-hub governance and architecture contract](https://github.com/TRTT-VOYAGE/TheRules/blob/main/docs/104-REPOSITORY-SPIDER-WEB-EXECUTION-CONTRACT.md).
+
+The graph's edges are public portfolio/navigation relationships. They are **not** technical dependency proofs, runtime connections, shared databases, deployed services or evidence that repositories have been code-audited. Unclassified repositories remain unclassified until their README/source is inspected. Non-public repository identities and counts are intentionally not shown.
+
+### Readiness and evidence gates
+
+| Gate | Status at this README update | Evidence / next requirement |
+|---|---|---|
+| Public registry privacy | **PASS — current public snapshot** | Public-only records; strict registry-key validation and negative regression test |
+| GUP planner | **PASS — PLAN_ONLY tests** | Local deterministic planning; no remote execution |
+| MT partitioner | **PASS — PLAN_ONLY tests** | Allowlist + verified-evidence input contract |
+| Trigger resolver | **PASS — sparse implementation** | One-million address space; zero materialized records |
+| Exact PR HEAD SHA | **PASS — current PR head** | [Child PR SHA Integrity run](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/actions/runs/50314179449) |
+| Merge candidate SHA | **PASS — current PR head** | Same run; both jobs successful and ordered parent check passed |
+| Master Trigger Partitioner CI | **PASS — current PR head** | [Workflow run](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/actions/runs/50314179338) |
+| Safe SEO Spider CI | **PASS — current PR head** | [Workflow run](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/actions/runs/50314179402) |
+| Branch protection / required checks | **NOT ENFORCED / NOT VERIFIED** | Owner must inspect repository Settings → Branches / Rulesets; read access to branch protection was denied |
+| Full public fleet source/security audit | **NOT DONE** | Audit each repository independently with exact-SHA evidence |
+| Live GUP dispatch / child PR orchestration | **NOT IMPLEMENTED** | Separate design, threat model, permission review and explicit Owner authorization required |
+| Physical GPU capacity / production load | **NOT TESTED** | No hardware inventory, live GPU benchmark or fleet-scale load test claimed |
+| Production deployment / runtime integration | **NOT VERIFIED** | Product-specific deployment and integration acceptance required |
+
+### Owner approval and merge flow
+
+```mermaid
+flowchart TD
+    A["AI inspects and prepares one scoped change"] --> B["Exact-head tests + diff + privacy review"]
+    B --> C{"All applicable evidence PASS?"}
+    C -- "No" --> D["STOP · fix or mark BLOCKED / NOT TESTED"]
+    C -- "Yes" --> E["Open / update the scoped PR"]
+    E --> F["ABU TAHER reviews the exact PR head"]
+    F --> G{"Explicit approval for this PR?"}
+    G -- "No" --> H["WAITING FOR OWNER · no merge"]
+    G -- "Yes" --> I["Owner performs the merge"]
+    I --> J["Read back merge commit and changed files"]
+```
+
+**Owner rule:** AI may prepare evidence and PRs within the applicable repository rules. AI must never self-approve or merge. Each PR requires the Owner's explicit approval for that specific PR and target repository. For PR #39, ABU TAHER has stated that he alone will perform the merge.
+
+### PR #39 review panel — current evidence snapshot
+
+- **PR:** [#39 — Public Spider Web master blueprint](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/pull/39)
+- **Recorded exact head:** `a41c5bb52b1a59fb39eb796f776579e65b2d8e75`
+- **State:** OPEN / NOT MERGED at the last verified read-back.
+- **Scope rating:** 100% applies only to the documented GUP + Spider Web BLUEPRINT / PLAN_ONLY deliverable scope—not the whole OS-AI, fleet, GPU hardware, production or live automation.
+- **Current-head CI:** 3 workflows successful; SHA Integrity includes both Exact PR HEAD and Merge candidate jobs.
+- **Owner action:** inspect the latest diff and confirm the current head and checks in GitHub before personally merging. Any new commit invalidates the old exact-head CI evidence until fresh runs pass.
+
+### Read this dashboard with the detailed source documents
+
+1. [GUP + Spider Web master blueprint](docs/GUP-SPIDER-WEB-104-REPOSITORY-MASTER-BLUEPRINT.md)
+2. [Master Trigger partitioner contract](docs/MASTER-TRIGGER-PARTITIONER.md)
+3. [Child PR SHA integrity blueprint](docs/CHILD-PR-SHA-INTEGRITY-FAIL-CLOSED-BLUEPRINT.md)
+4. [Public repository directory data contract](docs/PUBLIC-REPOSITORY-DIRECTORY.md)
+5. [TheRules execution contract](https://github.com/TRTT-VOYAGE/TheRules/blob/main/docs/104-REPOSITORY-SPIDER-WEB-EXECUTION-CONTRACT.md)
+
+---
+
 ## Repository identity — TheRules six-field contract
 
 > **Repo Name:** `TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB`
@@ -139,7 +274,7 @@ The Python suite covers the GUP planner, Trigger address resolver, crawler, part
 ## 5. Position in the Owner-designated portfolio
 
 - **Portfolio hub:** `discovery` — one of the six operating hubs, alongside Factory, Governance, CRM Product, Publishing and Presentation.
-- **Public graph position:** one of the **89 public non-fork repository records** in TheRules public graph snapshot observed on 2026-12-17. This is a membership statement, not a rank or maturity score.
+- **Public graph position:** one of the **89 public non-fork repository records** in TheRules public graph snapshot observed on 2026-12-18. This is a membership statement, not a rank or maturity score.
 - **Public-only registry:** the Spider fleet configuration contains public repository records only. Non-public inventory, opaque placeholders, visibility-specific counts and cross-visibility totals are excluded.
 - **Evidence caveat:** the current main-branch fleet configuration's source-query metadata is inconsistent with its 89 registered public nodes. [PR #35](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/pull/35) proposes reconciling the query and onboarding counts; it remains a separate Owner-review item until merged.
 - **This repository's node status in the current fleet config:** `DISCOVERED`, `onboarding: NOT_STARTED`, `gup_role: UNASSIGNED`, `role implementation: NOT_CODE_VERIFIED`, `live status: NOT_TESTED`.
