@@ -7,6 +7,7 @@ on:
       - "control_plane/**"
       - "tests/**"
       - "schemas/**"
+      - "docs/**"
       - ".github/workflows/master-trigger-partitioner.yml"
   push:
     branches:
@@ -31,8 +32,11 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Validate registry schema JSON
-        run: python -m json.tool schemas/master-trigger-registry.schema.json > /dev/null
+      - name: Validate registry and GUP schema JSON
+        run: |
+          python -m json.tool schemas/master-trigger-registry.schema.json > /dev/null
+          python -m json.tool schemas/gup-104-repository-operating-model.schema.json > /dev/null
+          python -m json.tool schemas/gup-run-plan.schema.json > /dev/null
       - name: Install pinned JSON Schema validator
         run: python -m pip install --disable-pip-version-check jsonschema==4.23.0
       - name: Compile planner and tests
