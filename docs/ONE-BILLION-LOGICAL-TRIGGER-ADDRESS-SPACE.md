@@ -29,7 +29,7 @@ The logical_trigger_space module provides worker_capacities, capacity_manifest, 
 | Stable global and worker-local addressing | IMPLEMENTED IN CODE |
 | Balanced 19-partition capacity map | IMPLEMENTED IN CODE |
 | Lazy bounded range iteration | IMPLEMENTED IN CODE |
-| Regression tests | ADDED; CI RESULT PENDING |
+| Regression tests | INCLUDED IN THE 102-TEST PYTHON SUITE; exact-head CI run and SHA are recorded in the PR description; rerun after every PR-head change. |
 | One million persisted Trigger records | NOT IMPLEMENTED |
 | Live Trigger dispatch or queue processing | NOT IMPLEMENTED |
 | GitHub API calls, branch/commit/PR creation by the planner | NOT IMPLEMENTED |

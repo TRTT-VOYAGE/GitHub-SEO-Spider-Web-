@@ -14,7 +14,7 @@
 
 This blueprint is the GUP operating specification for classifying, governing, inspecting and planning work across the Owner's 104-repository portfolio through Spider Web. A deterministic local PLAN_ONLY controller is implemented in this PR; live scheduling and execution remain disabled.
 
-This pull request changes **only this Discovery Hub repository**. It adds an offline PLAN_ONLY GUP controller and aligns the sparse Trigger address implementation to TheRules. It does not activate automation, dispatch triggers, install agents, modify any of the other 103 repositories, create child PRs, or access private repository source.
+This pull request changes **only this Discovery Hub repository**. It adds an offline PLAN_ONLY GUP controller and aligns the sparse Trigger address implementation to TheRules. It does not activate automation, dispatch GUP/worker triggers, install agents, modify any of the other 103 repositories, create child PRs, or access private repository source.
 
 The Owner identifies this portfolio as 104 self-created repositories. Current GitHub inventory evidence classifies 104 non-fork repositories under `TRTT-VOYAGE`; GitHub's fork classification is not an independent authorship audit. This distinction is retained rather than overstating what the API proves.
 
@@ -182,7 +182,7 @@ No stage automatically authorizes the next. A failed or unknown target is isolat
 | Draft plans, tests, schemas and PR-ready changes | Allowed within this PR's scope. |
 | Modify another repository | Requires separate, exact Owner authorization. |
 | Create target branches or child PRs | Requires separate, exact Owner authorization. |
-| Dispatch workflows or enable automation | **Disabled / not authorized by this PR.** |
+| Dispatch GUP work or enable automation | **Disabled / not authorized by this PR.** The pre-existing manual `workflow_dispatch` entry point runs only the read-only validation job. |
 | Read, create or rotate secrets / change permissions | Owner-only, separate authorization and secure workflow. |
 | Merge, force-push, delete branches, write default branch | Prohibited for the AI partner. |
 | Deploy, publish, change billing or external services | Owner-only, separate authorization. |
@@ -209,8 +209,8 @@ This blueprint follows the DR-DK OS-AI Owner Memory & GitHub Operating Rules and
 | GUP role clarity | Nine roles have duties, inputs, outputs and prohibited actions; plan-only pipeline and Owner gate are tested. | PASS — SPEC + REGRESSION TESTS |
 | Spider Web contract | Public/private validation, evidence gates and dependency DAG validation implemented and tested. | PASS — PLAN_ONLY REGRESSION TESTS |
 | README audit standard | Six-field identity and operational README checks defined; 104 individual README audits remain a later Owner-authorized phase. | DESIGNED — FLEET AUDIT NOT RUN |
-| One-million namespace | Canonical arithmetic, sparse resolver and boundary tests aligned to TheRules. | PASS — EXACT PR-HEAD CI / 101 PYTHON TESTS + GENERATED PLAN SCHEMA VALIDATION |
-| No automation | The existing repository-scoped test workflow includes tests, schemas, docs and README path filters on pull requests and main-branch pushes; it performs registry/GUP schema JSON syntax checks, installs pinned `jsonschema==4.23.0`, runs tests and the bounded synthetic benchmark. No privileged workflow, dispatcher, secret, permission or target repository was changed; the GUP planner has no network/write path. | PASS — DIFF + EXACT-HEAD CI |
+| One-million namespace | Canonical arithmetic, sparse resolver and boundary tests aligned to TheRules. | PASS — EXACT PR-HEAD CI / 102 PYTHON TESTS + GENERATED PLAN SCHEMA VALIDATION |
+| No automation | The existing repository-scoped test workflow includes tests, schemas, docs and README path filters on pull requests and main-branch pushes; it performs registry/GUP schema JSON syntax checks, installs pinned `jsonschema==4.23.0`, runs tests and the bounded synthetic benchmark. The workflow retains a pre-existing `workflow_dispatch` manual entry point; that event runs only the same `contents: read` validation job and does not dispatch GUP or perform repository writes. No privileged workflow, GUP dispatcher, secret, permission expansion or target-repository change was introduced; the GUP planner has no network/write path. The CI actions are pinned to immutable upstream commit SHAs and checkout credentials are not persisted. | PASS — DIFF + EXACT-HEAD CI |
 | Memory alignment | Append-only, non-sensitive, separated memory layers and evidence vocabulary defined; no 104-repository memory ingestion performed. | DESIGNED — FLEET AUDIT NOT RUN |
 | Runtime / fleet execution | No live GUP or cross-repository execution is claimed. | NOT IMPLEMENTED / NOT TESTED |
 
