@@ -28,7 +28,7 @@ class PublicRepositoryFleetTests(unittest.TestCase):
         self.assertTrue(validate_registry(self.data))
 
     def test_private_specific_aggregate_counts_are_rejected(self):
-        self.data["summary"]["private_non_fork_repositories_verified"] = 15
+        self.data["summary"]["private_non_fork_repositories_verified"] = 7
         self.assertTrue(validate_registry(self.data))
 
     def test_private_search_query_is_rejected(self):

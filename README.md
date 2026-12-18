@@ -194,7 +194,7 @@ Do not dispatch these workflows, change their triggers, or modify their target a
 - [Master Trigger Partitioner — plan-only contract](docs/MASTER-TRIGGER-PARTITIONER.md)
 - [Master Trigger Control Plane Foundation](docs/MASTER-TRIGGER-CONTROL-PLANE-FOUNDATION.md)
 - [One-Million Logical Trigger Address Space](docs/ONE-BILLION-LOGICAL-TRIGGER-ADDRESS-SPACE.md)
-- [GUP + Spider Web — 104-Repository Master Blueprint](docs/GUP-SPIDER-WEB-104-REPOSITORY-MASTER-BLUEPRINT.md)
+- [GUP + Spider Web — Public Repository Master Blueprint](docs/GUP-SPIDER-WEB-104-REPOSITORY-MASTER-BLUEPRINT.md)
 - [Public Repository Fleet Registry](docs/public-repository-fleet-registry.md)
 - [Public Fork Repository Index](docs/public-fork-repository-index.md)
 - [TRTT GitOps Evidence Ledger Blueprint](docs/TRTT-GITOPS-EVIDENCE-LEDGER-BLUEPRINT.md)

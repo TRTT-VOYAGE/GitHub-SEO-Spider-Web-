@@ -28,7 +28,7 @@ class GupOperatingModelTests(unittest.TestCase):
         Draft202012Validator.check_schema(self.schema)
         self.assertEqual(list(Draft202012Validator(self.schema).iter_errors(self.model)), [])
         invalid = json.loads(json.dumps(self.model))
-        invalid["inventory"]["private_non_fork_count"] = 15
+        invalid["inventory"]["private_non_fork_count"] = 7
         self.assertTrue(list(Draft202012Validator(self.schema).iter_errors(invalid)))
 
     def test_gup_roles_have_unique_ids_and_complete_contracts(self):
