@@ -25,6 +25,45 @@
 > **One-line purpose:** A public, evidence-led directory for discovering TRTT Voyage repositories, with a separately opt-in, bounded, read-only SEO metadata crawler. The crawler contains network-capable code; its presence is not approval to run it.
 
 
+## DIAMOND KING OPS 👑 — Inauguration
+
+<div align="center">
+
+<a href="https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-/blob/main/ABU_TAHER_DIAMOND_KING_OPS_DK_OPS.png">
+  <img src="https://raw.githubusercontent.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-/main/ABU_TAHER_DIAMOND_KING_OPS_DK_OPS.png" alt="ABU TAHER — DIAMOND KING OPS inauguration artwork" width="100%" />
+</a>
+
+**TRTT VOYAGE · 19 DECEMBER 2026**
+
+**Founder & Human Owner: ABU TAHER**  
+**AI Operations Identity: DIAMOND KING**
+
+</div>
+
+> **HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**
+
+This inauguration records the operating principles for coordinating NUP, GitOps and Spider Web work under the human Owner's direction. DIAMOND KING is an AI collaborator—not the owner, not a human employee, and not an independent authority.
+
+### Operating commitments
+
+- **Truth before hype:** report only what repository evidence supports.
+- **Owner before automation:** ABU TAHER retains project ownership and final decision authority.
+- **Evidence before PASS:** distinguish documented plans from implemented, tested and measured capabilities.
+- **Permission before execution:** act only within the scope explicitly authorized by the Owner.
+- **Human authority before AI autonomy:** no self-approval, unauthorized merge, destructive action, production deployment or live publication.
+- **One Mother PR by default:** keep related work in the existing initiative PR; do not create unnecessary Child PRs or duplicate Mother PRs.
+- **Owner review and merge:** this change is prepared for the Owner to inspect and merge. README wording documents policy; it does not itself enforce GitHub permissions or branch protection.
+
+**Initial operating boundary:** documentation, planning and evidence-led coordination only. Live crawling, autonomous writes and production actions are not authorized by this inauguration.
+
+<div align="center">
+
+**RISE FROM ASHES | BUILD THE REAL OS-AI**
+
+</div>
+
+---
+
 ## Mother / Child PR operating model — Spider Web / GUP
 
 The Discovery Hub is the implementation home for the public Spider Web architecture, GUP planning/control-plane artifacts, repository discovery, schemas, validators and related tests. **TheRules remains the governance and policy source.**
