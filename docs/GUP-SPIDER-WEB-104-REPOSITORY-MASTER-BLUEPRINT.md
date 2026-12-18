@@ -136,11 +136,11 @@ The canonical TheRules architecture defines:
 
 A Trigger ID is a registry identity. It is not a prompt, GitHub PR, commit, worker, running process, or simultaneous execution. One million logical IDs do not mean one million active tasks or measured capacity.
 
-### 7.1 Important existing-code discrepancy
+### 7.1 Historical one-billion discrepancy — resolved in this PR
 
-The current Spider Web `control_plane/logical_trigger_space.py` and its tests define **1,000,000,000 (one billion)** logical slots, while TheRules' canonical Master Spider Web + GUP Blueprint and Master Trigger Contract specify **1,000,000 (one million)**.
+Before this PR, the Spider Web `control_plane/logical_trigger_space.py`, its legacy tests and its address-space note defined **1,000,000,000 (one billion)** logical slots. TheRules' canonical Master Spider Web + GUP Blueprint and Master Trigger Contract specify **1,000,000 (one million)**.
 
-This PR resolves the mismatch by changing the sparse address implementation and its regression tests to the canonical one-million contract. The previous one-billion documentation is replaced by the one-million contract. The address namespace is implemented locally; it does not materialize records or activate execution.
+This PR aligns the sparse address implementation, all affected regression tests and the legacy address-space note to the canonical one-million contract. The mismatch is therefore resolved in the PR branch. The address namespace is implemented locally; it does not materialize records or activate execution.
 
 ### 7.2 Capacity and execution truth
 

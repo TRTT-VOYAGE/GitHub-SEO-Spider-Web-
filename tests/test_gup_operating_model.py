@@ -56,6 +56,13 @@ class GupOperatingModelTests(unittest.TestCase):
         self.assertTrue(execution["owner_approval_required_before_future_rollout"])
         self.assertTrue(execution["owner_merges"])
 
+    def test_gup_json_schemas_are_parseable_and_plan_only(self):
+        model_schema = json.loads((ROOT / "schemas/gup-104-repository-operating-model.schema.json").read_text())
+        run_schema = json.loads((ROOT / "schemas/gup-run-plan.schema.json").read_text())
+        self.assertEqual(model_schema["properties"]["status"]["const"], "GUP_PLAN_ONLY_CONTROLLER_IMPLEMENTED")
+        self.assertEqual(run_schema["properties"]["mode"]["const"], "PLAN_ONLY")
+        self.assertFalse(run_schema["properties"]["execution_policy"]["properties"]["github_api_access"]["const"])
+
     def test_memory_boundaries_are_explicit(self):
         memory = self.model["memory_policy"]
         self.assertFalse(memory["public_memory_sensitive_data_allowed"])

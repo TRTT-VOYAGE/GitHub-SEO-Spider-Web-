@@ -115,8 +115,8 @@ class LogicalTriggerSpaceTests(unittest.TestCase):
         self.assertEqual(len(capacities), 19)
         self.assertLessEqual(max(values) - min(values), 1)
         self.assertEqual(sum(values), LOGICAL_TRIGGER_CAPACITY)
-        self.assertEqual(values[:18], [52_632] * 11)
-        self.assertEqual(values[18:], [52_631] * 8)
+        self.assertEqual(values[:11], [52_632] * 11)
+        self.assertEqual(values[11:], [52_631] * 8)
 
     def test_first_and_last_global_ordinals_resolve(self):
         first = resolve_ordinal(1)

@@ -30,7 +30,7 @@ class GupControllerTests(unittest.TestCase):
         self.assertLess(plan["dependency_order"].index("TRTT-VOYAGE/a"),plan["dependency_order"].index("TRTT-VOYAGE/b"))
 
     def test_dependency_cycle_rejected(self):
-        edges=[{"repository":"TRTT-VOYAGE/a","depends_on":"TRTT-VOYAGE/b","relationship_type":"source_verified_dependency","evidence_ref":"e1"},{"repository":"TRTT-VOYAGE/b","depends_on":"TRTT-VOYAGE/a","relationship_type":"source_verified_dependency","evidence_ref":"e2"}]
+        edges=[{"repository":"TRTT-VOYAGE/a","depends_on":"TRTT-VOYAGE/b","relationship_type":"source_verified_dependency","evidence_ref":"source:module-a"},{"repository":"TRTT-VOYAGE/b","depends_on":"TRTT-VOYAGE/a","relationship_type":"source_verified_dependency","evidence_ref":"source:module-b"}]
         with self.assertRaisesRegex(ValueError,"cycle"): build_gup_plan(TASK,[pub("TRTT-VOYAGE/a"),pub("TRTT-VOYAGE/b")],edges)
 
     def test_stable_plan_and_no_write_path(self):
@@ -39,6 +39,12 @@ class GupControllerTests(unittest.TestCase):
         self.assertEqual(a["run_id"],b["run_id"]); self.assertEqual(a["public_tasks"],b["public_tasks"])
         self.assertEqual(a["mode"],"PLAN_ONLY"); self.assertFalse(a["execution_policy"]["github_api_access"])
         self.assertFalse(a["execution_policy"]["cross_repository_writes"]); self.assertFalse(a["execution_policy"]["auto_merge"])
+
+    def test_write_mode_and_write_authorization_are_rejected(self):
+        with self.assertRaisesRegex(ValueError, "PLAN_ONLY"):
+            build_gup_plan({**TASK, "mode": "WRITE"}, [])
+        with self.assertRaisesRegex(ValueError, "cannot accept write authorization"):
+            build_gup_plan({**TASK, "write_authorized": True}, [])
 
     def test_full_104_snapshot(self):
         rows=[pub(f"TRTT-VOYAGE/repo-{i:03d}") for i in range(89)]+[priv(i) for i in range(1,16)]

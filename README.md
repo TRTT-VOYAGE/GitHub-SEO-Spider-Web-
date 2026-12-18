@@ -14,10 +14,10 @@
 ## Repository identity — TheRules six-field contract
 
 > **Repo Name:** `TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB`
-> **Job:** Discovery Hub — publish public repository navigation, consume the approved public portfolio registry, and provide local plan-only repository partitioning plus an opt-in read-only SEO metadata crawler.
+> **Job:** Discovery Hub — publish public repository navigation, consume the approved public portfolio registry, and provide a deterministic local GUP plan-only controller, repository partition planner, sparse Trigger address resolver and opt-in read-only SEO metadata crawler.
 > **Connects To:** [TheRules public Spider Web graph](https://github.com/TRTT-VOYAGE/TheRules/blob/main/registry/public-spider-web-graph.json) as a read-only public data source; [TheRules GitOps policy](https://github.com/TRTT-VOYAGE/TheRules/blob/main/docs/governance/OWNER-GOVERNED-GITOPS-PIPELINE.md) as governance. These are registry/data and policy relationships, not permission to write to other repositories.
-> **Input:** Public registry JSON, authored public project links, explicitly allowlisted repository manifests for local planning, and explicitly supplied website start URLs plus hostname allowlists for crawler runs.
-> **Output:** A searchable static repository directory, deterministic `PLAN_ONLY` partition JSON, and local SEO metadata JSON printed to standard output. No crawler output changes a remote website or repository.
+> **Input:** Owner-defined task envelopes, public allowlisted and verified repository records, opaque private placeholders, evidence-backed dependency references, public registry JSON and explicitly supplied website start URLs plus hostname allowlists for crawler runs.
+> **Output:** A searchable public directory, deterministic GUP run manifests and MT partition plans, sparse one-million Trigger addresses, and local SEO metadata JSON. No GUP output changes a remote repository or website.
 > **Rule:** Follow [TheRules — Owner-Governed GitOps Pipeline](https://github.com/TRTT-VOYAGE/TheRules/blob/main/docs/governance/OWNER-GOVERNED-GITOPS-PIPELINE.md) and the [Repository Operational README Standard](https://github.com/TRTT-VOYAGE/TheRules/blob/main/104-REPOSITORY-OPERATIONAL-README-STANDARD.md).
 
 ## 1. What this repository is — and is not
@@ -150,7 +150,7 @@ Therefore, Spider Web is **one public Discovery repository within the 104-record
 | `config/public_repository_fleet.json` | Public fleet snapshot and opaque private placeholders; source limitations must be respected. |
 | `config/public_fork_repository_index.json` | Separate index of public forks; forks are not the non-fork operational fleet. |
 | `config/gup_team_nine_repo.json` | GUP pilot team manifest; membership/roles must not be treated as live agent capability. |
-| `schemas/` | JSON contracts for registry and partition-plan data. |
+| `schemas/` | JSON contracts for registry, partition plans, the GUP operating model and GUP run manifests. |
 | `tests/` | Python unit tests and Node directory tests. |
 | `docs/` | Detailed crawler, directory, architecture, fleet, trigger and evidence documentation. |
 | `.github/workflows/` | Repository-scoped tests, audits, Pages workflow and privileged administrative workflows. |
