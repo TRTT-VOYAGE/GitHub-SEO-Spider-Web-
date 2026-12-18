@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/blob/main/schemas/gup-104-repository-operating-model.schema.json",
-  "title": "GUP 104 Repository Operating Model",
+  "title": "GUP Public Repository Operating Model",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -20,7 +20,7 @@
       "const": "1.0.0"
     },
     "document_id": {
-      "const": "TRTT-GUP-SPIDER-104-MASTER-001"
+      "const": "TRTT-GUP-SPIDER-MASTER-001"
     },
     "status": {
       "const": "GUP_PLAN_ONLY_CONTROLLER_IMPLEMENTED"
@@ -34,20 +34,47 @@
     "inventory": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["scope", "source_queries", "public_non_fork_count", "public_fork_count", "forks_in_operating_portfolio", "public_registry_path", "non_public_data_included"],
+      "required": [
+        "scope",
+        "source_queries",
+        "public_non_fork_count",
+        "public_fork_count",
+        "forks_in_operating_portfolio",
+        "public_registry_path",
+        "non_public_data_included"
+      ],
       "properties": {
-        "scope": {"type": "string", "minLength": 1},
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
         "source_queries": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["public_non_fork"],
-          "properties": {"public_non_fork": {"const": "user:TRTT-VOYAGE is:public fork:false"}}
+          "required": [
+            "public_non_fork"
+          ],
+          "properties": {
+            "public_non_fork": {
+              "const": "user:TRTT-VOYAGE is:public fork:false"
+            }
+          }
         },
-        "public_non_fork_count": {"const": 89},
-        "public_fork_count": {"const": 263},
-        "forks_in_operating_portfolio": {"const": false},
-        "public_registry_path": {"const": "config/public_repository_fleet.json#/nodes"},
-        "non_public_data_included": {"const": false}
+        "public_non_fork_count": {
+          "const": 89
+        },
+        "public_fork_count": {
+          "const": 263
+        },
+        "forks_in_operating_portfolio": {
+          "const": false
+        },
+        "public_registry_path": {
+          "const": "config/public_repository_fleet.json#/nodes"
+        },
+        "non_public_data_included": {
+          "const": false
+        }
       }
     },
     "architecture": {
