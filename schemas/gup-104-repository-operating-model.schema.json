@@ -193,7 +193,11 @@
           "const": false
         },
         "workflows_changed": {
-          "const": false
+          "const": true
+        },
+        "workflow_change_scope": {
+          "type": "string",
+          "minLength": 1
         },
         "secrets_changed": {
           "const": false
