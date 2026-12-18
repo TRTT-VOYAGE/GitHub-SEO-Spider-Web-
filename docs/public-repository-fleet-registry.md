@@ -21,7 +21,9 @@ The public fleet source query is:
 user:TRTT-VOYAGE is:public fork:false
 ```
 
-The recorded snapshot returned 89 results on one page. This is intentionally different from the broader public-account inventory query, which also returns fork repositories. The separate public fork inventory is maintained in the PR #34 index using:
+The recorded snapshot returned 89 results on one page. The validator checks that each recorded page contains 1–100 results, the number of page records matches `pages_read`, and the sum of page results equals the number of public registry nodes. This allows future complete snapshots to span multiple GitHub search pages without weakening the evidence check.
+
+The separate public fork inventory is maintained in the PR #34 index using:
 
 ```text
 user:TRTT-VOYAGE is:public fork:only
@@ -56,4 +58,4 @@ python tools/validate_public_repository_fleet.py
 python -m unittest tests.test_public_repository_fleet -v
 ```
 
-The validator checks the exact source query, pagination metadata, public non-fork membership, onboarding summary reconciliation, private opacity, PR #34 separation reference, and no-write / no-live-claim boundaries.
+The validator checks the exact source query, page-count integrity and total reconciliation, public non-fork membership, onboarding summary reconciliation, private opacity, PR #34 separation reference, and no-write / no-live-claim boundaries.
