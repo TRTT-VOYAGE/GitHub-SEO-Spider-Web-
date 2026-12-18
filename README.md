@@ -100,10 +100,10 @@ The graph's edges are public portfolio/navigation relationships. They are **not*
 | GUP planner | **PASS — PLAN_ONLY tests** | Local deterministic planning; no remote execution |
 | MT partitioner | **PASS — PLAN_ONLY tests** | Allowlist + verified-evidence input contract |
 | Trigger resolver | **PASS — sparse implementation** | One-million address space; zero materialized records |
-| Exact PR HEAD SHA | **PASS — current PR head** | [Child PR SHA Integrity run](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/actions/runs/50314179449) |
-| Merge candidate SHA | **PASS — current PR head** | Same run; both jobs successful and ordered parent check passed |
-| Master Trigger Partitioner CI | **PASS — current PR head** | [Workflow run](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/actions/runs/50314179338) |
-| Safe SEO Spider CI | **PASS — current PR head** | [Workflow run](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/actions/runs/50314179402) |
+| Exact PR HEAD SHA | **CHECK LIVE PR STATUS** | The latest-head result is shown on the [PR #39 Checks tab](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/pull/39/checks); each new commit requires fresh evidence. |
+| Merge candidate SHA | **CHECK LIVE PR STATUS** | The latest-head result is shown on the [PR #39 Checks tab](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/pull/39/checks); verify exact SHA and ordered parents. |
+| Master Trigger Partitioner CI | **CHECK LIVE PR STATUS** | [PR #39 Checks tab](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/pull/39/checks) — verify the latest head. |
+| Safe SEO Spider CI | **CHECK LIVE PR STATUS** | [PR #39 Checks tab](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/pull/39/checks) — verify the latest head. |
 | Branch protection / required checks | **NOT ENFORCED / NOT VERIFIED** | Owner must inspect repository Settings → Branches / Rulesets; read access to branch protection was denied |
 | Full public fleet source/security audit | **NOT DONE** | Audit each repository independently with exact-SHA evidence |
 | Live GUP dispatch / child PR orchestration | **NOT IMPLEMENTED** | Separate design, threat model, permission review and explicit Owner authorization required |
@@ -130,11 +130,11 @@ flowchart TD
 ### PR #39 review panel — current evidence snapshot
 
 - **PR:** [#39 — Public Spider Web master blueprint](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/pull/39)
-- **Recorded exact head:** `a41c5bb52b1a59fb39eb796f776579e65b2d8e75`
+- **Exact head:** always read the live PR #39 metadata; do not rely on a SHA copied into this README.
 - **State:** OPEN / NOT MERGED at the last verified read-back.
 - **Scope rating:** 100% applies only to the documented GUP + Spider Web BLUEPRINT / PLAN_ONLY deliverable scope—not the whole OS-AI, fleet, GPU hardware, production or live automation.
-- **Current-head CI:** 3 workflows successful; SHA Integrity includes both Exact PR HEAD and Merge candidate jobs.
-- **Owner action:** inspect the latest diff and confirm the current head and checks in GitHub before personally merging. Any new commit invalidates the old exact-head CI evidence until fresh runs pass.
+- **Current-head CI:** status is commit-specific. Verify all required workflow runs on the live PR head in the [PR #39 Checks tab](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/pull/39/checks).
+- **Owner action:** inspect the latest diff and confirm the current head and checks in GitHub before personally merging. Any new commit invalidates previous exact-head CI evidence until fresh runs pass.
 
 ### Read this dashboard with the detailed source documents
 
