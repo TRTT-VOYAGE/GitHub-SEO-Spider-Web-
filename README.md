@@ -80,7 +80,7 @@ Useful canonical references:
 - Git.
 - Python 3.12 for the crawler and Python test suite.
 - Node.js for the static-directory JavaScript test.
-- No third-party Python packages are required by the crawler; it uses the Python standard library.
+- The crawler itself uses only the Python standard library. The GUP JSON Schema test suite additionally requires the pinned `jsonschema==4.23.0` package.
 
 ### A. Get the repository
 
@@ -118,10 +118,18 @@ python -m spider.crawler --start-url https://example.com/ --allow-domain example
 
 The report is JSON printed to standard output. You may save it locally with shell redirection, for example `> seo-report.json`. The crawler uses GET requests only, checks `robots.txt`, rejects non-public IP destinations and hosts outside the allowlist, does not follow redirects, and applies request/response limits. Robots rules are not legal permission; obtain authorization and follow the target site's terms and applicable law.
 
-### E. Run the tests
+### E. Install the GUP test dependency and run the tests
+
+The GUP controller tests validate generated run plans against the Draft 2020-12 JSON Schema. Install the same pinned validator used by CI:
 
 ```bash
-python -m compileall -q spider tests
+python -m pip install jsonschema==4.23.0
+```
+
+Then run the repository test suites:
+
+```bash
+python -m compileall -q control_plane spider tests
 python -m unittest discover -s tests -v
 node --test tests/public-repository-directory.test.cjs
 ```
