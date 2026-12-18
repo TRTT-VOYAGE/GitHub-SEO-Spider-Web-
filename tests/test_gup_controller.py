@@ -70,6 +70,22 @@ class GupControllerTests(unittest.TestCase):
             plan["dependency_order"].index("TRTT-VOYAGE/b"),
         )
 
+    def test_dependency_evidence_pointer_must_include_a_source_path(self):
+        for evidence_ref in ("source:", "https://github.com/TRTT-VOYAGE/a/"):
+            with self.subTest(evidence_ref=evidence_ref):
+                edge = {
+                    "repository": "TRTT-VOYAGE/b",
+                    "depends_on": "TRTT-VOYAGE/a",
+                    "relationship_type": "source_verified_dependency",
+                    "evidence_ref": evidence_ref,
+                }
+                with self.assertRaisesRegex(ValueError, "non-empty, normalized source path"):
+                    build_gup_plan(
+                        TASK,
+                        [pub("TRTT-VOYAGE/a"), pub("TRTT-VOYAGE/b")],
+                        [edge],
+                    )
+
     def test_dependency_cycle_rejected(self):
         edges = [
             {
