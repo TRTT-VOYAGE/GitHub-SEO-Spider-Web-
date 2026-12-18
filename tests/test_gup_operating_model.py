@@ -35,8 +35,9 @@ class GupOperatingModelTests(unittest.TestCase):
         self.assertEqual(namespace["formula"], [20, 10, 10, 500])
         self.assertEqual(20 * 10 * 10 * 500, namespace["canonical_target"])
         self.assertEqual(namespace["canonical_target"], 1_000_000)
-        self.assertEqual(namespace["conflict"]["current_spider_web_logical_trigger_space_capacity"], 1_000_000_000)
-        self.assertEqual(namespace["reconciliation_status"], "BLOCKED")
+        self.assertEqual(namespace["code_capacity"], 1_000_000)
+        self.assertEqual(namespace["conflict"]["historical_spider_web_capacity"], 1_000_000_000)
+        self.assertEqual(namespace["reconciliation_status"], "ALIGNED_WITH_THE_RULES")
         self.assertFalse(namespace["execution_enabled"])
 
     def test_no_automation_or_cross_repository_writes_are_enabled(self):

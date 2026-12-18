@@ -22,12 +22,13 @@
 
 ## 1. What this repository is — and is not
 
-TRTT VOYAGE Discovery Hub is the **Discovery Hub** in the TRTT Voyage six-hub portfolio. It helps a visitor find public projects and understand their documented portfolio roles. It also contains two separate local tools: a deterministic, fail-closed Master Trigger partition planner and a bounded website metadata crawler.
+TRTT VOYAGE Discovery Hub is the **Discovery Hub** in the TRTT Voyage six-hub portfolio. It helps a visitor find public projects and understand their documented portfolio roles. It also contains local plan-only control-plane tools: the deterministic GUP run planner, the Master Trigger repository partition planner, the sparse one-million Trigger address resolver, and a bounded website metadata crawler.
 
 **It is:**
 - A static public directory (`index.html`) with search/filter behavior and public repository links.
 - A consumer of TheRules' public-only repository graph; the browser reads the public raw JSON snapshot without GitHub credentials.
-- A local `PLAN_ONLY` partition planner that validates an explicit allowlist and distributes targets across logical trigger slots.
+- A local `PLAN_ONLY` GUP controller that validates task scope, public/private boundaries, evidence and dependency order, then emits deterministic work plans.
+- A local `PLAN_ONLY` repository partition planner and sparse one-million Trigger address resolver.
 - A local, opt-in crawler that inspects server-delivered HTML metadata on websites the operator is authorized to inspect.
 
 **It is not:**
@@ -125,7 +126,7 @@ python -m unittest discover -s tests -v
 node --test tests/public-repository-directory.test.cjs
 ```
 
-The Python suite covers crawler, partitioner, registry and readiness-related modules. The Node test covers the public directory behavior. The crawler tests use injected/fake transport; they are not a live website crawl.
+The Python suite covers the GUP planner, Trigger address resolver, crawler, partitioner, registry and readiness-related modules. The Node test covers the public directory behavior. The crawler tests use injected/fake transport; they are not a live website crawl.
 
 ## 5. Position in the 104-repository portfolio
 
@@ -143,7 +144,9 @@ Therefore, Spider Web is **one public Discovery repository within the 104-record
 |---|---|
 | `index.html` | Static directory UI, public repository cards, search/filter and public graph loading. |
 | `spider/crawler.py` | Bounded, allowlist-only, read-only SEO metadata crawler and CLI. |
-| `control_plane/partitioner.py` | Deterministic `PLAN_ONLY` Master Trigger partition planner. |
+| `control_plane/gup.py` | Deterministic GUP task planner; validates public/private lanes and evidence-backed dependencies, then emits a read-only run manifest. |
+| `control_plane/partitioner.py` | Deterministic `PLAN_ONLY` Master Trigger repository partition planner. |
+| `control_plane/logical_trigger_space.py` | Sparse one-million logical Trigger address resolver; materializes zero records. |
 | `config/public_repository_fleet.json` | Public fleet snapshot and opaque private placeholders; source limitations must be respected. |
 | `config/public_fork_repository_index.json` | Separate index of public forks; forks are not the non-fork operational fleet. |
 | `config/gup_team_nine_repo.json` | GUP pilot team manifest; membership/roles must not be treated as live agent capability. |
@@ -182,6 +185,7 @@ Do not dispatch these workflows, change their triggers, or modify their target a
 - [Public Repository Directory — data and privacy boundary](docs/PUBLIC-REPOSITORY-DIRECTORY.md)
 - [Master Trigger Partitioner — plan-only contract](docs/MASTER-TRIGGER-PARTITIONER.md)
 - [Master Trigger Control Plane Foundation](docs/MASTER-TRIGGER-CONTROL-PLANE-FOUNDATION.md)
+- [One-Million Logical Trigger Address Space](docs/ONE-BILLION-LOGICAL-TRIGGER-ADDRESS-SPACE.md)
 - [GUP + Spider Web — 104-Repository Master Blueprint](docs/GUP-SPIDER-WEB-104-REPOSITORY-MASTER-BLUEPRINT.md)
 - [Public Repository Fleet Registry](docs/public-repository-fleet-registry.md)
 - [Public Fork Repository Index](docs/public-fork-repository-index.md)
@@ -196,7 +200,9 @@ Do not dispatch these workflows, change their triggers, or modify their target a
 | Static directory source | `SOURCE PRESENT` — `index.html` is present. |
 | Public registry integration | `SOURCE PRESENT` — documented read-only fetch of TheRules public graph; live fetch behavior is not a full integration test. |
 | Local SEO crawler | `SOURCE PRESENT` — implementation and unit tests exist; live crawl is `NOT TESTED` here. |
+| GUP controller | `IMPLEMENTED — PLAN_ONLY` — deterministic local run planner; no network, GitHub or write path. |
 | Master Trigger partitioner | `IMPLEMENTED — PLAN_ONLY` — local deterministic planning library; no dispatcher or GitHub writes. |
+| Logical Trigger namespace | `IMPLEMENTED — 1,000,000 sparse addresses` — zero records materialized; no live execution. |
 | GitHub Pages deployment | `NOT VERIFIED` by this README review. |
 | Search ranking / traffic improvement | `NOT PROVIDED / NOT VERIFIED`. |
 | GUP role assignment for this node | `UNASSIGNED` in the current fleet configuration. |

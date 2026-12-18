@@ -6,15 +6,15 @@
 **Control-plane / Discovery repository:** `TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB`  
 **Canonical constitution:** [TheRules](https://github.com/TRTT-VOYAGE/TheRules)  
 **Factory / coordination home:** [DR-DK SOVEREIGN AI OS](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS)  
-**Status:** BLUEPRINT PROPOSAL — WAITING FOR OWNER REVIEW
+**Status:** GUP PLAN-ONLY CONTROLLER IMPLEMENTED — WAITING FOR OWNER REVIEW
 
 > **HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**
 
 ## 1. Purpose and scope
 
-This blueprint defines how the Owner's 104-repository portfolio is to be classified, governed, inspected and eventually worked through a GUP-style team using Spider Web as its evidence-backed registry graph.
+This blueprint is the GUP operating specification for classifying, governing, inspecting and planning work across the Owner's 104-repository portfolio through Spider Web. A deterministic local PLAN_ONLY controller is implemented in this PR; live scheduling and execution remain disabled.
 
-This pull request changes **only this Discovery Hub repository**. It does not activate automation, dispatch triggers, install agents, modify any of the other 103 repositories, create child PRs, or access private repository source.
+This pull request changes **only this Discovery Hub repository**. It adds an offline PLAN_ONLY GUP controller and aligns the sparse Trigger address implementation to TheRules. It does not activate automation, dispatch triggers, install agents, modify any of the other 103 repositories, create child PRs, or access private repository source.
 
 The Owner identifies this portfolio as 104 self-created repositories. Current GitHub inventory evidence classifies 104 non-fork repositories under `TRTT-VOYAGE`; GitHub's fork classification is not an independent authorship audit. This distinction is retained rather than overstating what the API proves.
 
@@ -25,7 +25,7 @@ The Owner identifies this portfolio as 104 self-created repositories. Current Gi
 | **ABU TAHER — Owner / Commander** | Sets goals, priority, scope, approvals, product decisions and final acceptance. | Sole human authority; reviews and merges PRs. |
 | **DIAMOND KING — AI Engineering Partner** | Inspects, plans, coordinates authorized work, implements scoped changes, tests and prepares evidence/PRs. | No self-approval, merge, default-branch write, secret access, deployment or autonomous fleet activation. |
 | **TheRules — Constitution** | Canonical governance, security, privacy, repository standards, approval and evidence contracts. | Policy source; does not itself execute work. |
-| **GUP — Master Controller / Scheduler concept** | Resolves task scope, applies policy, sequences dependencies, allocates bounded work partitions, tracks status and stops on blockers. | Proposed control model; no live scheduler or automation is claimed. |
+| **GUP — Master Controller / Planner** | Resolves task scope, validates evidence and privacy lanes, sequences verified dependencies, allocates bounded MT partitions and emits a deterministic run plan. | Local PLAN_ONLY controller implemented; no live scheduler, network client, queue or automation. |
 | **Spider Web — Registry graph** | Records repository identity, visibility class, role, dependency edges, readiness and evidence links. | Registry/discovery layer; graph edges do not prove runtime integration. |
 | **DR-DK SOVEREIGN AI OS — Factory** | Holds the AI-OS coordination and engineering workflow architecture. | Does not replace each product repository's source of truth. |
 | **Each target repository** | Owns its own code, README, product behavior, data, tests and deployment. | Receives changes only through a separately scoped, Owner-authorized PR. |
@@ -84,8 +84,14 @@ These are **logical responsibilities**, not claims that separate agents, GitHub 
 - **MT-00** is the proposed GUP coordinator slot.
 - **MT-01 through MT-19** are logical worker partitions for bounded work planning.
 - A Master Trigger partition is not a repository, agent process, GitHub team or permission grant.
-- The current partitioner only generates a deterministic `PLAN_ONLY` assignment. It has no GitHub client, branch creation, PR creation or dispatcher.
+- The repository partitioner and `control_plane.gup.build_gup_plan()` generate deterministic `PLAN_ONLY` assignments. GUP validates the task envelope, public/private records, dependency evidence and cycles, produces a stable run ID, assigns public targets to MT-01..MT-19 and blocks private placeholders. It has no GitHub client, network access, branch creation, commit creation, PR creation or dispatcher.
 - The existing nine-member pilot roster is not automatically converted into active GUP workers by this PR.
+
+## 4.2 Implemented GUP plan-only controller
+
+`control_plane.gup.build_gup_plan(task, repositories, dependencies)` is the local GUP control function. It requires a task ID, objective, exact scope and acceptance criteria; accepts only PLAN_ONLY; validates public targets as ALLOWLISTED and VERIFIED; accepts private targets only as opaque placeholders; rejects private identity fields; checks evidence-backed dependency edges and cycles; generates a deterministic run ID; and partitions public work across MT-01..MT-19. Private placeholders remain BLOCKED_PRIVATE_LANE and are never assigned to public workers.
+
+The controller has no network or GitHub client. Its output explicitly disables API access, branch/commit/PR creation, workflow dispatch, cross-repository writes, auto-merge and deployment. GUP-05 implementation remains WAITING_FOR_OWNER. See `control_plane/gup.py` and `schemas/gup-run-plan.schema.json`.
 
 ## 5. Spider Web repository record contract
 
@@ -122,7 +128,7 @@ Minimum review:
 
 A README-only improvement does not prove code quality, deployment or production readiness. Use `IMPLEMENTED`, `TESTED`, `MEASURED`, `VERIFIED`, `NOT TESTED`, `NOT VERIFIED` and `BLOCKED` precisely.
 
-## 7. One-million Trigger architecture — logical namespace only
+## 7. One-million Trigger architecture — implemented sparse address namespace
 
 The canonical TheRules architecture defines:
 
@@ -134,7 +140,7 @@ A Trigger ID is a registry identity. It is not a prompt, GitHub PR, commit, work
 
 The current Spider Web `control_plane/logical_trigger_space.py` and its tests define **1,000,000,000 (one billion)** logical slots, while TheRules' canonical Master Spider Web + GUP Blueprint and Master Trigger Contract specify **1,000,000 (one million)**.
 
-This is a material contract conflict. This PR records the Owner-requested **one-million** target and marks implementation reconciliation **BLOCKED**. It deliberately does not change the existing module, tests or runtime behavior. A separate, explicitly scoped engineering correction must reconcile the code and tests with the Owner-approved canonical contract before anyone claims a one-million implementation is verified.
+This PR resolves the mismatch by changing the sparse address implementation and its regression tests to the canonical one-million contract. The previous one-billion documentation is replaced by the one-million contract. The address namespace is implemented locally; it does not materialize records or activate execution.
 
 ### 7.2 Capacity and execution truth
 
@@ -143,6 +149,7 @@ This is a material contract conflict. This PR records the Owner-requested **one-
 - No one-million Trigger records are materialized by this blueprint.
 - No GUP scheduler, worker fleet, dispatch, retry engine, cross-repository GitHub App or live execution capacity is activated here.
 - The existing repository partitioner distributes a verified repository manifest over MT-01..MT-19 in `PLAN_ONLY` mode; this is separate from the logical Trigger namespace.
+- The 19 MT worker partitions are a local planning layout, distinct from the separate 200- or 500-controller arithmetic in TheRules. No 200/500 controller fleet is deployed or load-tested.
 
 ## 8. Operating lifecycle — no automation enabled
 
@@ -150,7 +157,7 @@ The future human-governed workflow is:
 
 `OWNER REQUEST → INSPECT → CLASSIFY PUBLIC / PRIVATE → POLICY CHECK → README & SOURCE AUDIT → DEPENDENCY MAP → PLAN ONLY → OWNER AUTHORIZATION → ONE REPOSITORY-SCOPED BRANCH / COMMIT / PR → TEST & READ-BACK → OWNER REVIEW & MERGE → POST-MERGE VERIFY`
 
-This PR stops at **Blueprint / Owner Review**. It does not dispatch, schedule, install, enable, or execute automation.
+The local GUP planner stops at **PLAN_ONLY / Owner Review**. It does not dispatch, schedule, install, enable, or execute automation.
 
 ### 8.1 Rollout stages after separate Owner authorization
 
@@ -199,10 +206,10 @@ This blueprint follows the DR-DK OS-AI Owner Memory & GitHub Operating Rules and
 |---|---|---|
 | Public/private split | 89 public + 15 private opaque = 104 non-fork snapshot; forks separately excluded. | VERIFIED AGAINST CURRENT PUBLIC FLEET REGISTRY SNAPSHOT |
 | Private data boundary | No private names, URLs, IDs, branches or code copied into new public artifacts. | TO BE CHECKED ON PR DIFF |
-| GUP role clarity | Every logical role has duties, inputs, outputs and prohibited actions. | DESIGNED |
-| Spider Web contract | Repository identity, visibility, dependencies and evidence semantics defined. | DESIGNED |
+| GUP role clarity | Every logical role has duties, inputs, outputs and prohibited actions. | SPECIFIED; PLAN-ONLY PIPELINE IMPLEMENTED |
+| Spider Web contract | Repository identity, visibility, dependencies and evidence semantics validated by the GUP planner. | IMPLEMENTED LOCALLY — PLAN_ONLY |
 | README audit standard | Six-field identity and operational README checks defined. | DESIGNED |
-| One-million namespace | Canonical arithmetic documented; existing one-billion implementation conflict recorded. | BLOCKED — RECONCILIATION REQUIRED |
+| One-million namespace | Canonical arithmetic, sparse resolver and boundary tests aligned to TheRules. | IMPLEMENTED LOCALLY — CI RESULT PENDING |
 | No automation | No workflows, dispatchers, secrets, permissions or target repositories changed. | SCOPE REQUIREMENT |
 | Memory alignment | Append-only, non-sensitive, separated memory layers and evidence vocabulary defined. | DESIGNED |
 | Runtime / fleet execution | No live GUP or cross-repository execution is claimed. | NOT IMPLEMENTED / NOT TESTED |
@@ -211,6 +218,8 @@ This blueprint follows the DR-DK OS-AI Owner Memory & GitHub Operating Rules and
 
 - [TheRules — Master Spider Web + GUP Blueprint](https://github.com/TRTT-VOYAGE/TheRules/blob/main/docs/architecture/MASTER-SPIDER-WEB-GUP-GITOPS-BLUEPRINT.md)
 - [TheRules — Master Trigger Contract](https://github.com/TRTT-VOYAGE/TheRules/blob/main/docs/architecture/MASTER-TRIGGER-CONTRACT.md)
+- [GUP Plan-Only Controller code](../control_plane/gup.py)
+- [GUP Run Plan JSON Schema](../schemas/gup-run-plan.schema.json)
 - [TheRules — Owner-Governed GitOps Pipeline](https://github.com/TRTT-VOYAGE/TheRules/blob/main/docs/governance/OWNER-GOVERNED-GITOPS-PIPELINE.md)
 - [TheRules — Repository Operational README Standard](https://github.com/TRTT-VOYAGE/TheRules/blob/main/104-REPOSITORY-OPERATIONAL-README-STANDARD.md)
 - [DR-DK OS-AI — Owner Memory & GitHub Operating Rules](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/blob/main/governance/docs/OWNER-MEMORY-AND-GITHUB-RULES.md)

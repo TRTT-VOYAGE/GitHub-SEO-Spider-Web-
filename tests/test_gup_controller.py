@@ -1,0 +1,51 @@
+import unittest
+from control_plane.gup import build_gup_plan
+
+def pub(name):
+    return {"repository": name, "visibility": "PUBLIC", "eligibility": "ALLOWLISTED", "evidence_status": "VERIFIED"}
+
+def priv(i):
+    return {"placeholder": f"PRIVATE-OPAQUE-{i:03d}", "visibility": "PRIVATE", "eligibility": "BLOCKED_PRIVATE_LANE", "evidence_status": "OPAQUE_ONLY"}
+
+TASK={"task_id":"GUP-READINESS-001","objective":"Prepare portfolio readiness plan","scope":"Public audit; private opaque","acceptance_criteria":["Verified public identity","No private disclosure"],"mode":"PLAN_ONLY"}
+
+class GupControllerTests(unittest.TestCase):
+    def test_public_private_lanes(self):
+        plan=build_gup_plan(TASK,[pub("TRTT-VOYAGE/a"),priv(1)])
+        self.assertEqual(plan["summary"]["portfolio_targets"],2)
+        self.assertEqual(plan["summary"]["public_tasks_planned"],1)
+        self.assertEqual(plan["summary"]["private_tasks_blocked"],1)
+        self.assertNotIn("repository",plan["private_tasks"][0])
+
+    def test_private_identity_leak_rejected(self):
+        row=priv(1); row["repository"]="secret/private"
+        with self.assertRaisesRegex(ValueError,"must not contain"): build_gup_plan(TASK,[row])
+
+    def test_unverified_public_target_rejected(self):
+        row=pub("TRTT-VOYAGE/a"); row["evidence_status"]="NOT_VERIFIED"
+        with self.assertRaisesRegex(ValueError,"VERIFIED"): build_gup_plan(TASK,[row])
+
+    def test_dependency_order_and_evidence(self):
+        plan=build_gup_plan(TASK,[pub("TRTT-VOYAGE/b"),pub("TRTT-VOYAGE/a")],[{"repository":"TRTT-VOYAGE/b","depends_on":"TRTT-VOYAGE/a","relationship_type":"source_verified_dependency","evidence_ref":"source:pyproject.toml"}])
+        self.assertLess(plan["dependency_order"].index("TRTT-VOYAGE/a"),plan["dependency_order"].index("TRTT-VOYAGE/b"))
+
+    def test_dependency_cycle_rejected(self):
+        edges=[{"repository":"TRTT-VOYAGE/a","depends_on":"TRTT-VOYAGE/b","relationship_type":"source_verified_dependency","evidence_ref":"e1"},{"repository":"TRTT-VOYAGE/b","depends_on":"TRTT-VOYAGE/a","relationship_type":"source_verified_dependency","evidence_ref":"e2"}]
+        with self.assertRaisesRegex(ValueError,"cycle"): build_gup_plan(TASK,[pub("TRTT-VOYAGE/a"),pub("TRTT-VOYAGE/b")],edges)
+
+    def test_stable_plan_and_no_write_path(self):
+        rows=[pub(f"TRTT-VOYAGE/repo-{i:03d}") for i in range(89)]
+        a=build_gup_plan(TASK,rows); b=build_gup_plan(TASK,list(reversed(rows)))
+        self.assertEqual(a["run_id"],b["run_id"]); self.assertEqual(a["public_tasks"],b["public_tasks"])
+        self.assertEqual(a["mode"],"PLAN_ONLY"); self.assertFalse(a["execution_policy"]["github_api_access"])
+        self.assertFalse(a["execution_policy"]["cross_repository_writes"]); self.assertFalse(a["execution_policy"]["auto_merge"])
+
+    def test_full_104_snapshot(self):
+        rows=[pub(f"TRTT-VOYAGE/repo-{i:03d}") for i in range(89)]+[priv(i) for i in range(1,16)]
+        plan=build_gup_plan(TASK,rows)
+        self.assertEqual(plan["summary"]["portfolio_targets"],104)
+        self.assertEqual(plan["summary"]["public_verified_targets"],89)
+        self.assertEqual(plan["summary"]["private_opaque_targets"],15)
+        self.assertEqual(plan["summary"]["private_tasks_blocked"],15)
+
+if __name__=="__main__": unittest.main()
