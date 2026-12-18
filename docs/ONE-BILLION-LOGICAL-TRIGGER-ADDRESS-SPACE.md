@@ -1,6 +1,6 @@
 # One-Million Logical Trigger Address Space
 
-**Canonical contract:** TheRules — Master Trigger Contract v1.0.0  
+**Canonical contract:** TheRules — Master Trigger Contract v1.0.0\
 **Hierarchy:** 20 domains × 10 branches × 10 modules × 500 Trigger slots = **1,000,000 logical IDs**.
 
 ## Purpose

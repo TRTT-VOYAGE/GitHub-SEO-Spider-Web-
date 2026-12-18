@@ -1,11 +1,11 @@
 # GUP + Spider Web — 104-Repository Master Blueprint
 
-**Document ID:** `TRTT-GUP-SPIDER-104-MASTER-001`  
-**Owner / final authority:** ABU TAHER — TRTT-VOYAGE  
-**AI Engineering Partner:** DIAMOND KING  
-**Control-plane / Discovery repository:** `TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB`  
-**Canonical constitution:** [TheRules](https://github.com/TRTT-VOYAGE/TheRules)  
-**Factory / coordination home:** [DR-DK SOVEREIGN AI OS](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS)  
+**Document ID:** `TRTT-GUP-SPIDER-104-MASTER-001`\
+**Owner / final authority:** ABU TAHER — TRTT-VOYAGE\
+**AI Engineering Partner:** DIAMOND KING\
+**Control-plane / Discovery repository:** `TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB`\
+**Canonical constitution:** [TheRules](https://github.com/TRTT-VOYAGE/TheRules)\
+**Factory / coordination home:** [DR-DK SOVEREIGN AI OS](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS)\
 **Status:** GUP PLAN-ONLY CONTROLLER IMPLEMENTED — WAITING FOR OWNER REVIEW
 
 > **HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**
@@ -239,6 +239,6 @@ Benchmark evidence is synthetic/local only. It is not GPU measurement, live 104-
 
 ---
 
-**ABU TAHER — OWNER / SYSTEM BUILDER**  
-**DIAMOND KING — AI ENGINEERING PARTNER**  
+**ABU TAHER — OWNER / SYSTEM BUILDER**\
+**DIAMOND KING — AI ENGINEERING PARTNER**\
 **GUP PLAN_ONLY CONTROLLER · NO AUTOMATION · OWNER MERGES**
