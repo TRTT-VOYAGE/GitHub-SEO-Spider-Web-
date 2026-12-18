@@ -71,7 +71,7 @@ class GupControllerTests(unittest.TestCase):
         )
 
     def test_dependency_evidence_pointer_must_include_a_source_path(self):
-        for evidence_ref in ("source:", "https://github.com/TRTT-VOYAGE/a/"):
+        for evidence_ref in ("source:", "https://github.com/TRTT-VOYAGE/b/"):
             with self.subTest(evidence_ref=evidence_ref):
                 edge = {
                     "repository": "TRTT-VOYAGE/b",
