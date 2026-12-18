@@ -210,7 +210,7 @@ This blueprint follows the DR-DK OS-AI Owner Memory & GitHub Operating Rules and
 | Spider Web contract | Public/private validation, evidence gates and dependency DAG validation implemented and tested. | PASS — PLAN_ONLY REGRESSION TESTS |
 | README audit standard | Six-field identity and operational README checks defined; 104 individual README audits remain a later Owner-authorized phase. | DESIGNED — FLEET AUDIT NOT RUN |
 | One-million namespace | Canonical arithmetic, sparse resolver and boundary tests aligned to TheRules. | PASS — PR-HEAD CI / 97 PYTHON TESTS |
-| No automation | No workflows, dispatchers, secrets, permissions or target repositories changed; GUP planner has no network/write path. | PASS — DIFF + CODE REVIEW |
+| No automation | The existing repository-scoped test workflow was changed only to broaden test/schema path filters and run the bounded synthetic GUP benchmark. No privileged workflow, dispatcher, secret, permission or target repository was changed; the GUP planner has no network/write path. | PASS — DIFF + CODE REVIEW |
 | Memory alignment | Append-only, non-sensitive, separated memory layers and evidence vocabulary defined; no 104-repository memory ingestion performed. | DESIGNED — FLEET AUDIT NOT RUN |
 | Runtime / fleet execution | No live GUP or cross-repository execution is claimed. | NOT IMPLEMENTED / NOT TESTED |
 
