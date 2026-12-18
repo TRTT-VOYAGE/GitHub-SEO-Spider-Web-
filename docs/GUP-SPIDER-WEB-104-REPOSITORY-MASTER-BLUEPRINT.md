@@ -214,6 +214,15 @@ This blueprint follows the DR-DK OS-AI Owner Memory & GitHub Operating Rules and
 | Memory alignment | Append-only, non-sensitive, separated memory layers and evidence vocabulary defined; no 104-repository memory ingestion performed. | DESIGNED — FLEET AUDIT NOT RUN |
 | Runtime / fleet execution | No live GUP or cross-repository execution is claimed. | NOT IMPLEMENTED / NOT TESTED |
 
+### PR-head CI evidence — 2026-12-18
+
+- Exact PR head: `a287d19a9d0399168144cabb342a1d4253fd052e`.
+- GitHub Actions workflow run: [50273418558](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/actions/runs/50273418558) — **SUCCESS**.
+- Python unit suite: **101 tests — OK**. This includes a generated GUP plan instance validated against the Draft 2020-12 run-plan schema and a negative test proving that a plan with `github_api_access: true` is rejected.
+- Schema validator: `jsonschema==4.23.0`, installed as a pinned CI dependency; the schema itself is checked with `Draft202012Validator.check_schema`.
+- Python compilation: **PASS**. Synthetic benchmark: **1,000 iterations**, median **0.2139 ms**, p95 **0.2381 ms**, throughput **4,573.1 plans/second** on the GitHub-hosted runner.
+- Benchmark limitations remain: synthetic inputs only; no GPU measurement, live 104-repository audit, live fleet execution, or GitHub/network activity.
+
 ## 12. Sources of truth reviewed
 
 - [TheRules — Master Spider Web + GUP Blueprint](https://github.com/TRTT-VOYAGE/TheRules/blob/main/docs/architecture/MASTER-SPIDER-WEB-GUP-GITOPS-BLUEPRINT.md)
