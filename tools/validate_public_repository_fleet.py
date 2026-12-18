@@ -25,7 +25,7 @@ def validate_registry(data):
         if not isinstance(node.get("repository_id"), int): errors.append(str(name) + ": repository_id must be integer")
         if not isinstance(node.get("default_branch"), str) or not node.get("default_branch"): errors.append(str(name) + ": default_branch required")
         if not isinstance(node.get("archived"), bool): errors.append(str(name) + ": archived must be boolean")
-        if node.get("fork_status") not in {"FORK", "NOT_FORK"}: errors.append(str(name) + ": fork status must be search-verified")
+        if node.get("fork_status") != "NOT_FORK": errors.append(str(name) + ": Spider Web fleet may contain only verified non-forks")
         expected_origin = "FORKED_REPOSITORY" if node.get("fork_status") == "FORK" else "NON_FORK_REPOSITORY"
         if node.get("repository_origin_status") != expected_origin: errors.append(str(name) + ": repository origin status mismatch")
         if node.get("fleet_status") != "DISCOVERED": errors.append(str(name) + ": fleet_status must be DISCOVERED")
@@ -52,9 +52,10 @@ def validate_registry(data):
     public_non_fork_count = sum(n.get("fork_status") == "NOT_FORK" for n in nodes)
     private_non_fork_count = len(private_nodes)
     if summary.get("public_repositories_registered") != len(nodes): errors.append("public summary count mismatch")
+    if len(nodes) != 89: errors.append("Spider Web fleet must contain the 89 verified public non-forks only")
     if summary.get("private_repositories_opaque_registered") != len(private_nodes): errors.append("private opaque summary count mismatch")
     if summary.get("total_repositories_represented") != len(nodes) + len(private_nodes): errors.append("total represented count mismatch")
-    if summary.get("public_forks_verified") != fork_count: errors.append("public fork summary count mismatch")
+    if summary.get("public_forks_verified") != 0 or fork_count != 0: errors.append("forks must be excluded from Spider Web fleet registry")
     if summary.get("public_non_fork_repositories_verified") != public_non_fork_count: errors.append("public non-fork summary count mismatch")
     if summary.get("private_forks_verified") != 0: errors.append("private fork count must remain zero")
     if summary.get("private_non_fork_repositories_verified") != private_non_fork_count: errors.append("private non-fork summary count mismatch")
@@ -64,6 +65,7 @@ def validate_registry(data):
     if summary.get("target_repositories_modified") != 0: errors.append("target repository modifications must be zero")
     if summary.get("child_prs_created") != 0: errors.append("Child PR count must be zero")
     if summary.get("live_verified") != 0: errors.append("live verified count must be zero")
+    if data.get("excluded_fork_index", {}).get("pull_request") != 34 or data.get("excluded_fork_index", {}).get("public_forks_moved_to_reference_index") != 263: errors.append("PR #34 fork index reference missing or count mismatch")
     return errors
 
 def main():
@@ -73,6 +75,6 @@ def main():
     if errors:
         for error in errors: print("FAIL: " + error)
         raise SystemExit(1)
-    print("PASS: " + str(len(data["nodes"])) + " public repositories (" + str(data["summary"]["public_forks_verified"]) + " forks, " + str(data["summary"]["public_non_fork_repositories_verified"]) + " non-forks) + " + str(len(data["private_inventory"]["nodes"])) + " opaque private non-forks.")
+    print("PASS: " + str(len(data["nodes"])) + " public repositories (" + str(data["summary"]["public_forks_verified"]) + " forks excluded, " + str(data["summary"]["public_non_fork_repositories_verified"]) + " non-forks) + " + str(len(data["private_inventory"]["nodes"])) + " opaque private non-forks.")
 
 if __name__ == "__main__": main()
