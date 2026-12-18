@@ -1,301 +1,220 @@
+# GitHub SEO Spider Web
+
 <div align="center">
 
-<a href="https://github.com/TRTT-VOYAGE/GitHub-SEO-Spider-Web-/blob/main/SYSTEM%20MAP.jpeg"><img src="https://raw.githubusercontent.com/TRTT-VOYAGE/GitHub-SEO-Spider-Web-/main/SYSTEM%20MAP.jpeg" alt="TRTT Voyage GitHub SEO Spider Web — System Map" width="100%" /></a>
+<a href="https://github.com/TRTT-VOYAGE/GitHub-SEO-Spider-Web-/blob/main/SYSTEM%20MAP.jpeg"><img src="https://raw.githubusercontent.com/TRTT-VOYAGE/GitHub-SEO-Spider-Web-/main/SYSTEM%20MAP.jpeg" alt="TRTT Voyage GitHub SEO Spider Web system map" width="100%" /></a>
 
-<img src="https://raw.githubusercontent.com/TRTT-VOYAGE/GitHub-SEO-Spider-Web-/main/Progressive%20Autonomous%20GitOps%20Scaling%20%E2%80%94%20Human-Governed%2C%20AI-Executed%2C%20GitHub-Verifi.jpeg" alt="Progressive Autonomous GitOps Scaling — Human-Governed, AI-Executed, GitHub-Verified" width="100%" />
-
-<img src="https://raw.githubusercontent.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/main/TRTT%20Voyage_%20Cosmic%20GitOps%20Crown.png" alt="TRTT Voyage Cosmic GitOps Crown — shared brand identity and six-hub operating network" width="100%" />
-
-<h2>TRTT VOYAGE · COSMIC GITOPS CROWN</h2>
-<p><strong>ONE BRAND · SIX OPERATIONAL HUBS · TRUTH BEFORE HYPE</strong></p>
+**TRTT VOYAGE · DISCOVERY HUB**
+**HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**
 
 </div>
 
-# GitHub SEO Spider Web
+> **One-line purpose:** A public, evidence-led directory for discovering TRTT Voyage repositories, with a separate opt-in, bounded, read-only crawler for inspecting authorized websites' basic SEO metadata.
 
-**A public repository directory and evidence-led navigation surface for the TRTT Voyage ecosystem.**
+## Repository identity — TheRules six-field contract
 
-This repository helps visitors discover selected TRTT Voyage projects and the focused Spider repositories. It keeps repository identity and navigation visible without claiming that every linked project, integration or planned component is operational.
+> **Repo Name:** `TRTT-VOYAGE/GitHub-SEO-Spider-Web-`
+> **Job:** Discovery Hub — publish public repository navigation, consume the approved public portfolio registry, and provide local plan-only repository partitioning plus an opt-in read-only SEO metadata crawler.
+> **Connects To:** [TheRules public Spider Web graph](https://github.com/TRTT-VOYAGE/TheRules/blob/main/registry/public-spider-web-graph.json) as a read-only public data source; [TheRules GitOps policy](https://github.com/TRTT-VOYAGE/TheRules/blob/main/docs/governance/OWNER-GOVERNED-GITOPS-PIPELINE.md) as governance. These are registry/data and policy relationships, not permission to write to other repositories.
+> **Input:** Public registry JSON, authored public project links, explicitly allowlisted repository manifests for local planning, and explicitly supplied website start URLs plus hostname allowlists for crawler runs.
+> **Output:** A searchable static repository directory, deterministic `PLAN_ONLY` partition JSON, and local SEO metadata JSON printed to standard output. No crawler output changes a remote website or repository.
+> **Rule:** Follow [TheRules — Owner-Governed GitOps Pipeline](https://github.com/TRTT-VOYAGE/TheRules/blob/main/docs/governance/OWNER-GOVERNED-GITOPS-PIPELINE.md) and the [Repository Operational README Standard](https://github.com/TRTT-VOYAGE/TheRules/blob/main/104-REPOSITORY-OPERATIONAL-README-STANDARD.md).
 
-## Public Spider Web Connection
+## 1. What this repository is — and is not
 
-[Explore GitHub SEO Spider Web in the public TRTT Voyage Spider Web directory](https://trtt-voyage.github.io/TRTT-Voyage-Publishing-Website/spider-web.html).
+GitHub SEO Spider Web is the **Discovery Hub** in the TRTT Voyage six-hub portfolio. It helps a visitor find public projects and understand their documented portfolio roles. It also contains two separate local tools: a deterministic, fail-closed Master Trigger partition planner and a bounded website metadata crawler.
 
-- **Registry identity:** `TRTT-VOYAGE/GitHub-SEO-Spider-Web-`
-- **Spider Web role:** `discovery`
-- **Directory relationship:** `public_portfolio_listing`
-- **Connection status:** public navigation and discovery
-- **Technical dependency:** `false`
+**It is:**
+- A static public directory (`index.html`) with search/filter behavior and public repository links.
+- A consumer of TheRules' public-only repository graph; the browser reads the public raw JSON snapshot without GitHub credentials.
+- A local `PLAN_ONLY` partition planner that validates an explicit allowlist and distributes targets across logical trigger slots.
+- A local, opt-in crawler that inspects server-delivered HTML metadata on websites the operator is authorized to inspect.
 
-This is a public navigation and portfolio-discovery connection only. It does not claim a runtime integration, shared database, API dependency, deployment coupling, or production data exchange.
+**It is not:**
+- The DR-DK SOVEREIGN AI OS, a live multi-repository dispatcher, or an autonomous PR/merge agent.
+- A full browser crawler, JavaScript renderer, vulnerability scanner, SEO ranking engine, or guarantee of Google ranking/traffic.
+- A source-code audit of the repositories shown in the directory.
+- Permission to create, edit, rename, archive, or deploy other repositories.
 
-[Inspect the public Spider Web registry](https://github.com/TRTT-VOYAGE/TheRules/blob/main/registry/public-spider-web-graph.json).
+## 2. Role in the “1 Prompt = 1 Master PR” system
 
-> **HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**
+The intended responsibility split is:
 
-## Project role
-
-- **Primary role:** public repository directory, discovery index and project relationship reference.
-- **Not the role:** a production web crawler, search-ranking service, autonomous repository writer or proof of SEO results.
-- **Canonical governance:** [TheRules](https://github.com/TRTT-VOYAGE/TheRules).
-- **Human authority:** Abu Taher / TRTT-VOYAGE is the Owner and final decision-maker.
-
-> **Repo Name:** TRTT-VOYAGE/GitHub-SEO-Spider-Web-  
-> **Job:** Public repository discovery directory plus an opt-in, bounded, read-only SEO metadata crawler.  
-> **Connects To:** Public navigation to TRTT Voyage projects; no verified runtime or shared-data integration.  
-> **Input:** Authored directory links; explicitly supplied start URLs and hostname allowlists for local crawl runs.  
-> **Output:** Static directory page and local JSON metadata reports; no remote content or repository writes.  
-> **Rule:** [TheRules — Owner-Governed GitOps Pipeline](https://github.com/TRTT-VOYAGE/TheRules/blob/main/docs/governance/OWNER-GOVERNED-GITOPS-PIPELINE.md).
-
-## Current implementation status
-
-| Area | Evidence-based status |
+| Layer | Responsibility |
 |---|---|
-| Static directory page | **SOURCE PRESENT** — `index.html` contains the public directory layout and repository links. |
-| Featured project cards | **SOURCE PRESENT** — six featured project cards are defined in `index.html`. |
-| Spider repository cards | **SOURCE PRESENT** — ten focused repository cards are defined in `index.html`. |
-| Responsive presentation | **SOURCE PRESENT** — responsive CSS rules are present in `index.html`. |
-| Accessibility foundations | **SOURCE PRESENT** — skip link, focus-visible styling and reduced-motion CSS are present. Browser-level accessibility testing is **NOT TESTED**. |
-| Live GitHub Pages deployment | **NOT VERIFIED** in this README review. |
-| Registry generation / live GitHub discovery | **NOT VERIFIED** — the browser reads the published public registry snapshot; automated source refresh is not verified. |
-| Local read-only SEO crawler | **SOURCE PRESENT** — opt-in CLI, explicit domain allowlist, robots.txt checks, bounded GET requests and metadata-only JSON report. Live crawl execution is **NOT TESTED**. |
-| Public repository index | **SOURCE PRESENT** — browser-side search/filter view backed by TheRules public-only registry. Registry metadata is not a code audit; private repository identifiers and counts are excluded. |
-| SEO scoring or ranking improvement | **NOT PROVIDED / NOT VERIFIED**; metadata findings are diagnostic and do not claim search-ranking impact. |
-| Cross-repository write automation | **NOT AUTHORIZED** by this repository's directory role. |
+| **TheRules — Governance** | Defines Owner authority, security/privacy boundaries, required approvals, evidence and GitOps rules. |
+| **DR-DK SOVEREIGN AI OS — Factory / Orchestration** | Owns the proposed Master PR workflow: task scope, execution coordination, validation, PR preparation and evidence collection under Owner authorization. |
+| **GitHub SEO Spider Web — Discovery** | Supplies public target discovery, repository metadata links and a deterministic plan-only partition of an explicitly verified/allowlisted manifest. |
+| **Target repository — Implementation** | Receives its own scoped change through its own branch and PR; it owns its code and product behavior. |
 
-Statuses above describe source inspection, not a production acceptance test.
+### What is implemented here
 
-## Explore the network
+`control_plane.partitioner.build_partition_plan()` accepts repository records only when each has a canonical `owner/name`, `eligibility: ALLOWLISTED` and `evidence_status: VERIFIED`. It rejects malformed names, duplicates, unapproved targets, unverified evidence and inventories above its configured maximum. It sorts targets deterministically and creates logical slots `MT-00` through `MT-19`.
 
-### Six operational hubs
+- `MT-00` is a coordinator slot and receives no repository targets.
+- `MT-01` through `MT-19` are planning partitions.
+- For 104 verified inputs, the documented allocation is nine partitions of six targets and ten partitions of five.
+- The planner always returns `mode: PLAN_ONLY`; it has no GitHub client, credentials or repository-write operation.
 
-The following hubs describe the wider TRTT Voyage operating model. They are separate projects with separate responsibilities; this directory does not transfer ownership or authority between them.
+**Master PR boundary:** Spider Web helps identify and partition candidate targets. It does **not** create the Master PR, dispatch worker agents, create branches, open child PRs, merge, or deploy. Those actions require a separately implemented and authorized orchestration workflow. Do not describe the partition plan as an executed 104-PR batch.
 
-| Hub | Repository | Responsibility |
-|---|---|---|
-| Factory | [DR-DK SOVEREIGN AI OS](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS) | Governed software factory and orchestration blueprint |
-| CRM product | [TRTT CLIENTFLOW](https://github.com/TRTT-VOYAGE/TRTT-CLIENTFLOW) | Customer relationship product |
-| Publishing | [TRTT Voyage Publishing Website](https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website) | Editorial and publishing destination |
-| Presentation | [Blogger Theme Design Center](https://github.com/TRTT-VOYAGE/TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER) | Theme and presentation work |
-| Discovery | [GitHub SEO Spider Web](https://github.com/TRTT-VOYAGE/GitHub-SEO-Spider-Web-) | Public repository directory and discovery |
-| Governance | [TheRules](https://github.com/TRTT-VOYAGE/TheRules) | Governance, Owner authority and evidence standards |
+## 3. Connection to TheRules
 
-### Featured projects
+TheRules has two distinct connections to this repository:
 
-The public directory page currently defines six featured cards in priority order:
+1. **Governance:** this repository links to TheRules' Owner-Governed GitOps Pipeline and README standard. Changes must use a focused feature branch and PR; the Owner reviews and approves every merge. TheRules policy does not grant standing cross-repository write permission.
+2. **Public registry data:** the directory page reads `registry/public-spider-web-graph.json` from TheRules' public raw-content endpoint. This is a read-only data flow. The page filters and displays public records; it does not request credentials or write back to TheRules.
 
-1. [DR-DK SOVEREIGN AI OS](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS)
-2. [TRTT CLIENTFLOW](https://github.com/TRTT-VOYAGE/TRTT-CLIENTFLOW)
-3. [TRTT Voyage Publishing Website](https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website)
-4. [GitHub SEO Spider Web](https://github.com/TRTT-VOYAGE/GitHub-SEO-Spider-Web-)
-5. [TheRules](https://github.com/TRTT-VOYAGE/TheRules)
-6. [ABU-TAHER](https://github.com/TRTT-VOYAGE/ABU-TAHER)
+The public graph defines its edges as portfolio-directory links, not technical dependencies or proof of runtime integration. A listed repository is not thereby code-audited, deployed, secure, or operational. If the registry cannot be fetched, the directory has a fallback message and curated links.
 
-The order is a presentation choice, not a ranking of technical maturity or production readiness.
+Useful canonical references:
+- [TheRules public Spider Web graph](https://github.com/TRTT-VOYAGE/TheRules/blob/main/registry/public-spider-web-graph.json)
+- [TheRules Owner-Governed GitOps Pipeline](https://github.com/TRTT-VOYAGE/TheRules/blob/main/docs/governance/OWNER-GOVERNED-GITOPS-PIPELINE.md)
+- [TheRules Repository Operational README Standard](https://github.com/TRTT-VOYAGE/TheRules/blob/main/104-REPOSITORY-OPERATIONAL-README-STANDARD.md)
 
-### Focused Spider repositories
+## 4. Install and use — step by step
 
-The directory page also defines ten repository links. Their names describe intended areas; each repository must be inspected independently before claiming that a component is implemented.
+### Requirements
 
-- [TRTT-Spider-Agent-Engine](https://github.com/TRTT-VOYAGE/TRTT-Spider-Agent-Engine)
-- [TRTT-Spider-DOM-Parser](https://github.com/TRTT-VOYAGE/TRTT-Spider-DOM-Parser)
-- [TRTT-Spider-Web-Framework](https://github.com/TRTT-VOYAGE/TRTT-Spider-Web-Framework)
-- [TRTT-Spider-SEO-Portal](https://github.com/TRTT-VOYAGE/TRTT-Spider-SEO-Portal)
-- [TRTT-Spider-Graph-Engine](https://github.com/TRTT-VOYAGE/TRTT-Spider-Graph-Engine)
-- [TRTT-Spider-GitHub-Insights](https://github.com/TRTT-VOYAGE/TRTT-Spider-GitHub-Insights)
-- [TRTT-Spider-API-Directory](https://github.com/TRTT-VOYAGE/TRTT-Spider-API-Directory)
-- [TRTT-Spider-Knowledge-Library](https://github.com/TRTT-VOYAGE/TRTT-Spider-Knowledge-Library)
-- [TRTT-Spider-Project-Directory](https://github.com/TRTT-VOYAGE/TRTT-Spider-Project-Directory)
-- [TRTT-Spider-Repo-Standards](https://github.com/TRTT-VOYAGE/TRTT-Spider-Repo-Standards)
+- Git.
+- Python 3.12 for the crawler and Python test suite.
+- Node.js for the static-directory JavaScript test.
+- No third-party Python packages are required by the crawler; it uses the Python standard library.
 
-## How the directory works
-
-The current `index.html` is a static HTML/CSS page. It presents:
-
-- a featured-project section;
-- a directory of ten focused Spider repositories;
-- navigation to the project principles and TheRules;
-- responsive layouts for narrower screens;
-- a skip-to-content link, visible keyboard focus and reduced-motion handling.
-
-The repository links are authored in the page source. A link appearing here does not prove that the destination is live, integrated, maintained or production-ready. The separate local crawler is opt-in and does not power or automatically update this directory. No ranking behavior is claimed.
-
-## Safe SEO crawler (local and opt-in)
-
-The crawler is a separate read-only CLI tool; it does not crawl automatically when the directory page is viewed or when GitHub Actions run. Its default mode prints a plan and performs no network requests.
-
-See [Safe SEO Crawler — operating boundaries and usage](docs/SAFE-SEO-CRAWLER.md).
-
-Plan only:
+### A. Get the repository
 
 ```bash
-python -m spider.crawler --start-url https://example.com/ --allow-domain example.com
+git clone https://github.com/TRTT-VOYAGE/GitHub-SEO-Spider-Web-.git
+cd GitHub-SEO-Spider-Web-
+python --version
 ```
 
-A network crawl requires the explicit `--run` flag, a target you are authorized to inspect, and a matching explicit hostname allowlist. CI uses mocked/offline unit tests only.
+Use Python 3.12 for parity with the crawler test workflow. If your system uses `python3`, replace `python` with `python3` in the commands below.
 
-## Repository structure
-
-| Path | Purpose |
-|---|---|
-| `index.html` | Static public directory page |
-| `assets/brand/` | Brand and presentation assets |
-| `docs/` | Architecture, inventory and collaboration documentation |
-| `.github/workflows/` | Repository-scoped GitHub Actions workflow definitions |
-
-## Local preview
-
-A local preview can be started from the repository root with:
+### B. Preview the public directory locally
 
 ```bash
 python -m http.server 8000
 ```
 
-Then open `http://localhost:8000`.
+Open `http://localhost:8000` in your browser. This serves the static files from your local checkout; it does not deploy the site or modify GitHub.
 
-**NOT TESTED in this review:** the command above is a standard Python static-file preview example; it was not executed as part of this README change.
+### C. Run the SEO crawler in safe plan-only mode first
 
-## Documentation
+```bash
+python -m spider.crawler --start-url https://example.com/ --allow-domain example.com
+```
 
-- [Public repository directory — source, privacy and evidence boundaries](docs/PUBLIC-REPOSITORY-DIRECTORY.md)
-- [Repository architecture blueprint](docs/400-REPOSITORY-ARCHITECTURE-BLUEPRINT.md)
-- [Repository admission and priority plan](docs/REPOSITORY-ADMISSION-AND-PRIORITY-PLAN.md)
-- [Repository inventory snapshot](docs/LIVE-REPOSITORY-INVENTORY-SNAPSHOT-2026-12-13.md)
-- [Repository rename audit](docs/REPOSITORY-RENAME-AUDIT.md)
-- [Owner and assistant collaboration memory](docs/OWNER-AND-ASSISTANT-MEMORY.md)
-- [TRTT GitOps evidence ledger blueprint](docs/TRTT-GITOPS-EVIDENCE-LEDGER-BLUEPRINT.md)
-- [One-billion logical Trigger address space](docs/ONE-BILLION-LOGICAL-TRIGGER-ADDRESS-SPACE.md)
+Without `--run`, the crawler validates the supplied start URL and hostname allowlist, prints a `PLAN_ONLY` JSON plan, and makes **no network request**.
 
-## Owner authority, privacy and safe discovery
+### D. Run a bounded crawl only when authorized
 
-- The Owner approves scope and reviews/merges proposed changes.
-- This repository's intended discovery role is read-only unless a separate, explicit scope is approved.
-- Do not crawl a target website without authorization. Respect robots.txt, terms, rate limits and conservative crawl budgets.
-- Do not publish private repository names, URLs, source details, credentials or personal data in this public README or directory.
-- Do not infer integrations from diagrams, links, repository names or planned architecture.
-- Do not create, rename, archive, migrate or modify other repositories from this directory workflow.
-- Treat external page content and repository metadata as untrusted input.
+Replace the example domain with a website you own or are explicitly authorized to inspect:
 
-## README visual and identity preservation
+```bash
+python -m spider.crawler --start-url https://example.com/ --allow-domain example.com --run --max-pages 20 --max-depth 1 --delay-seconds 1
+```
 
-The existing Cosmic GitOps Crown hero artwork at the top of this README is intentionally preserved. Keep the Diamond artwork and its source reference intact in future edits. Shared branding must not erase this repository's own discovery role or imply that it owns the other projects.
+The report is JSON printed to standard output. You may save it locally with shell redirection, for example `> seo-report.json`. The crawler uses GET requests only, checks `robots.txt`, rejects non-public IP destinations and hosts outside the allowlist, does not follow redirects, and applies request/response limits. Robots rules are not legal permission; obtain authorization and follow the target site's terms and applicable law.
 
-## Contribution workflow
+### E. Run the tests
 
-1. Inspect this repository and the proposed change.
-2. Keep the change focused on this repository's documented role.
-3. Use a feature branch; do not write directly to `main`.
-4. Review the complete diff and read back changed files.
-5. Run relevant checks and report exact results; do not invent test outcomes.
-6. Open a pull request for Owner review.
-7. The Owner reviews and merges; the contributor does not self-merge.
+```bash
+python -m compileall -q spider tests
+python -m unittest discover -s tests -v
+node --test tests/public-repository-directory.test.cjs
+```
 
-## Six-Hub README Image Gallery
+The Python suite covers crawler, partitioner, registry and readiness-related modules. The Node test covers the public directory behavior. The crawler tests use injected/fake transport; they are not a live website crawl.
 
-The existing six-hub artwork gallery is retained as visual navigation to the corresponding repository READMEs. These previews are not full-page screenshots or proof of a technical integration.
+## 5. Position in the 104-repository portfolio
 
-<div align="center">
-<table>
-<tr>
-<td align="center"><a href="https://github.com/TRTT-VOYAGE/TheRules/blob/main/README.md"><img src="https://raw.githubusercontent.com/TRTT-VOYAGE/TheRules/main/assets/brand/trtt-voyage-the-rules-banner.svg" alt="TheRules — Governance README" width="180"></a><br><sub>GOVERNANCE · TheRules</sub></td>
-<td align="center"><a href="https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/blob/main/README.md"><img src="https://raw.githubusercontent.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/main/assets/brand/hub-identities/01-sovereign-ai-os.svg" alt="DR-DK Sovereign AI OS — Factory README" width="180"></a><br><sub>FACTORY · DR-DK SOVEREIGN AI OS</sub></td>
-<td align="center"><a href="https://github.com/TRTT-VOYAGE/TRTT-CLIENTFLOW/blob/main/README.md"><img src="https://raw.githubusercontent.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/main/assets/brand/hub-identities/02-clientflow.svg" alt="TRTT ClientFlow — CRM Product README" width="180"></a><br><sub>CRM PRODUCT · TRTT-CLIENTFLOW</sub></td>
-</tr>
-<tr>
-<td align="center"><a href="https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website/blob/main/README.md"><img src="https://raw.githubusercontent.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/main/assets/brand/hub-identities/03-publishing.svg" alt="TRTT Voyage Publishing — Publishing README" width="180"></a><br><sub>PUBLISHING · TRTT Voyage Publishing</sub></td>
-<td align="center"><a href="https://github.com/TRTT-VOYAGE/TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER/blob/main/README.md"><img src="https://raw.githubusercontent.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/main/assets/brand/hub-identities/04-blogger-theme.svg" alt="Blogger Theme Design Center — Presentation README" width="180"></a><br><sub>BLOGGER THEME · DESIGN CENTER</sub></td>
-<td align="center"><a href="https://github.com/TRTT-VOYAGE/GitHub-SEO-Spider-Web-/blob/main/README.md"><img src="https://raw.githubusercontent.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/main/assets/brand/hub-identities/05-github-seo-spider-web.svg" alt="GitHub SEO Spider Web — Discovery README" width="180"></a><br><sub>DISCOVERY · GITHUB SEO SPIDER WEB</sub></td>
-</tr>
-</table>
-</div>
+- **Portfolio hub:** `discovery` — one of the six operating hubs, alongside Factory, Governance, CRM Product, Publishing and Presentation.
+- **Public graph position:** one of the **89 public non-fork repository records** in TheRules public graph snapshot observed on 2026-12-17. This is a membership statement, not a rank or maturity score.
+- **104-record context:** the Spider fleet configuration represents 104 non-fork records in its snapshot: 89 public and 15 private opaque placeholders. Private repository names, URLs, IDs, branches and code are intentionally excluded from public output.
+- **Evidence caveat:** the current main-branch fleet configuration's source-query metadata is inconsistent with its 89 registered public nodes. [PR #35](https://github.com/TRTT-VOYAGE/GitHub-SEO-Spider-Web-/pull/35) proposes reconciling the query and onboarding counts; it remains a separate Owner-review item until merged.
+- **This repository's node status in the current fleet config:** `DISCOVERED`, `onboarding: NOT_STARTED`, `gup_role: UNASSIGNED`, `role implementation: NOT_CODE_VERIFIED`, `live status: NOT_TESTED`.
 
-## Owner & assistant project memory
+Therefore, Spider Web is **one public Discovery repository within the 104-record non-fork portfolio snapshot**. It is not “repository number one”, not the owner of the other 103 repositories, and not proof that all 104 are integrated or operational. Counts are dated evidence, not a real-time guarantee.
 
-Read [Owner & Assistant Collaboration Memory](docs/OWNER-AND-ASSISTANT-MEMORY.md) for the repository-scoped authority, collaboration, evidence and SEO Spider safety boundaries.
+## 6. Architecture and code map
 
-This file is a concise project reference, not a transcript, model-training mechanism or proof of implemented functionality.
+| Path | Responsibility |
+|---|---|
+| `index.html` | Static directory UI, public repository cards, search/filter and public graph loading. |
+| `spider/crawler.py` | Bounded, allowlist-only, read-only SEO metadata crawler and CLI. |
+| `control_plane/partitioner.py` | Deterministic `PLAN_ONLY` Master Trigger partition planner. |
+| `config/public_repository_fleet.json` | Public fleet snapshot and opaque private placeholders; source limitations must be respected. |
+| `config/public_fork_repository_index.json` | Separate index of public forks; forks are not the non-fork operational fleet. |
+| `config/gup_team_nine_repo.json` | GUP pilot team manifest; membership/roles must not be treated as live agent capability. |
+| `schemas/` | JSON contracts for registry and partition-plan data. |
+| `tests/` | Python unit tests and Node directory tests. |
+| `docs/` | Detailed crawler, directory, architecture, fleet, trigger and evidence documentation. |
+| `.github/workflows/` | Repository-scoped tests, audits, Pages workflow and privileged administrative workflows. |
 
----
+## 7. Security, privacy and workflow permissions
+
+### Crawler boundary
+
+- Explicit start URL and hostname allowlist are required.
+- HTTP/HTTPS only; URL credentials, IP-literal hosts and non-standard ports are rejected.
+- DNS results are checked and non-public IP addresses are rejected before requests.
+- `robots.txt` is checked; unavailable/error responses fail closed, while HTTP 404 means no robots file was published.
+- GET only; no forms, authentication, JavaScript execution, redirects or remote content changes.
+- Default mode is `PLAN_ONLY`; network activity requires the explicit `--run` flag.
+- The crawler reports title, meta description, canonical URL, H1 count, HTTP status and content type. It does not store full page bodies or claim ranking improvements.
+
+### Directory and repository privacy
+
+- The browser consumes public registry data only; it does not request a GitHub token.
+- Private repository identifiers and metadata must never be copied into this public README, page, issue, workflow log or artifact.
+- Repository names, diagrams and directory links do not establish technical dependencies or operational status.
+
+### Privileged GitHub workflows — read before use
+
+This repository also contains administrative workflows separate from the public directory and local crawler. In particular, `create-10-trtt-project-repositories.yml`, `create-12-curated-trtt-repositories.yml`, `create-trtt-gitops-evidence-ledger.yml` and `owner-approved-repository-creation-proof.yml` reference the `TRTT_GITHUB_TOKEN` secret and contain repository-creation operations. Some have manual dispatch and/or workflow-file push triggers. They can create public repositories and are **not required** for directory preview, crawler use or partition planning.
+
+Do not dispatch these workflows, change their triggers, or modify their target allowlists unless the Owner has reviewed and explicitly authorized the exact operation, target list and token scope. The reusable Pages workflow requests Pages deployment permissions when called; a workflow definition or repository Pages setting alone is not proof of a successful live deployment.
+
+## 8. Documentation
+
+- [Safe SEO Crawler — boundaries and usage](docs/SAFE-SEO-CRAWLER.md)
+- [Public Repository Directory — data and privacy boundary](docs/PUBLIC-REPOSITORY-DIRECTORY.md)
+- [Master Trigger Partitioner — plan-only contract](docs/MASTER-TRIGGER-PARTITIONER.md)
+- [Master Trigger Control Plane Foundation](docs/MASTER-TRIGGER-CONTROL-PLANE-FOUNDATION.md)
+- [Public Repository Fleet Registry](docs/public-repository-fleet-registry.md)
+- [Public Fork Repository Index](docs/public-fork-repository-index.md)
+- [TRTT GitOps Evidence Ledger Blueprint](docs/TRTT-GITOPS-EVIDENCE-LEDGER-BLUEPRINT.md)
+- [Repository Admission and Priority Plan](docs/REPOSITORY-ADMISSION-AND-PRIORITY-PLAN.md)
+- [400-Repository Architecture Blueprint — candidate catalog only](docs/400-REPOSITORY-ARCHITECTURE-BLUEPRINT.md)
+
+## 9. Status and evidence
+
+| Capability | Current evidence status |
+|---|---|
+| Static directory source | `SOURCE PRESENT` — `index.html` is present. |
+| Public registry integration | `SOURCE PRESENT` — documented read-only fetch of TheRules public graph; live fetch behavior is not a full integration test. |
+| Local SEO crawler | `SOURCE PRESENT` — implementation and unit tests exist; live crawl is `NOT TESTED` here. |
+| Master Trigger partitioner | `IMPLEMENTED — PLAN_ONLY` — local deterministic planning library; no dispatcher or GitHub writes. |
+| GitHub Pages deployment | `NOT VERIFIED` by this README review. |
+| Search ranking / traffic improvement | `NOT PROVIDED / NOT VERIFIED`. |
+| GUP role assignment for this node | `UNASSIGNED` in the current fleet configuration. |
+| Full code/security audit of all listed repositories | `NOT PERFORMED` by this README. |
+
+GitHub Actions test workflow uses read-only repository contents permission and runs Python compile/unit tests plus the Node directory test on matching PR/push path changes. A README-only change may not trigger that path-filtered workflow. Report actual run links and conclusions in the PR; do not call missing workflow evidence a pass.
+
+**License:** no repository license was identified in the inspected root listing / GitHub repository metadata. Do not assume that public visibility grants permission to reuse or redistribute code or assets. Confirm licensing and provenance before reuse.
+
+## Contribution and change control
+
+1. Confirm the task belongs to the Discovery Hub and inspect existing branches and PRs.
+2. Keep one coherent task in one repository and use a dedicated feature branch.
+3. Do not push directly to `main`.
+4. Review the complete diff, read back changed files and run relevant checks.
+5. Open a focused PR with exact test results, limitations, privacy review and evidence.
+6. Abu Taher reviews and approves every merge. The AI must not self-approve or merge without the exact separate Owner authorization allowed by TheRules.
+7. Deployment, repository creation, token use, branch deletion and other privileged operations require their own explicit Owner authorization.
 
 **HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**
 
-© 2026 TRTT VOYAGE. Original TRTT Voyage materials remain subject to their stated terms. Third-party materials remain subject to their respective copyrights, licences and attribution requirements.
-
-
-## System Map Reference — Discovery Hub Boundary
-
-The [DR-DK SOVEREIGN AI OS System Map proposal, PR #596](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/596) is the proposed canonical layered architecture reference (pending Owner review and merge). This repository's role within that map is **Discovery**:
-
-- Publish public repository navigation and evidence-led project relationship information.
-- Use the public registry as the source for recorded public portfolio relationships.
-- Distinguish public links and SEO-oriented discovery from technical dependencies.
-- Do not infer runtime integration, shared data, API connectivity, deployment coupling, repository ownership or operational status from a diagram, link, name or listing.
-- Keep this repository's discovery workflow read-only toward other repositories unless a separate, explicit Owner authorization defines a scoped change.
-
-The System Map is an architecture and navigation reference, not a claim that the Spider Web is a live crawler, automatic registry synchronizer or search-ranking engine.
----
-
-## BATCH-01 — SYSTEM MAP ROLLOUT CONTROL
-
-**Batch:** `BATCH-01-SYSTEM-MAP`  
-**Spider Web role:** central public discovery index and rollout evidence register.  
-**Shared visual:** the System Map displayed at the top of this README.  
-**Delivery rule:** one repository, one focused pull request, one accurate caption.
-
-### Shared caption
-
-> **TRTT VOYAGE SYSTEM MAP — BATCH 01**  
-> This map is a visual reference to a repository's place in the TRTT Voyage ecosystem. It describes intended portfolio relationships and governance boundaries. It does not, by itself, prove runtime integration, shared data flow, deployment coupling, active releases, or production behavior. Verify each connection against repository-specific evidence.
-
-### Owner-proposed work-item register
-
-| Batch work IDs | Group | Planned slots | Status |
-|---|---|---:|---|
-| PR 001–006 | Hub — six named core repositories | 6 | Inventory / PR state must be checked per repository |
-| PR 007–030 | Voyage — proposed labels TRTT-VOYAGE-007…030 | 24 | Canonical repository mapping NOT VERIFIED |
-| PR 031–050 | Client — proposed labels TRTT-CLIENT-031…050 | 20 | Canonical repository mapping NOT VERIFIED |
-| PR 051–075 | SEO — proposed labels TRTT-SEO-051…075 | 25 | Canonical repository mapping NOT VERIFIED |
-| PR 076–104 | Support — proposed labels TRTT-SUPPORT-076…104 | 29 | Canonical repository mapping NOT VERIFIED |
-| **Total** | **Owner-proposed rollout slots** | **104** | **Plan only; not 104 created or merged PRs** |
-
-### Six named Hub targets
-
-| Batch work ID | Repository | Proposed branch |
-|---|---|---|
-| PR 001 | `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS` | `batch-01-system-map` |
-| PR 002 | `TRTT-VOYAGE/TheRules` | `batch-01-system-map` |
-| PR 003 | `TRTT-VOYAGE/TRTT-CLIENTFLOW` | `batch-01-system-map` |
-| PR 004 | `TRTT-VOYAGE/GitHub-SEO-Spider-Web-` | `batch-01-system-map` |
-| PR 005 | `TRTT-VOYAGE/TRTTVOYAGE` — exact canonical repository identity to confirm | `batch-01-system-map` |
-| PR 006 | `TRTT-VOYAGE/TRTT-Voyage-Publishing-Website` | `batch-01-system-map` |
-
-### Work-item and PR rules
-
-- `PR 001`–`PR 104` are **Batch work-item IDs**, not GitHub-generated pull-request numbers.
-- The numbered Voyage, Client, SEO and Support names are proposed group labels, not verified repository names. Resolve each slot against the live GitHub inventory; never guess, create or rename a repository to fill a slot.
-- Inspect repository instructions, default branch, existing branches and open PRs before editing. Reuse an appropriate open PR; do not create duplicate work.
-- One PR per repository. Keep changes scoped to that repository and its role.
-- Use the shared map artwork, but write a repository-appropriate caption. Do not imply identical capabilities or unverified integrations.
-- Preserve existing files, branches, PRs and history. No deletion, force-push, direct default-branch write, merge, release or deployment is included.
-- This register is a coordination plan, not a live synchronization mechanism or proof that the 104 targets exist.
-
-### Evidence ledger for each repository
-
-Record canonical repository URL, default branch and inspected SHA; branch name; actual GitHub PR URL and number; README path and map source; caption read-back; checks actually run; untested areas; and Owner review/merge status.
-
-**Status vocabulary:** `NOT STARTED`, `INSPECTED`, `PR-READY`, `WAITING FOR OWNER`, `MERGED`, `VERIFIED`, `BLOCKED`. A planned slot is not a PR. A PR is not a merge. A merge is not proof of deployment or runtime behavior.
-
-**Owner gate:** This register documents the batch plan only. It does not grant blanket write permission across the portfolio. Follow TheRules and each repository's current Owner authorization boundary. Owner review and merge remain mandatory.
-
-
-
-## Repository Auto-Build Connection
-
-The central, Owner-reviewed standard for README connection blocks, public fleet readiness audits, and reusable GitHub Pages deployment is documented in [Repository Auto-Build and README Connection](docs/REPOSITORY-AUTO-BUILD-AND-README-CONNECTION.md).
-
-- **README updater:** `tools/sync_readme_connection.py` — idempotent, managed-block-only local update.
-- **Fleet audit:** `tools/repository_fleet_audit.py` — public repositories only; GitHub REST GET requests only.
-- **Reusable Pages workflow:** `.github/workflows/reusable-pages-build.yml` — opt-in per repository through the caller template.
-- **Caller template:** `templates/trtt-pages-caller.yml`.
-
-**Status:** central tooling is proposed until Owner review and merge. This PR does not modify other repositories, enable Pages, or claim fleet-wide activation.
+© 2026 TRTT VOYAGE. Third-party materials remain subject to their own licences and terms.
