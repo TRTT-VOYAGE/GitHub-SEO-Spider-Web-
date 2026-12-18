@@ -27,6 +27,8 @@
 
 ## DIAMOND KING OPS 👑 — Inauguration
 
+**Execution architecture:** [Trigger Execution Architecture — bootstrap stages, one-million sparse namespace, repository admission and live-verification contract](docs/DIAMOND-KING-OPS-TRIGGER-EXECUTION-ARCHITECTURE.md).
+
 <div align="center">
 
 <a href="https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-/blob/main/ABU_TAHER_DIAMOND_KING_OPS_DK_OPS.png">
