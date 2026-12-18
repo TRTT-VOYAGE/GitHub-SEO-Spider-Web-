@@ -1,42 +1,29 @@
-# Spider Web — Public Repository Fleet Registry
+# Spider Web — Complete Repository Fleet Registry
 
-## Scope
+## Discovery snapshot
 
-This registry adds every public repository returned by the GitHub search query `user:TRTT-VOYAGE is:public` on 18 Dec 2026. The four search pages returned 352 unique public repositories. Only records whose owner is exactly `TRTT-VOYAGE` and whose visibility is `public` were retained. Private repositories are excluded by construction and by validator.
+On 18 Dec 2026, authenticated GitHub search returned 352 public repositories and 15 private repositories for TRTT-VOYAGE.
 
-This is a **registry-level connection**: repositories become known nodes in the Spider Web inventory. It does not install code, workflows, secrets, webhooks, agents, or settings in those repositories.
+All 352 public repositories are registered as named public nodes. All 15 private repositories are represented only as opaque placeholders, PRIVATE-OPAQUE-001 through PRIVATE-OPAQUE-015. The private search result verified count and visibility but did not expose names or IDs for this registry. No private identity has been inferred or fabricated.
 
-## Registry files
+## Private privacy boundary
 
-- `config/public_repository_fleet.json` — public-only node inventory and conservative state.
-- `tools/validate_public_repository_fleet.py` — fail-closed schema and governance validator.
-- `tests/test_public_repository_fleet.py` — scope, uniqueness, live-claim and write-boundary tests.
+This repository is public. The private inventory therefore contains no repository names, URLs, actual GitHub IDs, default branches, descriptions, source code, or secrets. The real mapping must remain in the Owner private Vault. Opaque placeholders account for private fleet membership but do not enable access or resolve individual repositories.
 
-## State model
+## Registry behavior
 
-- `DISCOVERED`: public repository metadata was found.
-- `PILOT_SELECTED`: one of the existing nine GUP pilot repositories.
-- `NOT_STARTED`: no onboarding or source-code role audit has been performed.
-- `NOT_CODE_VERIFIED`: repository code has not been inspected to prove any proposed role.
-- `NOT_TESTED`: live HTTP, build, deployment and runtime were not tested.
+Inventory/enrollment only. No code, workflows, secrets, webhooks, agents, settings, target branches, or deployments are changed. Public nodes remain NOT_TESTED for live status and NOT_CODE_VERIFIED for role implementation. Private nodes remain DISCOVERED_OPAQUE, with metadata exposure and code access false.
 
-The registry captures the default branch and archived flag from search metadata. Fork status is explicitly `NOT_VERIFIED`; no fork classification is inferred. Archived public repositories remain registered because the request was to include all public repositories, not only active repositories.
+## Governance
 
-## Safety boundary
-
-- Private repositories are out of scope.
-- No target repository was changed.
-- No Child PR was created.
-- No target workflow, branch, secret, webhook, setting, or deployment was changed.
-- No repository is described as LIVE from registry metadata.
-- Any future target-repository change requires separate Owner approval and a focused review path.
-- The existing nine-repository GUP pilot remains a logical pilot cohort; the wider fleet is an inventory, not 352 active agents.
+- Public repository metadata may be listed by name in this public registry.
+- Private repositories are represented only by generated opaque IDs.
+- The private-to-opaque mapping stays in the Private Vault.
+- No private code or secrets are read or published by this change.
+- Owner approval remains required for any target-repository change.
+- No direct main writes, automatic Child PRs, workflow installation, or deployment occur.
 
 ## Validation
 
-```bash
-python tools/validate_public_repository_fleet.py
-python -m unittest tests.test_public_repository_fleet -v
-```
-
-Expected output includes the exact registry node count and confirms public-only, registry-only mode.
+    python tools/validate_public_repository_fleet.py
+    python -m unittest tests.test_public_repository_fleet -v
