@@ -1,10 +1,10 @@
-"""Validate the public non-fork fleet and opaque-only private enrollment."""
+"""Validate a public-only, non-fork repository registry."""
 import sys
 from pathlib import Path
 import json
 
 REQUIRED_GOVERNANCE = {
-    "private_repositories_in_scope": False,
+    "public_scope_only": True,
     "owner_approval_required_for_target_changes": True,
     "direct_main_writes": False,
     "automatic_child_pr_creation": False,
@@ -12,10 +12,54 @@ REQUIRED_GOVERNANCE = {
     "deployment": False,
     "live_claims_from_configuration": False,
 }
+EXPECTED_TOP_LEVEL_KEYS = {
+    "schema_version", "registry_id", "owner", "observed_on", "source",
+    "scope", "mode", "governance", "summary", "nodes", "excluded_fork_index",
+}
+EXPECTED_NODE_KEYS = {
+    "repository", "repository_id", "default_branch", "visibility", "archived",
+    "fork_status", "fleet_status", "onboarding_status", "gup_role",
+    "role_implementation_status", "live_status", "target_repository_modified",
+    "child_pr_created", "repository_origin_status",
+}
+EXPECTED_SUMMARY_KEYS = {
+    "public_repositories_registered", "pilot_selected", "onboarding_not_started",
+    "archived_public_repositories", "public_forks_verified",
+    "public_non_fork_repositories_verified", "fork_status_not_verified",
+    "target_repositories_modified", "child_prs_created", "live_verified",
+}
+FORBIDDEN_KEY_MARKERS = ("private", "total_repositories_represented",
+                         "total_non_fork_repositories_verified", "total_forks_verified")
+FORBIDDEN_VALUE_MARKERS = (
+    "PRIVATE-OPAQUE-", "user:TRTT-VOYAGE is:private", "private_inventory",
+    "private_non_fork_count", "private_repositories_opaque_registered",
+    "private_non_fork_repositories_verified", "private_forks_verified",
+    "private_registry_path",
+)
+
+
+def _privacy_errors(value, path="$"):
+    errors = []
+    if isinstance(value, dict):
+        for key, child in value.items():
+            key_text = str(key).casefold()
+            if any(marker in key_text for marker in FORBIDDEN_KEY_MARKERS):
+                errors.append(path + "." + str(key) + ": non-public inventory field forbidden")
+            errors.extend(_privacy_errors(child, path + "." + str(key)))
+    elif isinstance(value, list):
+        for index, child in enumerate(value):
+            errors.extend(_privacy_errors(child, path + "[" + str(index) + "]"))
+    elif isinstance(value, str):
+        lowered = value.casefold()
+        if any(marker.casefold() in lowered for marker in FORBIDDEN_VALUE_MARKERS):
+            errors.append(path + ": private inventory detail or opaque placeholder forbidden")
+    return errors
 
 
 def validate_registry(data):
-    errors = []
+    errors = _privacy_errors(data)
+    if set(data) != EXPECTED_TOP_LEVEL_KEYS:
+        errors.append("top-level keys must match the public-only registry contract")
     if data.get("schema_version") != 1:
         errors.append("schema_version must be 1")
     if data.get("owner") != "TRTT-VOYAGE":
@@ -25,9 +69,12 @@ def validate_registry(data):
     if data.get("mode") != "registry_only":
         errors.append("mode must remain registry_only")
 
+    governance = data.get("governance", {})
     for key, expected in REQUIRED_GOVERNANCE.items():
-        if data.get("governance", {}).get(key) is not expected:
+        if governance.get(key) is not expected:
             errors.append("governance." + key + " must be " + str(expected))
+    if set(governance) != set(REQUIRED_GOVERNANCE):
+        errors.append("governance keys must match the public-only contract")
 
     source = data.get("source", {})
     if source.get("query") != "user:TRTT-VOYAGE is:public fork:false":
@@ -54,6 +101,8 @@ def validate_registry(data):
         if not isinstance(node, dict):
             errors.append("each public node must be an object")
             continue
+        if set(node) != EXPECTED_NODE_KEYS:
+            errors.append("node keys must match the strict public-only repository contract")
         name = node.get("repository")
         names.append(name)
         if not isinstance(name, str) or not name.startswith("TRTT-VOYAGE/"):
@@ -88,49 +137,20 @@ def validate_registry(data):
     if len(names) != len(set(names)):
         errors.append("public repository names must be unique")
 
-    private_inventory = data.get("private_inventory", {})
-    private_nodes = private_inventory.get("nodes")
-    if private_inventory.get("mode") != "opaque_enrollment_only" or not isinstance(private_nodes, list):
-        errors.append("private inventory must use opaque_enrollment_only mode")
-        private_nodes = []
-    expected = ["PRIVATE-OPAQUE-" + str(i).zfill(3) for i in range(1, len(private_nodes) + 1)]
-    actual = [n.get("opaque_node_id") for n in private_nodes if isinstance(n, dict)]
-    if actual != expected:
-        errors.append("private opaque IDs must be sequential and unique")
-
-    for node in private_nodes:
-        if not isinstance(node, dict):
-            errors.append("each private node must be an object")
-            continue
-        if node.get("visibility") != "private" or node.get("enrollment_status") != "DISCOVERED_OPAQUE":
-            errors.append("private nodes must remain opaque and discovered")
-        if node.get("fork_status") != "NOT_FORK_OPAQUE" or node.get("repository_origin_status") != "NON_FORK_PRIVATE_OPAQUE":
-            errors.append("private fork classification must remain non-fork and opaque")
-        if node.get("metadata_exposed") is not False or node.get("code_accessed") is not False:
-            errors.append("private metadata exposure and code access must remain false")
-        if node.get("target_repository_modified") is not False or node.get("child_pr_created") is not False:
-            errors.append("private target writes and Child PR creation must remain false")
-        if {"repository", "repository_id", "url", "default_branch", "description"}.intersection(node):
-            errors.append("private opaque node contains identifying metadata")
-
     summary = data.get("summary", {})
+    if set(summary) != EXPECTED_SUMMARY_KEYS:
+        errors.append("summary keys must match the public-only contract")
     public_non_fork_count = sum(n.get("fork_status") == "NOT_FORK" for n in nodes if isinstance(n, dict))
-    private_non_fork_count = len(private_nodes)
     not_started_count = sum(n.get("onboarding_status") == "NOT_STARTED" for n in nodes if isinstance(n, dict))
     pilot_selected_count = sum(n.get("onboarding_status") == "PILOT_SELECTED" for n in nodes if isinstance(n, dict))
-
+    archived_count = sum(n.get("archived") is True for n in nodes if isinstance(n, dict))
     expected_summary = {
         "public_repositories_registered": len(nodes),
         "pilot_selected": pilot_selected_count,
         "onboarding_not_started": not_started_count,
-        "private_repositories_opaque_registered": private_non_fork_count,
-        "total_repositories_represented": len(nodes) + private_non_fork_count,
+        "archived_public_repositories": archived_count,
         "public_forks_verified": 0,
-        "private_forks_verified": 0,
-        "total_forks_verified": 0,
         "public_non_fork_repositories_verified": public_non_fork_count,
-        "private_non_fork_repositories_verified": private_non_fork_count,
-        "total_non_fork_repositories_verified": public_non_fork_count + private_non_fork_count,
         "fork_status_not_verified": 0,
         "target_repositories_modified": 0,
         "child_prs_created": 0,
@@ -144,7 +164,6 @@ def validate_registry(data):
         errors.append("PR #34 fork index reference missing")
     if data.get("excluded_fork_index", {}).get("public_forks_moved_to_reference_index") != 263:
         errors.append("PR #34 public fork snapshot count mismatch")
-
     return errors
 
 
@@ -158,15 +177,9 @@ def main():
         raise SystemExit(1)
     summary = data["summary"]
     print(
-        "PASS: "
-        + str(len(data["nodes"]))
-        + " public non-forks; "
-        + str(summary["pilot_selected"])
-        + " pilot-selected; "
-        + str(summary["onboarding_not_started"])
-        + " not started; "
-        + str(len(data["private_inventory"]["nodes"]))
-        + " opaque private non-forks."
+        "PASS: " + str(len(data["nodes"])) + " public non-forks; "
+        + str(summary["pilot_selected"]) + " pilot-selected; "
+        + str(summary["onboarding_not_started"]) + " not started."
     )
 
 

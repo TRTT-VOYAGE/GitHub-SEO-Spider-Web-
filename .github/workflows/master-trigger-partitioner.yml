@@ -1,20 +1,25 @@
 name: Master Trigger Partitioner
 
 on:
+  # Pre-existing manual entry point: runs only the read-only validation job below.
   workflow_dispatch:
   pull_request:
     paths:
       - "control_plane/**"
-      - "tests/test_partitioner.py"
-      - "schemas/master-trigger-registry.schema.json"
+      - "tests/**"
+      - "schemas/**"
+      - "docs/**"
+      - "README.md"
       - ".github/workflows/master-trigger-partitioner.yml"
   push:
     branches:
       - main
     paths:
       - "control_plane/**"
-      - "tests/test_partitioner.py"
-      - "schemas/master-trigger-registry.schema.json"
+      - "tests/**"
+      - "schemas/**"
+      - "docs/**"
+      - "README.md"
       - ".github/workflows/master-trigger-partitioner.yml"
 
 permissions:
@@ -26,14 +31,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
-      - name: Validate registry schema JSON
-        run: python -m json.tool schemas/master-trigger-registry.schema.json > /dev/null
+      - name: Validate registry and GUP schema JSON
+        run: |
+          python -m json.tool schemas/master-trigger-registry.schema.json > /dev/null
+          python -m json.tool schemas/gup-104-repository-operating-model.schema.json > /dev/null
+          python -m json.tool schemas/gup-run-plan.schema.json > /dev/null
+      - name: Install pinned JSON Schema validator
+        run: python -m pip install --disable-pip-version-check jsonschema==4.23.0
       - name: Compile planner and tests
         run: python -m compileall -q control_plane tests
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
+      - name: Benchmark synthetic GUP planner
+        run: python -m control_plane.gup_benchmark --iterations 1000 --warmup 50

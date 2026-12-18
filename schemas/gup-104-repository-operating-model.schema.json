@@ -1,0 +1,259 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/blob/main/schemas/gup-104-repository-operating-model.schema.json",
+  "title": "GUP Public Repository Operating Model",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "document_id",
+    "status",
+    "inventory",
+    "architecture",
+    "gup_roles",
+    "trigger_namespace",
+    "memory_policy",
+    "execution_policy"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "document_id": {
+      "const": "TRTT-GUP-SPIDER-MASTER-001"
+    },
+    "status": {
+      "const": "GUP_PLAN_ONLY_CONTROLLER_IMPLEMENTED"
+    },
+    "observed_at_utc": {
+      "type": "string"
+    },
+    "owner": {
+      "const": "TRTT-VOYAGE"
+    },
+    "inventory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scope",
+        "source_queries",
+        "public_non_fork_count",
+        "public_fork_count",
+        "forks_in_operating_portfolio",
+        "public_registry_path",
+        "non_public_data_included"
+      ],
+      "properties": {
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_queries": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "public_non_fork"
+          ],
+          "properties": {
+            "public_non_fork": {
+              "const": "user:TRTT-VOYAGE is:public fork:false"
+            }
+          }
+        },
+        "public_non_fork_count": {
+          "const": 89
+        },
+        "public_fork_count": {
+          "const": 263
+        },
+        "forks_in_operating_portfolio": {
+          "const": false
+        },
+        "public_registry_path": {
+          "const": "config/public_repository_fleet.json#/nodes"
+        },
+        "non_public_data_included": {
+          "const": false
+        }
+      }
+    },
+    "architecture": {
+      "type": "object",
+      "required": [
+        "gup_status",
+        "automation_enabled",
+        "dispatch_enabled",
+        "cross_repository_writes_enabled",
+        "auto_merge"
+      ],
+      "properties": {
+        "gup_status": {
+          "const": "PLAN_ONLY_CONTROLLER_IMPLEMENTED"
+        },
+        "automation_enabled": {
+          "const": false
+        },
+        "dispatch_enabled": {
+          "const": false
+        },
+        "cross_repository_writes_enabled": {
+          "const": false
+        },
+        "auto_merge": {
+          "const": false
+        }
+      }
+    },
+    "gup_roles": {
+      "type": "array",
+      "minItems": 9,
+      "maxItems": 9
+    },
+    "trigger_namespace": {
+      "type": "object",
+      "required": [
+        "canonical_target",
+        "formula",
+        "execution_enabled",
+        "reconciliation_status",
+        "conflict"
+      ],
+      "properties": {
+        "canonical_target": {
+          "const": 1000000
+        },
+        "formula": {
+          "const": [
+            20,
+            10,
+            10,
+            500
+          ]
+        },
+        "execution_enabled": {
+          "const": false
+        },
+        "reconciliation_status": {
+          "const": "ALIGNED_WITH_THE_RULES"
+        },
+        "conflict": {
+          "type": "object",
+          "required": [
+            "the_rules_capacity",
+            "historical_spider_web_capacity",
+            "resolution"
+          ],
+          "properties": {
+            "the_rules_capacity": {
+              "const": 1000000
+            },
+            "historical_spider_web_capacity": {
+              "const": 1000000000
+            },
+            "resolution": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "code_capacity": {
+          "const": 1000000
+        },
+        "materialized_records": {
+          "const": 0
+        }
+      }
+    },
+    "memory_policy": {
+      "type": "object",
+      "required": [
+        "public_memory_sensitive_data_allowed",
+        "raw_private_conversations_allowed",
+        "chatgpt_memory_is_github_ledger"
+      ],
+      "properties": {
+        "public_memory_sensitive_data_allowed": {
+          "const": false
+        },
+        "raw_private_conversations_allowed": {
+          "const": false
+        },
+        "chatgpt_memory_is_github_ledger": {
+          "const": false
+        }
+      }
+    },
+    "execution_policy": {
+      "type": "object",
+      "required": [
+        "mode",
+        "automation_enabled",
+        "workflow_dispatch_added",
+        "workflows_changed",
+        "secrets_changed",
+        "permissions_changed",
+        "target_repositories_modified",
+        "child_prs_created",
+        "owner_approval_required_before_future_rollout",
+        "owner_merges"
+      ],
+      "properties": {
+        "mode": {
+          "const": "GUP_PLAN_ONLY"
+        },
+        "automation_enabled": {
+          "const": false
+        },
+        "workflow_dispatch_added": {
+          "const": false
+        },
+        "workflows_changed": {
+          "const": true
+        },
+        "workflow_change_scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "secrets_changed": {
+          "const": false
+        },
+        "permissions_changed": {
+          "const": false
+        },
+        "target_repositories_modified": {
+          "const": false
+        },
+        "child_prs_created": {
+          "const": false
+        },
+        "owner_approval_required_before_future_rollout": {
+          "const": true
+        },
+        "owner_merges": {
+          "const": true
+        },
+        "gup_controller_implemented": {
+          "const": true
+        },
+        "network_access": {
+          "const": false
+        },
+        "github_api_access": {
+          "const": false
+        },
+        "branch_creation": {
+          "const": false
+        },
+        "commit_creation": {
+          "const": false
+        },
+        "pr_creation": {
+          "const": false
+        },
+        "deployment": {
+          "const": false
+        }
+      }
+    }
+  }
+}
