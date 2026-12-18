@@ -89,7 +89,7 @@ These are **logical responsibilities**, not claims that separate agents, GitHub 
 
 ## 4.2 Implemented GUP plan-only controller
 
-`control_plane.gup.build_gup_plan(task, repositories, dependencies)` is the local GUP control function. It requires a task ID, objective, exact scope and acceptance criteria; accepts only PLAN_ONLY; validates public targets as ALLOWLISTED and VERIFIED; accepts private targets only as opaque placeholders; rejects private identity fields; checks evidence-backed dependency edges and cycles; generates a deterministic run ID; and partitions public work across MT-01..MT-19. Private placeholders remain BLOCKED_PRIVATE_LANE and are never assigned to public workers.
+`control_plane.gup.build_gup_plan(task, repositories, dependencies)` is the local GUP control function. It requires a task ID, objective, exact scope and acceptance criteria; accepts only PLAN_ONLY; checks that public records carry caller-supplied `ALLOWLISTED` and `VERIFIED` assertions; accepts private targets only as opaque placeholders; rejects private identity fields; validates dependency pointer shape and graph cycles; generates a deterministic run ID; and partitions public work across MT-01..MT-19. Private placeholders remain BLOCKED_PRIVATE_LANE and are never assigned to public workers. The planner does **not** fetch or inspect source files, resolve URLs, verify repository identity, or independently validate dependency/runtime claims.
 
 The controller has no network or GitHub client. Its output explicitly disables API access, branch/commit/PR creation, workflow dispatch, cross-repository writes, auto-merge and deployment. GUP-05 implementation remains WAITING_FOR_OWNER. See `control_plane/gup.py` and `schemas/gup-run-plan.schema.json`.
 
@@ -107,7 +107,7 @@ Every repository record used for future planning must have a stable identity and
 
 Private records in this public repository must remain opaque. The private mapping stays outside the public graph.
 
-**Dependency semantics:** `portfolio_link`, `declared_dependency`, `source_verified_dependency` and `runtime_verified_dependency` are different states. A relationship must not be promoted to a stronger state without evidence.
+**Dependency semantics:** `portfolio_link`, `declared_dependency`, `source_verified_dependency` and `runtime_verified_dependency` are different states. In this planner, `evidence_status: VERIFIED` and dependency relationship labels are **caller-supplied assertions**. The planner checks declared values, pointer format and graph consistency only; it does not fetch URLs, inspect referenced files, or independently establish source/runtime truth. `evidence_ref` must contain a non-empty source-relative path or a path below the source repository's GitHub URL. These labels must not be presented as independently verified by the planner.
 
 ## 6. Repository README and standards review
 
@@ -210,18 +210,17 @@ This blueprint follows the DR-DK OS-AI Owner Memory & GitHub Operating Rules and
 | Spider Web contract | Public/private validation, evidence gates and dependency DAG validation implemented and tested. | PASS — PLAN_ONLY REGRESSION TESTS |
 | README audit standard | Six-field identity and operational README checks defined; 104 individual README audits remain a later Owner-authorized phase. | DESIGNED — FLEET AUDIT NOT RUN |
 | One-million namespace | Canonical arithmetic, sparse resolver and boundary tests aligned to TheRules. | PASS — EXACT PR-HEAD CI / 101 PYTHON TESTS + GENERATED PLAN SCHEMA VALIDATION |
-| No automation | The existing repository-scoped test workflow was changed only to broaden test/schema path filters and run the bounded synthetic GUP benchmark. No privileged workflow, dispatcher, secret, permission or target repository was changed; the GUP planner has no network/write path. | PASS — DIFF + CODE REVIEW |
+| No automation | The existing repository-scoped test workflow includes tests, schemas, docs and README path filters on pull requests and main-branch pushes; it performs registry/GUP schema JSON syntax checks, installs pinned `jsonschema==4.23.0`, runs tests and the bounded synthetic benchmark. No privileged workflow, dispatcher, secret, permission or target repository was changed; the GUP planner has no network/write path. | PASS — DIFF + EXACT-HEAD CI |
 | Memory alignment | Append-only, non-sensitive, separated memory layers and evidence vocabulary defined; no 104-repository memory ingestion performed. | DESIGNED — FLEET AUDIT NOT RUN |
 | Runtime / fleet execution | No live GUP or cross-repository execution is claimed. | NOT IMPLEMENTED / NOT TESTED |
 
 ### PR-head CI evidence — 2026-12-18
 
-- Exact PR head: `a287d19a9d0399168144cabb342a1d4253fd052e`.
-- GitHub Actions workflow run: [50273418558](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/actions/runs/50273418558) — **SUCCESS**.
-- Python unit suite: **101 tests — OK**. This includes a generated GUP plan instance validated against the Draft 2020-12 run-plan schema and a negative test proving that a plan with `github_api_access: true` is rejected.
-- Schema validator: `jsonschema==4.23.0`, installed as a pinned CI dependency; the schema itself is checked with `Draft202012Validator.check_schema`.
-- Python compilation: **PASS**. Synthetic benchmark: **1,000 iterations**, median **0.2139 ms**, p95 **0.2381 ms**, throughput **4,573.1 plans/second** on the GitHub-hosted runner.
-- Benchmark limitations remain: synthetic inputs only; no GPU measurement, live 104-repository audit, live fleet execution, or GitHub/network activity.
+The authoritative run ID, exact current PR head SHA, test count, and benchmark measurements are recorded in the PR description after the final documentation commit. The run must be on the exact current PR head and show **SUCCESS** before this acceptance gate is treated as passed.
+
+CI installs the pinned `jsonschema==4.23.0` dependency, checks registry and GUP schema JSON syntax, compiles the Python control-plane/test code, runs the full Python suite, and runs the bounded synthetic GUP benchmark. Tests include generated-plan Draft 2020-12 schema validation, rejection of a privileged execution flag, and rejection of empty dependency evidence paths.
+
+Benchmark evidence is synthetic/local only. It is not GPU measurement, live 104-repository audit, private-source inspection, production load testing, live fleet execution, or evidence that caller-supplied source assertions are independently true.
 
 ## 12. Sources of truth reviewed
 
