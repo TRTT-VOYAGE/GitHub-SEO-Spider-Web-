@@ -118,6 +118,16 @@ class LogicalTriggerSpaceTests(unittest.TestCase):
         self.assertEqual(values[:11], [52_632] * 11)
         self.assertEqual(values[11:], [52_631] * 8)
 
+    def test_custom_capacity_distribution_and_invalid_inputs(self):
+        custom = worker_capacities(100)
+        values = list(custom.values())
+        self.assertEqual(values[:5], [6] * 5)
+        self.assertEqual(values[5:], [5] * 14)
+        self.assertEqual(sum(worker_capacities(0).values()), 0)
+        for invalid in (-1, True, 1.5):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                worker_capacities(invalid)
+
     def test_first_and_last_global_ordinals_resolve(self):
         first = resolve_ordinal(1)
         last = resolve_ordinal(LOGICAL_TRIGGER_CAPACITY)
