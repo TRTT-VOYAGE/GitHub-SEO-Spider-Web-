@@ -1,26 +1,29 @@
-# Spider Web — Repository Origin Classification
+# Spider Web — Non-Fork Repository Fleet
 
-## Corrected GitHub search result (18 Dec 2026)
+## Fleet boundary
 
-The earlier `is:fork` query was not a reliable discriminator in this connector response. Its 367 result count must not be used as the fork count. The corrected inventory uses `fork:only` and `fork:false` separately.
+Spider Web's operational fleet registry contains only verified public non-fork repositories. Public forks are separated into the dedicated name index proposed in PR #34.
 
-| GitHub filter | Count | Interpretation |
+| Classification | Count | Location |
 |---|---:|---|
-| `user:TRTT-VOYAGE is:public` | 352 | All public repositories |
-| `user:TRTT-VOYAGE is:public fork:only` | 263 | Public forks |
-| `user:TRTT-VOYAGE is:public fork:false` | 89 | Public non-forks |
-| `user:TRTT-VOYAGE is:private fork:only` | 0 | Private forks |
-| `user:TRTT-VOYAGE is:private fork:false` | 15 | Private non-forks, represented opaquely |
+| Public non-forks | 89 | This Spider Web fleet registry |
+| Private non-forks | 15 | Opaque placeholders only |
+| Public forks | 263 | PR #34 fork-name index; excluded from this fleet |
+| Private forks | 0 | None found in the checked GitHub search |
 
-**Corrected total: 263 forks + 104 non-forks = 367 repositories.** The 104 non-forks are 89 public plus 15 private, matching the Owner's stated count of self-created repositories. GitHub's fork metadata verifies non-fork status; personal authorship is based on the Owner's statement, not independently inferred from this filter.
+**Spider Web fleet scope: 89 public non-forks + 15 opaque private non-forks = 104 non-fork repositories.**
+
+## Fork separation
+
+All 263 public forks are removed from `config/public_repository_fleet.json` and listed by name in `config/public_fork_repository_index.json` and `docs/public-fork-repository-index.md` in PR #34. This is a registry separation only: no GitHub repository is deleted, archived, transferred, or modified.
 
 ## Private privacy boundary
 
 Private repositories remain represented only by opaque IDs. No private names, URLs, actual IDs, branches, descriptions, source code or secrets are published here.
 
-## Scope
+## Readiness and safety
 
-This is classification/inventory only. No target repository was modified; no Child PRs, workflows, secrets, webhooks, agents, settings or deployments were created. Live status remains NOT_TESTED and proposed GUP roles remain NOT_CODE_VERIFIED.
+This is inventory/classification only. No target repositories were modified; no Child PRs, workflows, secrets, webhooks, agents, settings or deployments were created. Live status remains NOT_TESTED and proposed GUP roles remain NOT_CODE_VERIFIED. GUP pilot members are selected from the 89 public non-fork set.
 
 ## Validation
 
