@@ -256,6 +256,6 @@
     "commit_creation": false,
     "pr_creation": false,
     "deployment": false,
-    "workflow_change_scope": "Existing repository-scoped test workflow only: broaden tests/** and schemas/** path filters and run the bounded synthetic GUP planner benchmark; no privileged workflow, dispatch, permissions, secrets or deployment change."
+    "workflow_change_scope": "Existing repository-scoped test workflow only: include tests/**, schemas/** and docs/** in pull_request path filters; run registry and GUP schema JSON syntax checks, install pinned jsonschema==4.23.0 for generated run-plan instance validation, and run the bounded synthetic GUP planner benchmark. The main-branch push filter covers control_plane/**, tests/** and schemas/**; docs-only pushes do not independently trigger this workflow. No privileged workflow, dispatch, permission, secret or deployment change."
   }
 }
