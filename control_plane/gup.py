@@ -68,8 +68,15 @@ def _topological_order(names: set[str], edges: list[dict[str, Any]]) -> tuple[li
         evidence = _text(edge.get("evidence_ref"), f"dependency {i} evidence_ref")
         if len(evidence) > 512 or any(ch.isspace() for ch in evidence):
             raise ValueError("dependency evidence_ref must be a compact public evidence pointer")
-        if not (evidence.startswith(f"https://github.com/{source}/") or evidence.startswith("source:")):
+        github_prefix = f"https://github.com/{source}/"
+        if evidence.startswith(github_prefix):
+            evidence_path = evidence[len(github_prefix):]
+        elif evidence.startswith("source:"):
+            evidence_path = evidence[len("source:"):]
+        else:
             raise ValueError("dependency evidence_ref must point to the source repository or a source-relative path")
+        if not evidence_path or evidence_path.startswith("/") or ".." in evidence_path.split("/"):
+            raise ValueError("dependency evidence_ref must include a non-empty, normalized source path")
         kind = edge.get("relationship_type")
         if kind not in {"source_verified_dependency", "runtime_verified_dependency"}:
             raise ValueError("dependency relationship_type is not evidence-verified")
@@ -97,7 +104,13 @@ def _topological_order(names: set[str], edges: list[dict[str, Any]]) -> tuple[li
 
 
 def build_gup_plan(task: dict[str, Any], repositories: list[dict[str, Any]], dependencies: list[dict[str, Any]] | None = None) -> dict[str, Any]:
-    """Validate one Owner task and produce a stable plan; never performs I/O."""
+    """Validate caller-supplied task/evidence assertions and produce a stable plan.
+
+    This function checks evidence pointer shape and declared status values only.
+    It does not fetch sources, resolve URLs, inspect files, or independently
+    verify repository identity, dependency claims, or runtime behavior.
+    It never performs I/O.
+    """
     if not isinstance(task, dict):
         raise ValueError("task must be an object")
     task_data = {
