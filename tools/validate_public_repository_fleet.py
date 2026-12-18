@@ -25,7 +25,9 @@ def validate_registry(data):
         if not isinstance(node.get("repository_id"), int): errors.append(str(name) + ": repository_id must be integer")
         if not isinstance(node.get("default_branch"), str) or not node.get("default_branch"): errors.append(str(name) + ": default_branch required")
         if not isinstance(node.get("archived"), bool): errors.append(str(name) + ": archived must be boolean")
-        if node.get("fork_status") != "FORK_VERIFIED": errors.append(str(name) + ": fork status must be search-verified")
+        if node.get("fork_status") not in {"FORK", "NOT_FORK"}: errors.append(str(name) + ": fork status must be search-verified")
+        expected_origin = "FORKED_REPOSITORY" if node.get("fork_status") == "FORK" else "NON_FORK_REPOSITORY"
+        if node.get("repository_origin_status") != expected_origin: errors.append(str(name) + ": repository origin status mismatch")
         if node.get("fleet_status") != "DISCOVERED": errors.append(str(name) + ": fleet_status must be DISCOVERED")
         if node.get("role_implementation_status") != "NOT_CODE_VERIFIED": errors.append(str(name) + ": role implementation must remain unverified")
         if node.get("live_status") != "NOT_TESTED": errors.append(str(name) + ": live_status must remain NOT_TESTED")
@@ -39,20 +41,26 @@ def validate_registry(data):
     actual = [n.get("opaque_node_id") for n in private_nodes if isinstance(n, dict)]
     if actual != expected: errors.append("private opaque IDs must be sequential and unique")
     for node in private_nodes:
-        if not isinstance(node, dict): errors.append("each private opaque node must be an object"); continue
+        if not isinstance(node, dict): errors.append("each private node must be an object"); continue
         if node.get("visibility") != "private" or node.get("enrollment_status") != "DISCOVERED_OPAQUE": errors.append("private nodes must remain opaque and discovered")
-        if node.get("fork_status") != "FORK_VERIFIED_OPAQUE": errors.append("private fork status must remain verified but opaque")
+        if node.get("fork_status") != "NOT_FORK_OPAQUE" or node.get("repository_origin_status") != "NON_FORK_PRIVATE_OPAQUE": errors.append("private fork classification must remain non-fork and opaque")
         if node.get("metadata_exposed") is not False or node.get("code_accessed") is not False: errors.append("private metadata exposure and code access must remain false")
         if node.get("target_repository_modified") is not False or node.get("child_pr_created") is not False: errors.append("private target writes and Child PR creation must remain false")
         if {"repository", "repository_id", "url", "default_branch", "description"}.intersection(node): errors.append("private opaque node contains identifying metadata")
     summary = data.get("summary", {})
+    fork_count = sum(n.get("fork_status") == "FORK" for n in nodes)
+    public_non_fork_count = sum(n.get("fork_status") == "NOT_FORK" for n in nodes)
+    private_non_fork_count = len(private_nodes)
     if summary.get("public_repositories_registered") != len(nodes): errors.append("public summary count mismatch")
     if summary.get("private_repositories_opaque_registered") != len(private_nodes): errors.append("private opaque summary count mismatch")
-    if summary.get("fork_status_not_verified") != 0: errors.append("all registered repositories must have fork status verified")
-    if summary.get("public_forks_verified") != len(nodes): errors.append("public fork summary count mismatch")
-    if summary.get("private_forks_verified") != len(private_nodes): errors.append("private fork summary count mismatch")
-    if summary.get("total_forks_verified") != len(nodes) + len(private_nodes): errors.append("total fork summary count mismatch")
     if summary.get("total_repositories_represented") != len(nodes) + len(private_nodes): errors.append("total represented count mismatch")
+    if summary.get("public_forks_verified") != fork_count: errors.append("public fork summary count mismatch")
+    if summary.get("public_non_fork_repositories_verified") != public_non_fork_count: errors.append("public non-fork summary count mismatch")
+    if summary.get("private_forks_verified") != 0: errors.append("private fork count must remain zero")
+    if summary.get("private_non_fork_repositories_verified") != private_non_fork_count: errors.append("private non-fork summary count mismatch")
+    if summary.get("total_forks_verified") != fork_count: errors.append("total fork count mismatch")
+    if summary.get("total_non_fork_repositories_verified") != public_non_fork_count + private_non_fork_count: errors.append("total non-fork count mismatch")
+    if summary.get("fork_status_not_verified") != 0: errors.append("fork status must be verified for every represented repository")
     if summary.get("target_repositories_modified") != 0: errors.append("target repository modifications must be zero")
     if summary.get("child_prs_created") != 0: errors.append("Child PR count must be zero")
     if summary.get("live_verified") != 0: errors.append("live verified count must be zero")
@@ -65,6 +73,6 @@ def main():
     if errors:
         for error in errors: print("FAIL: " + error)
         raise SystemExit(1)
-    print("PASS: " + str(len(data["nodes"])) + " public repos + " + str(len(data["private_inventory"]["nodes"])) + " opaque private nodes; fork status verified; no private identifying metadata.")
+    print("PASS: " + str(len(data["nodes"])) + " public repositories (" + str(data["summary"]["public_forks_verified"]) + " forks, " + str(data["summary"]["public_non_fork_repositories_verified"]) + " non-forks) + " + str(len(data["private_inventory"]["nodes"])) + " opaque private non-forks.")
 
 if __name__ == "__main__": main()
