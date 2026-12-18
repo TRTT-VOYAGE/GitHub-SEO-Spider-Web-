@@ -13,7 +13,7 @@
 
 ## 0. Owner's visual master dashboard — public GitHub / GUP / GPU plan
 
-> **Inventory truth:** The canonical TheRules registry is a dated snapshot of **89 public, non-fork repositories**, observed 2026-12-18. It explicitly excludes all non-public repository identities and counts. The documented **104-target value is a planner capacity limit**, not a verified count of repositories in this public registry. This README does not claim to display all 104 repositories or expose private inventory.
+> **Inventory truth:** The canonical TheRules registry is a dated snapshot of **89 public, non-fork repositories**, observed 2026-12-18. It explicitly excludes non-public repository identities and counts. “104” in the blueprint name is a planning/document identifier, not a verified fleet count or a controller limit. The current GUP code separately enforces a maximum input of **256 public records** (`MAX_PORTFOLIO_TARGETS`); that software limit does not prove that 256 repositories exist or have been audited.
 >
 > **GPU truth:** GPU / MT means a proposed logical planning structure. It does not prove physical GPUs, deployed workers, active jobs, live GUP agents or production execution.
 
@@ -44,7 +44,7 @@
 | MT-01…MT-19 | Bounded planning partitions for eligible public targets | Planner implemented in PLAN_ONLY mode |
 | Trigger address space | 20 × 10 × 10 × 500 = 1,000,000 sparse logical addresses | Resolver implemented; zero materialized jobs |
 
-The 104-target value is the planner's configured capacity boundary. It is **not** a count of public registry records and does not mean 104 repository-to-MT assignments have been made.
+The controller's current per-plan input limit is **256 public records**, as defined by `MAX_PORTFOLIO_TARGETS` in `control_plane/gup.py`. This is a software guard, not a verified fleet size, GPU capacity, or assignment count. No repository-to-MT assignments are made until an Owner-approved evidence-backed manifest exists.
 
 ### 3. GUP control plane
 
@@ -233,7 +233,7 @@ flowchart TD
 - [ ] Verify branch protection and required checks in GitHub settings.
 - [ ] Check PR #39's exact head, diff and latest CI runs immediately before personally merging.
 
-**Scope note:** This dashboard makes the current public inventory and documented logical plan visible. It does not claim a complete cross-visibility inventory of 104 repositories, expose private records, or mark unverified GPU assignments as complete.
+**Scope note:** This dashboard makes the dated public inventory and documented logical plan visible. It does not claim a complete cross-visibility inventory, a 104-repository verified fleet, or verified GPU assignments.
 
 
 ## Repository identity — TheRules six-field contract
