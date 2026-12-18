@@ -119,6 +119,7 @@
             "type": "string"
           },
           "relationship_type": {
+            "description": "Relationship label asserted by the caller; the planner does not independently verify source or runtime behavior.",
             "enum": [
               "source_verified_dependency",
               "runtime_verified_dependency"
@@ -126,7 +127,8 @@
           },
           "evidence_ref": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "description": "Caller-supplied source pointer checked for non-empty path shape only; the planner does not fetch or inspect the referenced source."
           }
         }
       }
