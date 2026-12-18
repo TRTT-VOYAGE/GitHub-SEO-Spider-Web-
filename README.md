@@ -10,23 +10,23 @@
 
 </div>
 
-> **One-line purpose:** A public, evidence-led directory for discovering TRTT Voyage repositories, with a separate opt-in, bounded, read-only crawler for inspecting authorized websites' basic SEO metadata.
+> **One-line purpose:** A public, evidence-led directory for discovering TRTT Voyage repositories, with a separately opt-in, bounded, read-only SEO metadata crawler. The crawler contains network-capable code; its presence is not approval to run it.
 
 
 ## Mother / Child PR operating model — Spider Web / GUP
 
 The Discovery Hub is the implementation home for the public Spider Web architecture, GUP planning/control-plane artifacts, repository discovery, schemas, validators and related tests. **TheRules remains the governance and policy source.**
 
-The long-lived [GUP Spider Web Mother Control Plane proposal](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/pull/41) is supported by the [Mother Control Plane Roadmap](docs/GUP-SPIDER-WEB-MOTHER-CONTROL-PLANE-ROADMAP.md).
+The long-lived [GUP Spider Web Mother Control Plane proposal](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/pull/41) is supported by the [Mother Control Plane Roadmap](docs/GUP-SPIDER-WEB-MOTHER-CONTROL-PLANE-ROADMAP.md) and this [Discovery Hub Foundation Readiness Audit](docs/DISCOVERY-HUB-FOUNDATION-READINESS.md).
 
 - **Mother PR:** exactly one long-lived integration and review line; only ABU TAHER may merge it. No competing Mother PR for this program.
 - **Child PR:** every later PR in this program is a Child PR linked to the Mother, with one bounded task and the current Mother branch as its base.
 - **Commit budget:** one focused commit per PR is preferred; **three commits is the hard maximum**. Split larger work rather than exceeding the cap. Never amend, force-push or rewrite history to conceal extra commits.
-- **Child merge:** the assistant may merge only after ABU TAHER explicitly authorizes the exact Child PR number and repository. General approval or approval of another PR is not transferable.
+- **Merge authority:** ABU TAHER personally merges every Mother and Child PR. The assistant prepares and documents changes only; it never merges. Owner review of one PR does not authorize another.
 - **Recovery:** regressions are addressed through a corrective Child PR against the current Mother branch; never force-push, rewrite history or delete branches.
-- **Execution boundary:** GUP remains PLAN_ONLY unless a capability is separately implemented, tested, reviewed and explicitly authorized. A discovery link is not proof of a runtime/API/data/deployment dependency.
+- **Execution boundary:** GUP remains PLAN_ONLY. Under the currently recorded authorization, the assistant must not run tests, benchmarks, CI/workflows, crawler/network requests, deployments or production actions. A discovery link is not proof of a runtime/API/data/deployment dependency.
 
-These rules govern this Discovery Hub program and do not override TheRules' current restrictions on other repositories. Cross-repository Child PRs remain BLOCKED until ABU TAHER explicitly changes and merges the applicable governance policy. This operating model does not authorize autonomous PR creation, automatic merge, production execution, deployment, release or publication.
+These rules govern this Discovery Hub program and do not override TheRules' current restrictions on other repositories. Cross-repository Child PRs remain BLOCKED until ABU TAHER explicitly changes and merges the applicable governance policy. This operating model does not authorize autonomous PR creation, automatic merge, production execution, deployment, release or publication. The active Discovery authorization is `TRTT-GUP-SPIDER-WEB-ECOSYSTEM-002`; its current no-test/no-workflow boundary and expiry are recorded in the Foundation Readiness Audit.
 
 
 ## 0. Owner's visual master dashboard — public GitHub / GUP / GPU plan
@@ -217,8 +217,8 @@ Spider Web edges are portfolio links only. The GUP planner validates supplied po
 |---|---|---|
 | Public registry | PASS — dated snapshot | 89 public non-fork records, 2026-12-18 |
 | Registry privacy contract | PASS — public-only design | Non-public identifiers and counts excluded |
-| GUP controller | PASS — PLAN_ONLY tests | Deterministic local planning; no remote execution |
-| MT partitioner | PASS — PLAN_ONLY tests | Validates supplied allowlist/evidence assertions |
+| GUP controller | HISTORICAL TEST EVIDENCE | Deterministic local planning; no remote execution. Not revalidated on the current Mother head. |
+| MT partitioner | HISTORICAL TEST EVIDENCE | Validates supplied allowlist/evidence assertions. Not revalidated on the current Mother head. |
 | GPU / MT assignment for each repository | NOT ASSIGNED | No approved per-repository assignment manifest |
 | Source/security audit of all public repositories | NOT TESTED | Registry metadata/category is not a code audit |
 | Technical dependency graph | NOT VERIFIED | Portfolio links are not technical dependencies |
@@ -230,7 +230,7 @@ Spider Web edges are portfolio links only. The GUP planner validates supplied po
 
 ```mermaid
 flowchart TD
-  A["AI inspects and prepares one scoped change"] --> B["Exact-head tests + diff + privacy review"]
+  A["AI inspects and prepares one scoped change"] --> B["Exact-SHA diff + privacy review; checks only when authorized"]
   B --> C{"Applicable evidence PASS?"}
   C -- "No" --> D["STOP · fix or mark BLOCKED / NOT TESTED"]
   C -- "Yes" --> E["Open / update scoped PR"]
@@ -240,7 +240,7 @@ flowchart TD
   G -- "Yes" --> I["Owner personally merges"]
 ```
 
-**PR #39 rule:** ABU TAHER alone performs the merge. The assistant does not merge. Future PRs require explicit approval for that specific PR and target repository. TheRules remains unchanged.
+**Owner merge rule:** ABU TAHER alone performs every merge. The assistant does not merge Mother or Child PRs. Any cross-repository work requires its own applicable authorization.
 
 ### 10. Roadmap and Owner review checklist
 
@@ -249,7 +249,7 @@ flowchart TD
 - [ ] Independently inspect each proposed target's README/source and dependencies.
 - [ ] Produce a versioned MT assignment manifest only from Owner-approved, eligible records.
 - [ ] Verify branch protection and required checks in GitHub settings.
-- [ ] Check PR #39's exact head, diff and latest CI runs immediately before personally merging.
+- [ ] Review Mother PR #41's current head and the exact evidence before deciding its future disposition. Do not treat unrun checks as passing.
 
 **Scope note:** This dashboard makes the dated public inventory and documented logical plan visible. It does not claim a complete cross-visibility inventory, a 104-repository verified fleet, or verified GPU assignments.
 
@@ -384,7 +384,7 @@ The Python suite covers the GUP planner, Trigger address resolver, crawler, part
 - **Portfolio hub:** `discovery` — one of the six operating hubs, alongside Factory, Governance, CRM Product, Publishing and Presentation.
 - **Public graph position:** one of the **89 public non-fork repository records** in TheRules public graph snapshot observed on 2026-12-18. This is a membership statement, not a rank or maturity score.
 - **Public-only registry:** the Spider fleet configuration contains public repository records only. Non-public inventory, opaque placeholders, visibility-specific counts and cross-visibility totals are excluded.
-- **Evidence caveat:** the current main-branch fleet configuration's source-query metadata is inconsistent with its 89 registered public nodes. [PR #35](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/pull/35) proposes reconciling the query and onboarding counts; it remains a separate Owner-review item until merged.
+- **Evidence update:** [PR #35](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/pull/35) was merged into `main` on 2026-12-18 and reconciled the public non-fork source query, pagination evidence and onboarding counts. The 89-record figure remains a dated snapshot, not a live count.
 - **This repository's node status in the current fleet config:** `DISCOVERED`, `onboarding: NOT_STARTED`, `gup_role: UNASSIGNED`, `role implementation: NOT_CODE_VERIFIED`, `live status: NOT_TESTED`.
 
 Therefore, Spider Web is **one public Discovery repository within the Owner-designated portfolio**. It is not “repository number one”, does not own other repositories, and is not proof that the portfolio is integrated or operational. Public counts are dated evidence, not a real-time guarantee.
@@ -468,7 +468,7 @@ This section records a controlled documentation test against the Discovery Hub i
 | Check | Result | Evidence / meaning |
 |---|---|---|
 | Target identity | **PASS — public target** | `TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB` is listed in the dated public-only registry snapshot. This is snapshot evidence, not a live fleet refresh. |
-| README inspection | **PASS — manually inspected** | README content was read from the exact parent PR #39 head before editing. The stale image-provenance sentence was inconsistent with the Owner attestation already recorded in the licensing document; this PR corrects that sentence. |
+| README inspection | **HISTORICAL PASS — manually inspected** | README content was read from the exact parent PR #39 head during that earlier change. The result is historical and is not a current-head audit. |
 | Owner image provenance | **PASS — attested** | The licensing document records ABU TAHER's explicit attestation for `SYSTEM MAP.jpeg` only. No broader ownership claim is made. |
 | GUP planner source | **PASS — code inspected** | `control_plane/gup.py` exposes `build_gup_plan()`, accepts caller-supplied public eligibility/evidence assertions and emits a deterministic `PLAN_ONLY` manifest. |
 | GUP live README/source inspection | **NOT IMPLEMENTED** | The planner does not fetch GitHub, read repository files, resolve URLs or independently verify the supplied evidence assertions. |
@@ -476,9 +476,9 @@ This section records a controlled documentation test against the Discovery Hub i
 | GUP cross-repository writes / merge / deployment | **DISABLED BY DESIGN** | The controller has no write or dispatch path; owner approval is required before any future write-capable implementation. |
 | 104-repository end-to-end control | **NOT TESTED** | The public registry snapshot contains 89 public non-fork records; this is not evidence of 104 verified targets or live fleet control. |
 
-**Test interpretation:** this PR demonstrates an Owner-authorized, evidence-led README correction prepared on a dedicated branch and submitted as a child PR against PR #39's branch. It does **not** demonstrate that GUP autonomously performed the inspection, changed a file, created a branch, or opened this PR. Those capabilities are absent from the current PLAN_ONLY controller.
+**Historical test interpretation:** the earlier PR #39 work demonstrated an Owner-authorized, evidence-led README correction. It did **not** demonstrate that GUP autonomously performed the inspection, changed a file, created a branch, or opened a PR. Those capabilities are absent from the current PLAN_ONLY controller.
 
-**Acceptance boundary:** review this child PR's exact diff and CI results. If accepted, merging this child PR updates the PR #39 working branch only; PR #39 itself remains open and unmerged until the Owner separately decides otherwise.
+**Historical disposition:** PR #39 was merged into `main` on 2026-12-18. This section documents historical evidence only; it does not authorize current test execution, CI/workflow runs, crawler activation or production behavior.
 
 The `Master Trigger Partitioner` GitHub Actions workflow declares `permissions: contents: read` and runs on pull requests and pushes to `main` when changes match `control_plane/**`, `tests/**`, `schemas/**`, `docs/**`, `README.md`, or the workflow file itself. It validates the registry and GUP schema JSON, installs the pinned `jsonschema==4.23.0` dependency, compiles `control_plane` and `tests`, runs the Python unit suite, and executes the bounded synthetic GUP benchmark. The workflow retains its pre-existing `workflow_dispatch` manual entry point; manually starting it runs only this same read-only validation job and does not dispatch GUP, write to target repositories, or deploy. `actions/checkout` and `actions/setup-python` are pinned to immutable upstream commit SHAs, and checkout credentials are not persisted. This workflow does not run the Node public-directory test; that test must be run separately when validating directory behavior. A README-only change does trigger this workflow because `README.md` is explicitly included in both path filters. Report the exact run link and result in the PR; do not treat missing workflow evidence as a pass.
 

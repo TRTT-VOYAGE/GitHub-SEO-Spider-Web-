@@ -52,8 +52,8 @@ These are existing repository assets, not proof of a deployed autonomous service
 5. A Child PR targeting this work must use the current Mother branch as its base, not `main`, unless the Owner explicitly changes the delivery plan.
 6. **Commit budget:** target one focused commit per PR; the hard maximum is three commits per PR. Never exceed three. If scope needs more, stop and split the work into separately scoped Child PRs or ask the Owner before proceeding. Do not amend, force-push or rewrite history to hide extra commits.
 7. The Child PR must identify its parent Mother PR, exact scope, changed files, dependencies, tests, evidence, risks and rollback/recovery notes.
-8. Child PR merge is never automatic. ABU TAHER must review and explicitly authorize the exact Child PR by number and repository before the assistant may merge it. A general approval, approval of the Mother PR, or approval of another Child PR is not transferable. No merge occurs while authorization is ambiguous.
-9. After a Child PR is merged into the Mother branch, re-read the resulting commit and rerun the applicable checks against the exact new Mother head.
+8. **ABU TAHER personally merges every Mother and Child PR.** The assistant may prepare branches, commits and PRs within authorization, but never merges. A general approval does not authorize a different scope or repository.
+9. After a Child PR is merged into the Mother branch, re-read the resulting commit and inspect the exact diff and metadata. Run tests or workflows only when a later, explicit governance authorization permits them; the current authorization says `NOT RUN — OWNER INSTRUCTION`.
 10. The Mother PR is never merged by the assistant. The Owner alone decides when the integrated proposal is ready for `main`.
 
 **Scope of delegation:** These rules govern this Discovery Hub program. They do not override TheRules' current repository-level restrictions or grant write/merge authority in other repositories. A Child PR outside this repository remains `BLOCKED / OWNER DECISION REQUIRED` until TheRules is explicitly updated and the Owner merges that policy change.
@@ -72,8 +72,8 @@ A Child PR merge into the Mother branch is an integration step, not a production
 | C-06 | MT partition planner | Assign eligible public work records to logical planning partitions | Capacity-boundary tests; no physical GPU claims |
 | C-07 | Child PR evidence pack | Produce a review bundle containing base/head SHA, changed paths, checks and risk notes | Exact-SHA fixtures and missing-evidence fail-closed tests |
 | C-08 | Recovery and reconciliation | Detect stale parent/head references and prepare corrective plans without rewriting history | Recovery fixtures and append-only audit tests |
-| C-09 | CI quality gates | Run schema, unit, privacy, security and documentation checks on the exact commit | Required workflow results and readable failure output |
-| C-10 | Controlled integration adapter | Only if separately approved: bounded GitHub read/write operations behind explicit Owner authorization | Permission tests, dry-run, audit record and negative authorization tests |
+| C-09 | CI quality gates — BLOCKED | Design the future exact-SHA quality-gate contract only after separate authorization. No workflow edits, test execution or CI runs under the current authorization. | A new Owner-approved governance authorization that explicitly permits the selected checks and workflow behavior; exact-head evidence after approval |
+| C-10 | Controlled integration adapter — BLOCKED | No GitHub write adapter or execution capability under the current authorization. Revisit only after a separate governance change and explicit Owner scope. | Separate authorization, least-privilege design, negative authorization evidence and Owner review; no implementation or runtime claim now |
 
 The sequence is a planning order, not a promise that every capability is approved or already implemented. Each Child PR must be independently justified; combine or split work only when the Owner approves a revised scope.
 
@@ -85,11 +85,11 @@ Every Child PR must include:
 - **Scope:** one task, explicit inclusions, exclusions and affected paths.
 - **Dependencies:** verified repository-local dependencies; external relationships labelled as unverified when appropriate.
 - **Evidence:** exact base/head commit SHAs, changed-file list, read-back and diff inspection.
-- **Quality:** tests run with observed results; unrun or unavailable checks marked `NOT TESTED`.
+- **Quality:** under the current authorization, tests, benchmarks and workflows are not run; record exactly `NOT RUN — OWNER INSTRUCTION` / `NOT TESTED`. A read-back or diff inspection is not a test result.
 - **Security and privacy:** no credentials, tokens, private repository identifiers, personal data or unauthorized content.
 - **Licensing and provenance:** preserve upstream licenses; include only material with valid redistribution rights.
 - **Failure handling:** rollback/recovery approach that does not force-push, rewrite history or delete branches.
-- **Approval:** explicit Owner review and exact merge delegation for that exact Child PR number and repository before any assistant merge.
+- **Approval:** ABU TAHER personally reviews and merges the exact PR. The assistant never merges any PR.
 - **Commit budget:** one commit preferred; never more than three commits in one PR.
 
 Use only evidence-backed states: `PASS`, `FAIL`, `NOT TESTED`, `NOT VERIFIED`, `BLOCKED`, `TODO`, and `WAITING FOR OWNER`.
@@ -101,6 +101,7 @@ Until a capability has passed its own Child PR gates and received explicit autho
 - No direct push to `main`.
 - No autonomous repository discovery outside the public allowlist.
 - No cross-repository writes, branch creation, commits, PR creation or workflow dispatch by GUP.
+- No test execution, benchmark, CI run, workflow dispatch, crawler invocation, DNS lookup or HTTP request under the current authorization.
 - No automatic approval, auto-merge, branch deletion, force-push or history rewrite.
 - No deployment, release, publication or production credential access.
 - No inference that a public graph edge is a runtime/API/data/deployment dependency.
@@ -110,7 +111,7 @@ The current controller and tests must continue to be described according to thei
 
 ## 8. Recovery model
 
-If a Child PR fails before merge, keep the Mother branch unchanged and prepare a scoped correction only after inspecting the failure. If a merged Child PR introduces a regression, preserve the commit history and prepare a corrective Child PR against the current Mother branch. Record the affected Child PR, bad commit, observed failure, corrective change and retest evidence. Do not silently close PRs, rewrite history or delete branches.
+If a Child PR fails before merge, keep the Mother branch unchanged and prepare a scoped correction only after inspecting the failure. If a merged Child PR introduces a regression, preserve the commit history and prepare a corrective Child PR against the current Mother branch. Record the affected Child PR, bad commit, observed failure and corrective change. Retest only when a later authorization permits it. Do not silently close PRs, rewrite history or delete branches.
 
 ## 9. Definition of done for this Mother PR
 
@@ -127,7 +128,7 @@ This initial Mother PR is ready for Owner review when:
 
 ## 10. Owner decision
 
-**ABU TAHER:** review, amend or reject this Mother PR. The Mother PR remains open until the Owner chooses to merge it. The Owner alone merges the Mother PR. Every later PR in this program is a Child PR; one commit is preferred and three commits is the hard ceiling. The assistant may merge a Child PR only after explicit, PR-specific authorization from ABU TAHER. No deployment occurs without separate authorization.
+**ABU TAHER:** review, amend or reject this Mother PR. The Mother PR remains open until the Owner chooses to merge it. The Owner alone merges the Mother PR. Every later PR in this program is a Child PR; one commit is preferred and three commits is the hard ceiling. ABU TAHER personally merges all PRs; the assistant never merges. C-09 and C-10 remain blocked until separate governance authorization. No deployment occurs without separate authorization.
 
 ---
 
