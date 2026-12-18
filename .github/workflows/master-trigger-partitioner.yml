@@ -1,6 +1,7 @@
 name: Master Trigger Partitioner
 
 on:
+  workflow_dispatch:
   pull_request:
     paths:
       - "control_plane/**"

@@ -1,6 +1,7 @@
 name: Safe SEO Spider Tests
 
 on:
+  workflow_dispatch:
   pull_request:
     paths:
       - "spider/**"
