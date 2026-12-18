@@ -1,6 +1,6 @@
-# GUP + Spider Web — 104-Repository Master Blueprint
+# GUP + Spider Web — Public Repository Master Blueprint
 
-**Document ID:** `TRTT-GUP-SPIDER-104-MASTER-001`\
+**Document ID:** `TRTT-GUP-SPIDER-MASTER-001`\
 **Owner / final authority:** ABU TAHER — TRTT-VOYAGE\
 **AI Engineering Partner:** DIAMOND KING\
 **Control-plane / Discovery repository:** `TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB`\
@@ -12,11 +12,11 @@
 
 ## 1. Purpose and scope
 
-This blueprint is the GUP operating specification for classifying, governing, inspecting and planning work across the Owner's 104-repository portfolio through Spider Web. A deterministic local PLAN_ONLY controller is implemented in this PR; live scheduling and execution remain disabled.
+This blueprint is the GUP operating specification for classifying, governing, inspecting and planning authorized public repository work through Spider Web. A deterministic local PLAN_ONLY controller is implemented in this PR; live scheduling and execution remain disabled.
 
-This pull request changes **only this Discovery Hub repository**. It adds an offline PLAN_ONLY GUP controller and aligns the sparse Trigger address implementation to TheRules. It does not activate automation, dispatch GUP/worker triggers, install agents, modify any of the other 103 repositories, create child PRs, or access private repository source.
+This pull request changes **only this Discovery Hub repository**. It adds an offline PLAN_ONLY GUP controller and aligns the sparse Trigger address implementation to TheRules. It does not activate automation, dispatch GUP/worker triggers, install agents, modify other repositories, create child PRs, or access non-public repository source.
 
-The Owner identifies this portfolio as 104 self-created repositories. Current GitHub inventory evidence classifies 104 non-fork repositories under `TRTT-VOYAGE`; GitHub's fork classification is not an independent authorship audit. This distinction is retained rather than overstating what the API proves.
+This public blueprint records only the public repository inventory needed for discovery and planning. It makes no claim about the size or composition of the complete cross-visibility account portfolio. GitHub's fork classification is not an independent authorship audit.
 
 ## 2. Canonical architecture and responsibility
 
@@ -32,36 +32,26 @@ The Owner identifies this portfolio as 104 self-created repositories. Current Gi
 
 **Core rule:** GUP decides *what work is eligible and in what order*; Spider Web records *what exists and what evidence supports it*; engineering workers prepare *the scoped change*; Abu Taher decides *whether it is accepted and merged*.
 
-## 3. Portfolio split — Public and Private
+## 3. Public registry boundary
 
-**Inventory snapshot: 2026-12-18 UTC.**
+The public Spider Web registry contains only public repositories verified as non-forks in its dated public GitHub search snapshot. It does not publish non-public inventory, opaque placeholders, visibility-specific counts, or an overall cross-visibility total. Public forks are maintained separately in the public-fork reference index and are not part of the operational non-fork registry.
 
-| Visibility class | Count | Registry representation | Permitted public disclosure |
-|---|---:|---|---|
-| Public non-fork repositories | **89** | Existing `config/public_repository_fleet.json → public_inventory.nodes` | Public repository name/URL and approved non-sensitive metadata. |
-| Private non-fork repositories | **15** | Existing `private_inventory.nodes` as `PRIVATE-OPAQUE-###` placeholders | Opaque placeholder only; no names, URLs, actual IDs, branches, descriptions, source or code. |
-| **Total non-fork portfolio** | **104** | Public and private inventories together | Never flatten the private class into the public list. |
+### 3.1 Public record lane
 
-The 263 public forks are maintained in the separate public-fork reference index and are **not** part of this 104-repository non-fork operating portfolio.
-
-### 3.1 Public repository lane
-
-- Discovery Hub may list public repository names, canonical URLs, default branches, declared purpose, public README status and public evidence links.
-- A public repository is not automatically approved for modification. Before future work, verify current owner, repository ID, visibility, archive/fork state, default branch, permissions, README, workflows, open PRs, licences and tests.
+- Public records include canonical repository identity, public URL, public metadata, default branch, fork/archive classification and documented readiness evidence.
 - Public membership does not prove readiness, security, live status or technical dependency.
 - Every target change requires its own scope, branch, tests, evidence and PR.
 
-### 3.2 Private repository lane
+### 3.2 Excluded visibility classes
 
-- Private repositories remain a separate trust boundary and are not treated as public targets.
-- Public Spider Web records may contain only opaque placeholders and the aggregate classification already approved for this registry.
-- Never put private repository names, URLs, numeric IDs, branch names, descriptions, code, issue/PR links, secrets or internal memory into this public repository.
-- Private source inspection or changes require a separate Owner-authorized private workflow in an appropriate private environment. This blueprint grants no such access.
-- Do not copy Private Vault source, configuration, memory or credentials into the public OS, Spider Web, README, Actions logs or PR artifacts.
+- Repositories that are not public are excluded entirely from this public registry.
+- No non-public names, URLs, IDs, source, metadata, dependency details, placeholders, or visibility-specific counts are stored in public files.
+- Non-public source inspection or changes require a separate Owner-authorized workflow in an appropriate private environment. This public blueprint grants no such access.
+- Do not copy non-public source, configuration, memory or credentials into the public OS, Spider Web, README, Actions logs or PR artifacts.
 
 ### 3.3 Reconciliation rule
 
-The 89/15 split is a dated snapshot, not a permanent guarantee. Re-discover and verify the inventory before future rollout. If counts, visibility, fork status or ownership differ, stop the affected assignment and reconcile the registry; do not silently rewrite history or expose private metadata.
+The public registry is a dated snapshot, not a permanent guarantee. Re-discover and verify public inventory before future rollout. If public counts, visibility, fork status or ownership differ, stop the affected assignment and reconcile the public registry; do not silently rewrite history or expose non-public metadata.
 
 ## 4. GUP team structure — proposed responsibilities
 
@@ -70,9 +60,9 @@ These are **logical responsibilities**, not claims that separate agents, GitHub 
 | Team / role | Primary responsibility | Inputs | Outputs | Must not do |
 |---|---|---|---|---|
 | **GUP-00 — Commander / Intake** | Resolve Owner request, scope, priority, permission level and acceptance criteria. | Owner brief, active context, TheRules contract. | Task record, scope, approval checklist, stop/go recommendation. | Invent approval or expand scope. |
-| **GUP-01 — Spider Web Registry** | Maintain public inventory, private opaque enrollment, stable identities and evidence-backed graph edges. | GitHub metadata, approved public registry, opaque private counts. | Reconciled visibility split, registry diff, provenance. | Publish private identifiers or infer dependencies. |
+| **GUP-01 — Spider Web Registry** | Maintain the public-only inventory, stable public identities and evidence-backed graph edges. | Public GitHub metadata, approved public registry and privacy rules. | Public registry diff and provenance. | Publish non-public identifiers or infer dependencies. |
 | **GUP-02 — Governance & Safety** | Check TheRules, permissions, privacy, licence/provenance, secret boundaries and failure policy. | Policy versions, target metadata, proposed diff. | Policy decision: PASS / BLOCKED / OWNER REVIEW. | Relax policy or grant itself privileges. |
-| **GUP-03 — Repository Readiness & README** | Inspect each repository's six-field identity contract, README, purpose, setup, tests and status. | Public source and approved private-side evidence where applicable. | Readiness report and exact README gaps. | Copy a generic README without inspecting the product. |
+| **GUP-03 — Repository Readiness & README** | Inspect each authorized public repository's six-field identity contract, README, purpose, setup, tests and status. | Public source and authorized public evidence. | Readiness report and exact README gaps. | Copy a generic README without inspecting the product. |
 | **GUP-04 — Architecture & Dependency** | Map actual interfaces and technical dependencies; distinguish links from runtime dependencies. | Source imports, APIs, schemas, workflows and declared contracts. | Evidence-backed dependency graph and ordered work plan. | Infer dependencies from names, diagrams or directory links. |
 | **GUP-05 — Engineering Workers** | Prepare one bounded, repository-specific implementation at a time or in an approved batch. | Approved task, target branch, local standards and test plan. | Scoped code/documentation change and candidate commit. | Write to default branch, change unrelated repos or merge. |
 | **GUP-06 — QA / Security** | Run applicable tests, static checks, security/privacy checks and negative cases. | Exact proposed commit and acceptance criteria. | Test report, failures, risks and untested areas. | Mark an unrun check PASS. |
@@ -84,12 +74,12 @@ These are **logical responsibilities**, not claims that separate agents, GitHub 
 - **MT-00** is the proposed GUP coordinator slot.
 - **MT-01 through MT-19** are logical worker partitions for bounded work planning.
 - A Master Trigger partition is not a repository, agent process, GitHub team or permission grant.
-- The repository partitioner and `control_plane.gup.build_gup_plan()` generate deterministic `PLAN_ONLY` assignments. GUP validates the task envelope, public/private records, dependency evidence and cycles, produces a stable run ID, assigns public targets to MT-01..MT-19 and blocks private placeholders. It has no GitHub client, network access, branch creation, commit creation, PR creation or dispatcher.
+- The repository partitioner and `control_plane.gup.build_gup_plan()` generate deterministic `PLAN_ONLY` assignments. GUP validates the task envelope, public records, opaque-boundary inputs, dependency evidence and cycles, produces a stable run ID, assigns eligible public targets to MT-01..MT-19 and blocks non-public targets from public worker assignments. It has no GitHub client, network access, branch creation, commit creation, PR creation or dispatcher.
 - The existing nine-member pilot roster is not automatically converted into active GUP workers by this PR.
 
 ## 4.2 Implemented GUP plan-only controller
 
-`control_plane.gup.build_gup_plan(task, repositories, dependencies)` is the local GUP control function. It requires a task ID, objective, exact scope and acceptance criteria; accepts only PLAN_ONLY; checks that public records carry caller-supplied `ALLOWLISTED` and `VERIFIED` assertions; accepts private targets only as opaque placeholders; rejects private identity fields; validates dependency pointer shape and graph cycles; generates a deterministic run ID; and partitions public work across MT-01..MT-19. Private placeholders remain BLOCKED_PRIVATE_LANE and are never assigned to public workers. The planner does **not** fetch or inspect source files, resolve URLs, verify repository identity, or independently validate dependency/runtime claims.
+`control_plane.gup.build_gup_plan(task, repositories, dependencies)` is the local GUP control function. It requires a task ID, objective, exact scope and acceptance criteria; accepts only PLAN_ONLY; checks that public records carry caller-supplied `ALLOWLISTED` and `VERIFIED` assertions; permits only opaque, blocked non-public boundary inputs; rejects identifying fields on those inputs; validates dependency pointer shape and graph cycles; generates a deterministic run ID; and partitions eligible public work across MT-01..MT-19. Non-public boundary inputs remain BLOCKED_PRIVATE_LANE and are never assigned to public workers or persisted in the public registry. The planner does **not** fetch or inspect source files, resolve URLs, verify repository identity, or independently validate dependency/runtime claims.
 
 The controller has no network or GitHub client. Its output explicitly disables API access, branch/commit/PR creation, workflow dispatch, cross-repository writes, auto-merge and deployment. GUP-05 implementation remains WAITING_FOR_OWNER. See `control_plane/gup.py` and `schemas/gup-run-plan.schema.json`.
 
@@ -105,7 +95,7 @@ Every repository record used for future planning must have a stable identity and
 - README, build, test, security and live-status evidence;
 - readiness state, assigned logical partition and last verification timestamp.
 
-Private records in this public repository must remain opaque. The private mapping stays outside the public graph.
+Non-public repository records are excluded from this public repository. No non-public identity, placeholder or cross-visibility inventory total is stored in the public graph.
 
 **Dependency semantics:** `portfolio_link`, `declared_dependency`, `source_verified_dependency` and `runtime_verified_dependency` are different states. In this planner, `evidence_status: VERIFIED` and dependency relationship labels are **caller-supplied assertions**. The planner checks declared values, pointer format and graph consistency only; it does not fetch URLs, inspect referenced files, or independently establish source/runtime truth. `evidence_ref` must contain a non-empty source-relative path or a path below the source repository's GitHub URL. These labels must not be presented as independently verified by the planner.
 
@@ -204,14 +194,14 @@ This blueprint follows the DR-DK OS-AI Owner Memory & GitHub Operating Rules and
 
 | Gate | Required proof | Status in this PR |
 |---|---|---|
-| Public/private split | 89 public + 15 private opaque = 104 non-fork snapshot; forks separately excluded. | VERIFIED AGAINST CURRENT PUBLIC FLEET REGISTRY SNAPSHOT |
-| Private data boundary | PR diff reviewed; private inputs are strict opaque placeholders and no private source/identity is included. | PASS — DIFF REVIEW + INPUT GUARD TESTS |
+| Public registry scope | Only public non-fork records are published; non-public inventory, opaque placeholders and cross-visibility totals are excluded. | PASS — REGISTRY + PRIVACY REGRESSION TESTS |
+| Non-public data boundary | PR diff reviewed; no non-public identities, placeholders, source, metadata or visibility-specific counts are published. | PASS — REGISTRY + PRIVACY REGRESSION TESTS |
 | GUP role clarity | Nine roles have duties, inputs, outputs and prohibited actions; plan-only pipeline and Owner gate are tested. | PASS — SPEC + REGRESSION TESTS |
 | Spider Web contract | Public/private validation, evidence gates and dependency DAG validation implemented and tested. | PASS — PLAN_ONLY REGRESSION TESTS |
-| README audit standard | Six-field identity and operational README checks defined; 104 individual README audits remain a later Owner-authorized phase. | DESIGNED — FLEET AUDIT NOT RUN |
+| README audit standard | Six-field identity and operational README checks defined; individual repository README audits remain a later Owner-authorized phase. | DESIGNED — FLEET AUDIT NOT RUN |
 | One-million namespace | Canonical arithmetic, sparse resolver and boundary tests aligned to TheRules. | PASS — EXACT PR-HEAD CI / 102 PYTHON TESTS + GENERATED PLAN SCHEMA VALIDATION |
 | No automation | The existing repository-scoped test workflow includes tests, schemas, docs and README path filters on pull requests and main-branch pushes; it performs registry/GUP schema JSON syntax checks, installs pinned `jsonschema==4.23.0`, runs tests and the bounded synthetic benchmark. The workflow retains a pre-existing `workflow_dispatch` manual entry point; that event runs only the same `contents: read` validation job and does not dispatch GUP or perform repository writes. No privileged workflow, GUP dispatcher, secret, permission expansion or target-repository change was introduced; the GUP planner has no network/write path. The CI actions are pinned to immutable upstream commit SHAs and checkout credentials are not persisted. | PASS — DIFF + EXACT-HEAD CI |
-| Memory alignment | Append-only, non-sensitive, separated memory layers and evidence vocabulary defined; no 104-repository memory ingestion performed. | DESIGNED — FLEET AUDIT NOT RUN |
+| Memory alignment | Append-only, non-sensitive, separated memory layers and evidence vocabulary defined; no portfolio-wide memory ingestion performed. | DESIGNED — FLEET AUDIT NOT RUN |
 | Runtime / fleet execution | No live GUP or cross-repository execution is claimed. | NOT IMPLEMENTED / NOT TESTED |
 
 ### PR-head CI evidence — 2026-12-18
@@ -220,7 +210,7 @@ The authoritative run ID, exact current PR head SHA, test count, and benchmark m
 
 CI installs the pinned `jsonschema==4.23.0` dependency, checks registry and GUP schema JSON syntax, compiles the Python control-plane/test code, runs the full Python suite, and runs the bounded synthetic GUP benchmark. Tests include generated-plan Draft 2020-12 schema validation, rejection of a privileged execution flag, and rejection of empty dependency evidence paths.
 
-Benchmark evidence is synthetic/local only. It is not GPU measurement, live 104-repository audit, private-source inspection, production load testing, live fleet execution, or evidence that caller-supplied source assertions are independently true.
+Benchmark evidence is synthetic/local only. It is not GPU measurement, portfolio-wide audit, non-public source inspection, production load testing, live fleet execution, or evidence that caller-supplied source assertions are independently true.
 
 ## 12. Sources of truth reviewed
 

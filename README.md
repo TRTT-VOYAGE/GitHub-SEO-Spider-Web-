@@ -16,7 +16,7 @@
 > **Repo Name:** `TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB`
 > **Job:** Discovery Hub — publish public repository navigation, consume the approved public portfolio registry, and provide a deterministic local GUP plan-only controller, repository partition planner, sparse Trigger address resolver and opt-in read-only SEO metadata crawler.
 > **Connects To:** [TheRules public Spider Web graph](https://github.com/TRTT-VOYAGE/TheRules/blob/main/registry/public-spider-web-graph.json) as a read-only public data source; [TheRules GitOps policy](https://github.com/TRTT-VOYAGE/TheRules/blob/main/docs/governance/OWNER-GOVERNED-GITOPS-PIPELINE.md) as governance. These are registry/data and policy relationships, not permission to write to other repositories.
-> **Input:** Owner-defined task envelopes, public allowlisted and verified repository records, opaque private placeholders, evidence-backed dependency references, public registry JSON and explicitly supplied website start URLs plus hostname allowlists for crawler runs.
+> **Input:** Owner-defined task envelopes, public allowlisted and verified repository records, evidence-backed dependency references, public registry JSON and explicitly supplied website start URLs plus hostname allowlists for crawler runs.
 > **Output:** A searchable public directory, deterministic GUP run manifests and MT partition plans, sparse one-million Trigger addresses, and local SEO metadata JSON. No GUP output changes a remote repository or website.
 > **Rule:** Follow [TheRules — Owner-Governed GitOps Pipeline](https://github.com/TRTT-VOYAGE/TheRules/blob/main/docs/governance/OWNER-GOVERNED-GITOPS-PIPELINE.md) and the [Repository Operational README Standard](https://github.com/TRTT-VOYAGE/TheRules/blob/main/104-REPOSITORY-OPERATIONAL-README-STANDARD.md).
 
@@ -54,10 +54,10 @@ The intended responsibility split is:
 
 - `MT-00` is a coordinator slot and receives no repository targets.
 - `MT-01` through `MT-19` are planning partitions.
-- For 104 verified inputs, the documented allocation is nine partitions of six targets and ten partitions of five.
+- The partitioner distributes the supplied allowlisted manifest deterministically across bounded logical worker partitions.
 - The planner always returns `mode: PLAN_ONLY`; it has no GitHub client, credentials or repository-write operation.
 
-**Master PR boundary:** Spider Web helps identify and partition candidate targets. It does **not** create the Master PR, dispatch worker agents, create branches, open child PRs, merge, or deploy. Those actions require a separately implemented and authorized orchestration workflow. Do not describe the partition plan as an executed 104-PR batch.
+**Master PR boundary:** Spider Web helps identify and partition candidate public targets. It does **not** create the Master PR, dispatch worker agents, create branches, open child PRs, merge, or deploy. Those actions require a separately implemented and authorized orchestration workflow. Do not describe the partition plan as an executed batch.
 
 ## 3. Connection to TheRules
 
@@ -136,15 +136,15 @@ node --test tests/public-repository-directory.test.cjs
 
 The Python suite covers the GUP planner, Trigger address resolver, crawler, partitioner, registry and readiness-related modules. The Node test covers the public directory behavior. The crawler tests use injected/fake transport; they are not a live website crawl.
 
-## 5. Position in the 104-repository portfolio
+## 5. Position in the Owner-designated portfolio
 
 - **Portfolio hub:** `discovery` — one of the six operating hubs, alongside Factory, Governance, CRM Product, Publishing and Presentation.
 - **Public graph position:** one of the **89 public non-fork repository records** in TheRules public graph snapshot observed on 2026-12-17. This is a membership statement, not a rank or maturity score.
-- **104-record context:** the Spider fleet configuration represents 104 non-fork records in its snapshot: 89 public and 15 private opaque placeholders. Private repository names, URLs, IDs, branches and code are intentionally excluded from public output.
+- **Public-only registry:** the Spider fleet configuration contains public repository records only. Non-public inventory, opaque placeholders, visibility-specific counts and cross-visibility totals are excluded.
 - **Evidence caveat:** the current main-branch fleet configuration's source-query metadata is inconsistent with its 89 registered public nodes. [PR #35](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/pull/35) proposes reconciling the query and onboarding counts; it remains a separate Owner-review item until merged.
 - **This repository's node status in the current fleet config:** `DISCOVERED`, `onboarding: NOT_STARTED`, `gup_role: UNASSIGNED`, `role implementation: NOT_CODE_VERIFIED`, `live status: NOT_TESTED`.
 
-Therefore, Spider Web is **one public Discovery repository within the 104-record non-fork portfolio snapshot**. It is not “repository number one”, not the owner of the other 103 repositories, and not proof that all 104 are integrated or operational. Counts are dated evidence, not a real-time guarantee.
+Therefore, Spider Web is **one public Discovery repository within the Owner-designated portfolio**. It is not “repository number one”, does not own other repositories, and is not proof that the portfolio is integrated or operational. Public counts are dated evidence, not a real-time guarantee.
 
 ## 6. Architecture and code map
 
@@ -155,7 +155,7 @@ Therefore, Spider Web is **one public Discovery repository within the 104-record
 | `control_plane/gup.py` | Deterministic GUP task planner; validates public/private lanes and evidence-backed dependencies, then emits a read-only run manifest. |
 | `control_plane/partitioner.py` | Deterministic `PLAN_ONLY` Master Trigger repository partition planner. |
 | `control_plane/logical_trigger_space.py` | Sparse one-million logical Trigger address resolver; materializes zero records. |
-| `config/public_repository_fleet.json` | Public fleet snapshot and opaque private placeholders; source limitations must be respected. |
+| `config/public_repository_fleet.json` | Public-only fleet snapshot; non-public inventory and cross-visibility totals are excluded. |
 | `config/public_fork_repository_index.json` | Separate index of public forks; forks are not the non-fork operational fleet. |
 | `config/gup_team_nine_repo.json` | GUP pilot team manifest; membership/roles must not be treated as live agent capability. |
 | `schemas/` | JSON contracts for registry, partition plans, the GUP operating model and GUP run manifests. |

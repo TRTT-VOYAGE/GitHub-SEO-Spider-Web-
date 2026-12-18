@@ -2,6 +2,8 @@ import json
 import unittest
 from pathlib import Path
 
+from jsonschema import Draft202012Validator
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -9,15 +11,25 @@ class GupOperatingModelTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.model = json.loads((ROOT / "config/gup_104_repository_operating_model.json").read_text())
+        cls.schema = json.loads((ROOT / "schemas/gup-104-repository-operating-model.schema.json").read_text())
 
-    def test_visibility_split_reconciles_to_104_non_fork_repositories(self):
+    def test_inventory_contains_public_scope_only(self):
         inventory = self.model["inventory"]
         self.assertEqual(inventory["public_non_fork_count"], 89)
-        self.assertEqual(inventory["private_non_fork_count"], 15)
-        self.assertEqual(inventory["public_non_fork_count"] + inventory["private_non_fork_count"], 104)
-        self.assertEqual(inventory["total_non_fork_count"], 104)
         self.assertEqual(inventory["public_fork_count"], 263)
-        self.assertFalse(inventory["private_identifiers_in_public_blueprint"])
+        self.assertFalse(inventory["forks_in_operating_portfolio"])
+        self.assertFalse(inventory["non_public_data_included"])
+        self.assertEqual(inventory["source_queries"], {"public_non_fork": "user:TRTT-VOYAGE is:public fork:false"})
+        self.assertNotIn("private_non_fork_count", inventory)
+        self.assertNotIn("total_non_fork_count", inventory)
+        self.assertNotIn("private_registry_path", inventory)
+
+    def test_operating_model_schema_rejects_non_public_inventory_fields(self):
+        Draft202012Validator.check_schema(self.schema)
+        self.assertEqual(list(Draft202012Validator(self.schema).iter_errors(self.model)), [])
+        invalid = json.loads(json.dumps(self.model))
+        invalid["inventory"]["private_non_fork_count"] = 15
+        self.assertTrue(list(Draft202012Validator(self.schema).iter_errors(invalid)))
 
     def test_gup_roles_have_unique_ids_and_complete_contracts(self):
         roles = self.model["gup_roles"]
@@ -58,9 +70,8 @@ class GupOperatingModelTests(unittest.TestCase):
         self.assertTrue(execution["owner_merges"])
 
     def test_gup_json_schemas_are_parseable_and_plan_only(self):
-        model_schema = json.loads((ROOT / "schemas/gup-104-repository-operating-model.schema.json").read_text())
         run_schema = json.loads((ROOT / "schemas/gup-run-plan.schema.json").read_text())
-        self.assertEqual(model_schema["properties"]["status"]["const"], "GUP_PLAN_ONLY_CONTROLLER_IMPLEMENTED")
+        self.assertEqual(self.schema["properties"]["status"]["const"], "GUP_PLAN_ONLY_CONTROLLER_IMPLEMENTED")
         self.assertEqual(run_schema["properties"]["mode"]["const"], "PLAN_ONLY")
         self.assertFalse(run_schema["properties"]["execution_policy"]["properties"]["github_api_access"]["const"])
 

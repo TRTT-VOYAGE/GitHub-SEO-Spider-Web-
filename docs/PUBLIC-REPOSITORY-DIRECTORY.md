@@ -14,7 +14,7 @@ The Spider Web page loads the public-only registry from TheRules and presents a 
 - The source registry intentionally excludes private repository identifiers, URLs, metadata and counts.
 - The page displays project category and hub labels only when supplied by the registry; missing labels remain visibly unclassified or unassigned.
 - The current registry source records its own observation date. The page displays that date rather than implying real-time synchronization.
-- The registry source states that 104 non-fork records were returned and 89 public records were included in its 2026-12-16 snapshot. This is a source snapshot, not a guarantee of the current complete account inventory.
+- The registry source records a dated public-only result set. It is not a complete account inventory or a guarantee of current coverage.
 
 ## Evidence labels
 

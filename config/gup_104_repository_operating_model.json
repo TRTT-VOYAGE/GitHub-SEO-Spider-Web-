@@ -1,24 +1,19 @@
 {
   "schema_version": "1.0.0",
-  "document_id": "TRTT-GUP-SPIDER-104-MASTER-001",
+  "document_id": "TRTT-GUP-SPIDER-MASTER-001",
   "status": "GUP_PLAN_ONLY_CONTROLLER_IMPLEMENTED",
   "observed_at_utc": "2026-12-18",
   "owner": "TRTT-VOYAGE",
   "inventory": {
-    "scope": "Owner-identified 104 self-created repositories; GitHub classification evidence is non-fork status, not an authorship audit.",
+    "scope": "Public non-fork repository snapshot only; no non-public inventory or cross-visibility totals are represented in this public operating model.",
     "source_queries": {
-      "public_non_fork": "user:TRTT-VOYAGE is:public fork:false",
-      "private_non_fork": "user:TRTT-VOYAGE is:private fork:false"
+      "public_non_fork": "user:TRTT-VOYAGE is:public fork:false"
     },
     "public_non_fork_count": 89,
-    "private_non_fork_count": 15,
-    "total_non_fork_count": 104,
     "public_fork_count": 263,
     "forks_in_operating_portfolio": false,
-    "public_registry_path": "config/public_repository_fleet.json#/public_inventory/nodes",
-    "private_registry_path": "config/public_repository_fleet.json#/private_inventory/nodes",
-    "private_representation": "opaque_placeholders_only",
-    "private_identifiers_in_public_blueprint": false
+    "public_registry_path": "config/public_repository_fleet.json#/nodes",
+    "non_public_data_included": false
   },
   "architecture": {
     "governance": "TheRules",
@@ -56,15 +51,14 @@
     {
       "id": "GUP-01",
       "name": "Spider Web Registry",
-      "responsibility": "Maintain public inventory, private opaque enrollment, stable identities and evidence-backed graph edges.",
+      "responsibility": "Maintain the public-only inventory, stable public identities and evidence-backed graph edges.",
       "inputs": [
-        "GitHub metadata",
+        "GitHub public metadata",
         "approved public registry",
-        "opaque private counts"
+        "privacy-safe scope rules"
       ],
       "outputs": [
-        "visibility split",
-        "registry diff",
+        "public registry diff",
         "provenance"
       ],
       "forbidden": [
@@ -96,7 +90,7 @@
       "responsibility": "Inspect each repository six-field identity, README, setup, tests and status.",
       "inputs": [
         "public source",
-        "approved private-side evidence"
+        "authorized scope boundaries"
       ],
       "outputs": [
         "readiness report",

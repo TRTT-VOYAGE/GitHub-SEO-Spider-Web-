@@ -16,13 +16,13 @@
   "scope": "public_repositories_only",
   "mode": "registry_only",
   "governance": {
-    "private_repositories_in_scope": false,
     "owner_approval_required_for_target_changes": true,
     "direct_main_writes": false,
     "automatic_child_pr_creation": false,
     "workflow_installation": false,
     "deployment": false,
-    "live_claims_from_configuration": false
+    "live_claims_from_configuration": false,
+    "public_scope_only": true
   },
   "summary": {
     "public_repositories_registered": 89,
@@ -33,14 +33,8 @@
     "target_repositories_modified": 0,
     "child_prs_created": 0,
     "live_verified": 0,
-    "private_repositories_opaque_registered": 15,
-    "total_repositories_represented": 104,
     "public_forks_verified": 0,
-    "private_forks_verified": 0,
-    "total_forks_verified": 0,
-    "public_non_fork_repositories_verified": 89,
-    "private_non_fork_repositories_verified": 15,
-    "total_non_fork_repositories_verified": 104
+    "public_non_fork_repositories_verified": 89
   },
   "nodes": [
     {
@@ -1468,202 +1462,6 @@
       "repository_origin_status": "NON_FORK_REPOSITORY"
     }
   ],
-  "private_inventory": {
-    "mode": "opaque_enrollment_only",
-    "source": {
-      "method": "authenticated GitHub private repository search",
-      "query": "user:TRTT-VOYAGE is:private",
-      "observed_on": "2026-12-18",
-      "verified_private_repository_count": 15,
-      "disclosure": "Names, URLs, actual GitHub IDs, branches, descriptions and code are intentionally not stored in this public repository.",
-      "fork_query": "user:TRTT-VOYAGE is:private fork:only",
-      "public_fork_query": "user:TRTT-VOYAGE is:fork is:public",
-      "public_fork_search_pages": [
-        100,
-        100,
-        100,
-        52
-      ],
-      "private_fork_search_pages": [
-        15
-      ],
-      "non_fork_query": "user:TRTT-VOYAGE is:private fork:false",
-      "verified_private_fork_count": 0,
-      "verified_private_non_fork_count": 15
-    },
-    "nodes": [
-      {
-        "opaque_node_id": "PRIVATE-OPAQUE-001",
-        "visibility": "private",
-        "enrollment_status": "DISCOVERED_OPAQUE",
-        "metadata_exposed": false,
-        "code_accessed": false,
-        "target_repository_modified": false,
-        "child_pr_created": false,
-        "fork_status": "NOT_FORK_OPAQUE",
-        "repository_origin_status": "NON_FORK_PRIVATE_OPAQUE"
-      },
-      {
-        "opaque_node_id": "PRIVATE-OPAQUE-002",
-        "visibility": "private",
-        "enrollment_status": "DISCOVERED_OPAQUE",
-        "metadata_exposed": false,
-        "code_accessed": false,
-        "target_repository_modified": false,
-        "child_pr_created": false,
-        "fork_status": "NOT_FORK_OPAQUE",
-        "repository_origin_status": "NON_FORK_PRIVATE_OPAQUE"
-      },
-      {
-        "opaque_node_id": "PRIVATE-OPAQUE-003",
-        "visibility": "private",
-        "enrollment_status": "DISCOVERED_OPAQUE",
-        "metadata_exposed": false,
-        "code_accessed": false,
-        "target_repository_modified": false,
-        "child_pr_created": false,
-        "fork_status": "NOT_FORK_OPAQUE",
-        "repository_origin_status": "NON_FORK_PRIVATE_OPAQUE"
-      },
-      {
-        "opaque_node_id": "PRIVATE-OPAQUE-004",
-        "visibility": "private",
-        "enrollment_status": "DISCOVERED_OPAQUE",
-        "metadata_exposed": false,
-        "code_accessed": false,
-        "target_repository_modified": false,
-        "child_pr_created": false,
-        "fork_status": "NOT_FORK_OPAQUE",
-        "repository_origin_status": "NON_FORK_PRIVATE_OPAQUE"
-      },
-      {
-        "opaque_node_id": "PRIVATE-OPAQUE-005",
-        "visibility": "private",
-        "enrollment_status": "DISCOVERED_OPAQUE",
-        "metadata_exposed": false,
-        "code_accessed": false,
-        "target_repository_modified": false,
-        "child_pr_created": false,
-        "fork_status": "NOT_FORK_OPAQUE",
-        "repository_origin_status": "NON_FORK_PRIVATE_OPAQUE"
-      },
-      {
-        "opaque_node_id": "PRIVATE-OPAQUE-006",
-        "visibility": "private",
-        "enrollment_status": "DISCOVERED_OPAQUE",
-        "metadata_exposed": false,
-        "code_accessed": false,
-        "target_repository_modified": false,
-        "child_pr_created": false,
-        "fork_status": "NOT_FORK_OPAQUE",
-        "repository_origin_status": "NON_FORK_PRIVATE_OPAQUE"
-      },
-      {
-        "opaque_node_id": "PRIVATE-OPAQUE-007",
-        "visibility": "private",
-        "enrollment_status": "DISCOVERED_OPAQUE",
-        "metadata_exposed": false,
-        "code_accessed": false,
-        "target_repository_modified": false,
-        "child_pr_created": false,
-        "fork_status": "NOT_FORK_OPAQUE",
-        "repository_origin_status": "NON_FORK_PRIVATE_OPAQUE"
-      },
-      {
-        "opaque_node_id": "PRIVATE-OPAQUE-008",
-        "visibility": "private",
-        "enrollment_status": "DISCOVERED_OPAQUE",
-        "metadata_exposed": false,
-        "code_accessed": false,
-        "target_repository_modified": false,
-        "child_pr_created": false,
-        "fork_status": "NOT_FORK_OPAQUE",
-        "repository_origin_status": "NON_FORK_PRIVATE_OPAQUE"
-      },
-      {
-        "opaque_node_id": "PRIVATE-OPAQUE-009",
-        "visibility": "private",
-        "enrollment_status": "DISCOVERED_OPAQUE",
-        "metadata_exposed": false,
-        "code_accessed": false,
-        "target_repository_modified": false,
-        "child_pr_created": false,
-        "fork_status": "NOT_FORK_OPAQUE",
-        "repository_origin_status": "NON_FORK_PRIVATE_OPAQUE"
-      },
-      {
-        "opaque_node_id": "PRIVATE-OPAQUE-010",
-        "visibility": "private",
-        "enrollment_status": "DISCOVERED_OPAQUE",
-        "metadata_exposed": false,
-        "code_accessed": false,
-        "target_repository_modified": false,
-        "child_pr_created": false,
-        "fork_status": "NOT_FORK_OPAQUE",
-        "repository_origin_status": "NON_FORK_PRIVATE_OPAQUE"
-      },
-      {
-        "opaque_node_id": "PRIVATE-OPAQUE-011",
-        "visibility": "private",
-        "enrollment_status": "DISCOVERED_OPAQUE",
-        "metadata_exposed": false,
-        "code_accessed": false,
-        "target_repository_modified": false,
-        "child_pr_created": false,
-        "fork_status": "NOT_FORK_OPAQUE",
-        "repository_origin_status": "NON_FORK_PRIVATE_OPAQUE"
-      },
-      {
-        "opaque_node_id": "PRIVATE-OPAQUE-012",
-        "visibility": "private",
-        "enrollment_status": "DISCOVERED_OPAQUE",
-        "metadata_exposed": false,
-        "code_accessed": false,
-        "target_repository_modified": false,
-        "child_pr_created": false,
-        "fork_status": "NOT_FORK_OPAQUE",
-        "repository_origin_status": "NON_FORK_PRIVATE_OPAQUE"
-      },
-      {
-        "opaque_node_id": "PRIVATE-OPAQUE-013",
-        "visibility": "private",
-        "enrollment_status": "DISCOVERED_OPAQUE",
-        "metadata_exposed": false,
-        "code_accessed": false,
-        "target_repository_modified": false,
-        "child_pr_created": false,
-        "fork_status": "NOT_FORK_OPAQUE",
-        "repository_origin_status": "NON_FORK_PRIVATE_OPAQUE"
-      },
-      {
-        "opaque_node_id": "PRIVATE-OPAQUE-014",
-        "visibility": "private",
-        "enrollment_status": "DISCOVERED_OPAQUE",
-        "metadata_exposed": false,
-        "code_accessed": false,
-        "target_repository_modified": false,
-        "child_pr_created": false,
-        "fork_status": "NOT_FORK_OPAQUE",
-        "repository_origin_status": "NON_FORK_PRIVATE_OPAQUE"
-      },
-      {
-        "opaque_node_id": "PRIVATE-OPAQUE-015",
-        "visibility": "private",
-        "enrollment_status": "DISCOVERED_OPAQUE",
-        "metadata_exposed": false,
-        "code_accessed": false,
-        "target_repository_modified": false,
-        "child_pr_created": false,
-        "fork_status": "NOT_FORK_OPAQUE",
-        "repository_origin_status": "NON_FORK_PRIVATE_OPAQUE"
-      }
-    ],
-    "limitations": [
-      "Opaque nodes establish fleet membership only; they do not resolve private repository identity or authorize access.",
-      "Owner-side private mapping must remain in the Private Vault.",
-      "No private source code, secrets, repository names, URLs or actual GitHub repository IDs are stored here."
-    ]
-  },
   "excluded_fork_index": {
     "status": "SEPARATED_FROM_SPIDER_WEB_FLEET",
     "pull_request": 34,

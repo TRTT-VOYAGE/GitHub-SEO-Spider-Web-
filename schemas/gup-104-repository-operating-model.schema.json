@@ -33,33 +33,21 @@
     },
     "inventory": {
       "type": "object",
-      "required": [
-        "public_non_fork_count",
-        "private_non_fork_count",
-        "total_non_fork_count",
-        "public_fork_count",
-        "private_representation",
-        "private_identifiers_in_public_blueprint"
-      ],
+      "additionalProperties": false,
+      "required": ["scope", "source_queries", "public_non_fork_count", "public_fork_count", "forks_in_operating_portfolio", "public_registry_path", "non_public_data_included"],
       "properties": {
-        "public_non_fork_count": {
-          "const": 89
+        "scope": {"type": "string", "minLength": 1},
+        "source_queries": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["public_non_fork"],
+          "properties": {"public_non_fork": {"const": "user:TRTT-VOYAGE is:public fork:false"}}
         },
-        "private_non_fork_count": {
-          "const": 15
-        },
-        "total_non_fork_count": {
-          "const": 104
-        },
-        "public_fork_count": {
-          "const": 263
-        },
-        "private_representation": {
-          "const": "opaque_placeholders_only"
-        },
-        "private_identifiers_in_public_blueprint": {
-          "const": false
-        }
+        "public_non_fork_count": {"const": 89},
+        "public_fork_count": {"const": 263},
+        "forks_in_operating_portfolio": {"const": false},
+        "public_registry_path": {"const": "config/public_repository_fleet.json#/nodes"},
+        "non_public_data_included": {"const": false}
       }
     },
     "architecture": {
