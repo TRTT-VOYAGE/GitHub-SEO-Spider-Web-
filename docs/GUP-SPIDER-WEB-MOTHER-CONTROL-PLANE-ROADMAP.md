@@ -46,13 +46,17 @@ These are existing repository assets, not proof of a deployed autonomous service
 ## 4. Mother / Child PR topology
 
 1. The Mother PR is opened from a dedicated feature branch against `main`.
-2. The Mother PR remains open as the long-lived integration proposal; only ABU TAHER may merge it.
-3. Each Child PR has one bounded task, one repository and one feature branch.
-4. A Child PR targeting this work must use the Mother branch as its base, not `main`, unless the Owner explicitly changes the delivery plan.
-5. The Child PR must identify its parent Mother PR, exact scope, changed files, dependencies, tests, evidence, risks and rollback/recovery notes.
-6. Child PR merge is never automatic. ABU TAHER must review and approve the exact Child PR and separately delegate that exact merge (or a finite, enumerated batch) under TheRules.
-7. After a Child PR is merged into the Mother branch, re-read the resulting commit and rerun the applicable checks against the exact new Mother head.
-8. The Mother PR is not merged by the assistant. The Owner decides when the integrated proposal is ready for `main`.
+2. The Mother PR remains open as the single long-lived integration proposal; only ABU TAHER may merge it. No competing Mother PR may be opened for the same Spider Web / GUP program.
+3. Every subsequent implementation or documentation PR in this program is a Child PR linked to the one Mother PR; no standalone/parallel Mother PR is created.
+4. Each Child PR has one bounded task, one repository and one feature branch.
+5. A Child PR targeting this work must use the current Mother branch as its base, not `main`, unless the Owner explicitly changes the delivery plan.
+6. **Commit budget:** target one focused commit per PR; the hard maximum is three commits per PR. Never exceed three. If scope needs more, stop and split the work into separately scoped Child PRs or ask the Owner before proceeding. Do not amend, force-push or rewrite history to hide extra commits.
+7. The Child PR must identify its parent Mother PR, exact scope, changed files, dependencies, tests, evidence, risks and rollback/recovery notes.
+8. Child PR merge is never automatic. ABU TAHER must review and explicitly authorize the exact Child PR by number and repository before the assistant may merge it. A general approval, approval of the Mother PR, or approval of another Child PR is not transferable. No merge occurs while authorization is ambiguous.
+9. After a Child PR is merged into the Mother branch, re-read the resulting commit and rerun the applicable checks against the exact new Mother head.
+10. The Mother PR is never merged by the assistant. The Owner alone decides when the integrated proposal is ready for `main`.
+
+**Scope of delegation:** These rules govern this Discovery Hub program. They do not override TheRules' current repository-level restrictions or grant write/merge authority in other repositories. A Child PR outside this repository remains `BLOCKED / OWNER DECISION REQUIRED` until TheRules is explicitly updated and the Owner merges that policy change.
 
 A Child PR merge into the Mother branch is an integration step, not a production release, deployment or authorization to write to another repository.
 
@@ -85,7 +89,8 @@ Every Child PR must include:
 - **Security and privacy:** no credentials, tokens, private repository identifiers, personal data or unauthorized content.
 - **Licensing and provenance:** preserve upstream licenses; include only material with valid redistribution rights.
 - **Failure handling:** rollback/recovery approach that does not force-push, rewrite history or delete branches.
-- **Approval:** explicit Owner review and exact merge delegation before any Child PR merge.
+- **Approval:** explicit Owner review and exact merge delegation for that exact Child PR number and repository before any assistant merge.
+- **Commit budget:** one commit preferred; never more than three commits in one PR.
 
 Use only evidence-backed states: `PASS`, `FAIL`, `NOT TESTED`, `NOT VERIFIED`, `BLOCKED`, `TODO`, and `WAITING FOR OWNER`.
 
@@ -122,7 +127,7 @@ This initial Mother PR is ready for Owner review when:
 
 ## 10. Owner decision
 
-**ABU TAHER:** review, amend or reject this Mother PR. The Mother PR remains open until the Owner chooses to merge it. No Child PR is merged and no deployment occurs without the required separate Owner authorization.
+**ABU TAHER:** review, amend or reject this Mother PR. The Mother PR remains open until the Owner chooses to merge it. The Owner alone merges the Mother PR. Every later PR in this program is a Child PR; one commit is preferred and three commits is the hard ceiling. The assistant may merge a Child PR only after explicit, PR-specific authorization from ABU TAHER. No deployment occurs without separate authorization.
 
 ---
 
