@@ -216,7 +216,7 @@ Do not dispatch these workflows, change their triggers, or modify their target a
 | GUP role assignment for this node | `UNASSIGNED` in the current fleet configuration. |
 | Full code/security audit of all listed repositories | `NOT PERFORMED` by this README. |
 
-GitHub Actions test workflow uses read-only repository contents permission and runs Python compile/unit tests plus the Node directory test on matching PR/push path changes. A README-only change may not trigger that path-filtered workflow. Report actual run links and conclusions in the PR; do not call missing workflow evidence a pass.
+The `Master Trigger Partitioner` GitHub Actions workflow uses read-only repository contents permission and runs on pull requests and pushes to `main` when changes match `control_plane/**`, `tests/**`, `schemas/**`, `docs/**`, `README.md`, or the workflow file itself. It validates the registry and GUP schema JSON, installs the pinned `jsonschema==4.23.0` dependency, compiles `control_plane` and `tests`, runs the Python unit suite, and executes the bounded synthetic GUP benchmark. This workflow does not run the Node public-directory test; that test must be run separately when validating directory behavior. A README-only change does trigger this workflow because `README.md` is explicitly included in both path filters. Report the exact run link and result in the PR; do not treat missing workflow evidence as a pass.
 
 **License:** no repository license was identified in the inspected root listing / GitHub repository metadata. Do not assume that public visibility grants permission to reuse or redistribute code or assets. Confirm licensing and provenance before reuse.
 
