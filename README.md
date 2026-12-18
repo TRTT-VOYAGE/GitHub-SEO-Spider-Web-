@@ -11,140 +11,230 @@
 
 > **One-line purpose:** A public, evidence-led directory for discovering TRTT Voyage repositories, with a separate opt-in, bounded, read-only crawler for inspecting authorized websites' basic SEO metadata.
 
-## 0. Owner's visual master dashboard — GitHub / GUP / GPU plan
+## 0. Owner's visual master dashboard — public GitHub / GUP / GPU plan
 
-> **Purpose:** Let ABU TAHER inspect the public-facing portfolio map, logical GPU/MT plan, GUP responsibilities, evidence state and approval gates before deciding whether to merge PR #39.
+> **Inventory truth:** The canonical TheRules registry is a dated snapshot of **89 public, non-fork repositories**, observed 2026-12-18. It explicitly excludes all non-public repository identities and counts. The documented **104-target value is a planner capacity limit**, not a verified count of repositories in this public registry. This README does not claim to display all 104 repositories or expose private inventory.
 >
-> **Important truth label:** “GPU plan” here means the proposed logical planning/allocation architecture. This repository does **not** prove that physical GPUs, 20 deployed workers, live GUP agents, or automated cross-repository execution exist. The implemented controller is local and `PLAN_ONLY`.
+> **GPU truth:** GPU / MT means a proposed logical planning structure. It does not prove physical GPUs, deployed workers, active jobs, live GUP agents or production execution.
 
-### At-a-glance — dated public evidence
+### Five SVG architecture maps
 
-| View | Current evidence | What it does not prove |
+<p align="center"><img src="assets/architecture/01-master-architecture.svg" alt="Master architecture: Owner, TheRules, GUP, MT plan, Spider Web and separately approved target repositories" width="100%"/></p>
+<p align="center"><img src="assets/architecture/02-logical-mt-layout.svg" alt="MT-00 coordinator and MT-01 through MT-19 logical planning slots" width="100%"/></p>
+<p align="center"><img src="assets/architecture/03-gup-control-plane.svg" alt="Nine documented GUP logical responsibilities" width="100%"/></p>
+<p align="center"><img src="assets/architecture/04-six-hub-map.svg" alt="Six public operating hubs" width="100%"/></p>
+<p align="center"><img src="assets/architecture/05-evidence-dependency-model.svg" alt="Public inventory, unassigned logical GPU allocation and dependency evidence boundaries" width="100%"/></p>
+
+### 1. Master architecture and authority
+
+| Layer | Responsibility | Authority / evidence boundary |
 |---|---|---|
-| Public Spider Web registry | **89 public, non-fork repository records**, observed 2026-12-18 | Complete account inventory, private-repository totals, code audit or live integration |
-| Logical Trigger address space | **1,000,000 sparse logical addresses** | One million active jobs, stored records or executions |
-| Master Trigger layout | **MT-00 coordinator + MT-01…MT-19 planning partitions** | 20 physical GPUs or deployed worker agents |
-| GUP roles | **GUP-00…GUP-08** documented responsibilities | Nine running agents or autonomous permissions |
-| GUP controller | Local deterministic **PLAN_ONLY** planner | GitHub API writes, dispatch, child-PR creation, merge or deployment |
-| Child PR SHA guard | Exact-head and merge-candidate identity checks implemented; current PR head CI evidence linked below | Zero failures, guaranteed runner availability or enforced branch protection |
-| Fleet audit | Public metadata / registry snapshot only | Full source, security, README and runtime audit of every repository |
+| ABU TAHER | Owner, priority, scope, approval and merge | Sole human decision-maker |
+| TheRules | Governance, privacy, GitOps and evidence contracts | Policy source; does not execute work |
+| GUP-00…GUP-08 | Nine documented planning responsibilities | Local PLAN_ONLY controller; not deployed agents |
+| Spider Web | Public repository registry and portfolio links | Discovery graph; not proof of technical dependency |
+| MT-00…MT-19 | Coordinator + 19 logical planning partitions | Logical slots; not physical GPUs |
+| Target repositories | Own code, tests, product behavior and deployment | Each change requires its own authorized PR |
 
-### The six public operating hubs
+### 2. Logical GPU / Master Trigger structure
 
-These are responsibility groupings and navigation links—not six merge authorities and not proof of technical integration.
-
-| Hub | Repository | Intended responsibility |
+| Logical slot | Planned responsibility | Verified state |
 |---|---|---|
-| **Governance** | [TheRules](https://github.com/TRTT-VOYAGE/TheRules) | Owner rules, privacy, GitOps policy and evidence contracts |
-| **Factory / OS-AI** | [DR-DK SOVEREIGN AI OS](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS) | Future governed orchestration and engineering workflow |
-| **Discovery** | [TRTT-VOYAGE-DISCOVERY-HUB](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB) | Public repository directory, Spider Web map and PLAN_ONLY planning |
-| **CRM Product** | [TRTT-CLIENTFLOW](https://github.com/TRTT-VOYAGE/TRTT-CLIENTFLOW) | CRM product source and product runtime |
-| **Publishing** | [TRTT-Voyage-Publishing-Website](https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website) | Publishing website and editorial workflow |
-| **Presentation** | [TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER](https://github.com/TRTT-VOYAGE/TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER) | Blog theme, presentation and UI work |
+| MT-00 | Coordinator / plan assembly; receives no repository targets | Documented |
+| MT-01…MT-19 | Bounded planning partitions for eligible public targets | Planner implemented in PLAN_ONLY mode |
+| Trigger address space | 20 × 10 × 10 × 500 = 1,000,000 sparse logical addresses | Resolver implemented; zero materialized jobs |
 
-### Master architecture — who decides, plans and owns code
+The 104-target value is the planner's configured capacity boundary. It is **not** a count of public registry records and does not mean 104 repository-to-MT assignments have been made.
+
+### 3. GUP control plane
+
+| Role | Responsibility | Current boundary |
+|---|---|---|
+| GUP-00 | Owner intake and scope | Cannot invent approval |
+| GUP-01 | Public registry and provenance | Public records only |
+| GUP-02 | Governance, privacy and safety | Cannot grant itself privileges |
+| GUP-03 | Repository readiness and README inspection | Reports only inspected evidence |
+| GUP-04 | Architecture and dependency ordering | Caller-supplied dependency assertions are not independently proven |
+| GUP-05 | Owner approval gate | Waits for explicit Owner decision |
+| GUP-06 | QA, tests and SHA evidence | Exact-commit evidence only |
+| GUP-07 | PR preparation and evidence package | No self-approval or merge |
+| GUP-08 | Audit ledger and status reporting | PASS / FAIL / NOT TESTED / NOT VERIFIED / BLOCKED |
+
+### 4. Six public operating hubs
+
+| Hub | Public repository | Intended responsibility |
+|---|---|---|
+| Governance | [TheRules](https://github.com/TRTT-VOYAGE/TheRules) | Owner rules, privacy, GitOps policy |
+| Factory / OS-AI | [DR-DK SOVEREIGN AI OS](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS) | Future governed orchestration |
+| Discovery | [Discovery Hub](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB) | Public directory, graph and PLAN_ONLY planning |
+| CRM Product | [TRTT-CLIENTFLOW](https://github.com/TRTT-VOYAGE/TRTT-CLIENTFLOW) | CRM product source and runtime |
+| Publishing | [TRTT Voyage Publishing](https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website) | Publishing website and editorial workflow |
+| Presentation | [Blog Theme / UI](https://github.com/TRTT-VOYAGE/TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER) | Presentation and interface work |
+
+These are navigation and responsibility groupings, not technical integration claims.
+
+### 5. Public repository directory — complete current public snapshot
+
+The table below expands the **89 public, non-fork records** from the TheRules registry. Hub/category labels are copied from that dated registry; missing hub labels remain UNCLASSIFIED. No private repository identity, metadata or count is included.
+
+<details>
+<summary><strong>Open public repository directory (89 records)</strong></summary>
+
+| Public repository | Hub | README-derived category | GPU / MT assignment | Audit status |
+|---|---|---|---|---|
+| [ABU-TAHER](https://github.com/TRTT-VOYAGE/ABU-TAHER) | UNCLASSIFIED | founder_profile | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [Affiliate-Offer-Truth-Verifier](https://github.com/TRTT-VOYAGE/Affiliate-Offer-Truth-Verifier) | UNCLASSIFIED | affiliate_transparency | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [AI-Hallucination-Fact-Check-Gatekeeper](https://github.com/TRTT-VOYAGE/AI-Hallucination-Fact-Check-Gatekeeper) | UNCLASSIFIED | ai_content_verification | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [DR-DK-CORE-KERNEL](https://github.com/TRTT-VOYAGE/DR-DK-CORE-KERNEL) | UNCLASSIFIED | os_kernel | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [DR-DK-MEMORY-VAULT](https://github.com/TRTT-VOYAGE/DR-DK-MEMORY-VAULT) | UNCLASSIFIED | memory_governance | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [DR-DK-SAAS-NEW](https://github.com/TRTT-VOYAGE/DR-DK-SAAS-NEW) | UNCLASSIFIED | free_utility_tools | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [DR-DK-SOVEREIGN-AI-OS](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS) | factory | ai_os_factory | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [Immutable-Audit-Trail-Changelog-Vault](https://github.com/TRTT-VOYAGE/Immutable-Audit-Trail-Changelog-Vault) | UNCLASSIFIED | audit_evidence | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [Mobile-GitHub-Trigger-Console](https://github.com/TRTT-VOYAGE/Mobile-GitHub-Trigger-Console) | UNCLASSIFIED | github_navigation_console | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [news-automation](https://github.com/TRTT-VOYAGE/news-automation) | UNCLASSIFIED | publishing_automation | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [potential-octo-computing-machine](https://github.com/TRTT-VOYAGE/potential-octo-computing-machine) | UNCLASSIFIED | privacy_first_utility_concept | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [Privacy-Ownership-Controls](https://github.com/TRTT-VOYAGE/Privacy-Ownership-Controls) | UNCLASSIFIED | privacy_ownership_concept | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [Private-Algorithm-Free-Utility-Hub](https://github.com/TRTT-VOYAGE/Private-Algorithm-Free-Utility-Hub) | UNCLASSIFIED | utility_hub | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [TheRules](https://github.com/TRTT-VOYAGE/TheRules) | governance | governance | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [THINKING-ROOM---TRTT-VOYAGE](https://github.com/TRTT-VOYAGE/THINKING-ROOM---TRTT-VOYAGE) | UNCLASSIFIED | private_by_default_journal | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [trtt-ai-model-framework](https://github.com/TRTT-VOYAGE/trtt-ai-model-framework) | UNCLASSIFIED | ai_model_framework_workspace | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [trtt-ai-web-crawler-data-extractor](https://github.com/TRTT-VOYAGE/trtt-ai-web-crawler-data-extractor) | UNCLASSIFIED | web_crawling_workspace | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [TRTT-AIOS-BLUEPRINT-ENGINE](https://github.com/TRTT-VOYAGE/TRTT-AIOS-BLUEPRINT-ENGINE) | UNCLASSIFIED | blueprint_engine | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [TRTT-AIOS-FACTORY-CONTROL-PLANE](https://github.com/TRTT-VOYAGE/TRTT-AIOS-FACTORY-CONTROL-PLANE) | UNCLASSIFIED | ai_factory_control_plane | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [TRTT-AIOS-GITOPS-ENGINE](https://github.com/TRTT-VOYAGE/TRTT-AIOS-GITOPS-ENGINE) | UNCLASSIFIED | gitops_engine_workspace | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [TRTT-AIOS-QUALITY-GATES](https://github.com/TRTT-VOYAGE/TRTT-AIOS-QUALITY-GATES) | UNCLASSIFIED | engineering_quality_gates | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [TRTT-AIOS-REPOSITORY-REGISTRY](https://github.com/TRTT-VOYAGE/TRTT-AIOS-REPOSITORY-REGISTRY) | UNCLASSIFIED | repository_inventory_registry | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [TRTT-ASHEN-TOKEN-PROOF](https://github.com/TRTT-VOYAGE/TRTT-ASHEN-TOKEN-PROOF) | UNCLASSIFIED | github_actions_proof_site | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [TRTT-BANGLADESH-PAYMENT-HUB](https://github.com/TRTT-VOYAGE/TRTT-BANGLADESH-PAYMENT-HUB) | UNCLASSIFIED | bangladesh_payment_platform_workspace | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [trtt-blogger-publishing-automation](https://github.com/TRTT-VOYAGE/trtt-blogger-publishing-automation) | UNCLASSIFIED | blogger_publishing_automation_workspace | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [trtt-bootstrap-responsive-web-framework](https://github.com/TRTT-VOYAGE/trtt-bootstrap-responsive-web-framework) | UNCLASSIFIED | responsive_web_framework_workspace | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [TRTT-BUSINESS-OS](https://github.com/TRTT-VOYAGE/TRTT-BUSINESS-OS) | UNCLASSIFIED | erp_business_workspace | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [TRTT-CLIENTFLOW](https://github.com/TRTT-VOYAGE/TRTT-CLIENTFLOW) | crm_product | crm_product | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [TRTT-DEALS-HUB](https://github.com/TRTT-VOYAGE/TRTT-DEALS-HUB) | UNCLASSIFIED | travel_deals_and_personal_recommendations | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [trtt-erp-crm-business-platform](https://github.com/TRTT-VOYAGE/trtt-erp-crm-business-platform) | UNCLASSIFIED | erp_crm_business_platform_workspace | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [TRTT-EvidenceLedger](https://github.com/TRTT-VOYAGE/TRTT-EvidenceLedger) | UNCLASSIFIED | decision_evidence_memory_workspace | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [trtt-free-api-directory](https://github.com/TRTT-VOYAGE/trtt-free-api-directory) | UNCLASSIFIED | free_api_directory_workspace | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [trtt-free-programming-books-library](https://github.com/TRTT-VOYAGE/trtt-free-programming-books-library) | UNCLASSIFIED | attributed_programming_books_directory | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [trtt-free-programming-learning-platform](https://github.com/TRTT-VOYAGE/trtt-free-programming-learning-platform) | UNCLASSIFIED | programming_education_workspace | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [trtt-github-gitops-pr-governance](https://github.com/TRTT-VOYAGE/trtt-github-gitops-pr-governance) | UNCLASSIFIED | github_actions_pr_governance_workspace | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [TRTT-GitHub-Studio](https://github.com/TRTT-VOYAGE/TRTT-GitHub-Studio) | UNCLASSIFIED | NOT CLASSIFIED | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [trtt-gitops-evidence-ledger](https://github.com/TRTT-VOYAGE/trtt-gitops-evidence-ledger) | UNCLASSIFIED | gitops_evidence_registry | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [trtt-google-search-console-insights](https://github.com/TRTT-VOYAGE/trtt-google-search-console-insights) | UNCLASSIFIED | search_console_analytics_workspace | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [trtt-headless-content-publishing-pipeline](https://github.com/TRTT-VOYAGE/trtt-headless-content-publishing-pipeline) | UNCLASSIFIED | headless_content_publishing_workspace | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [trtt-legacy](https://github.com/TRTT-VOYAGE/trtt-legacy) | UNCLASSIFIED | legacy_creative_artifact | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [trtt-local-ai-model-runner](https://github.com/TRTT-VOYAGE/trtt-local-ai-model-runner) | UNCLASSIFIED | local_ai_model_runner_workspace | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [trtt-motherbox-survival](https://github.com/TRTT-VOYAGE/trtt-motherbox-survival) | UNCLASSIFIED | NOT CLASSIFIED | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [trtt-nextjs-web-application-framework](https://github.com/TRTT-VOYAGE/trtt-nextjs-web-application-framework) | UNCLASSIFIED | nextjs_web_application_workspace | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [trtt-proofdesk](https://github.com/TRTT-VOYAGE/trtt-proofdesk) | UNCLASSIFIED | NOT CLASSIFIED | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [TRTT-Python-100](https://github.com/TRTT-VOYAGE/TRTT-Python-100) | UNCLASSIFIED | python_engineering_learning_repository | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [trtt-python-django-backend-framework](https://github.com/TRTT-VOYAGE/trtt-python-django-backend-framework) | UNCLASSIFIED | python_django_backend_workspace | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [trtt-react-ui-component-library](https://github.com/TRTT-VOYAGE/trtt-react-ui-component-library) | UNCLASSIFIED | react_ui_component_design_workspace | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [trtt-schema-markup-generator](https://github.com/TRTT-VOYAGE/trtt-schema-markup-generator) | UNCLASSIFIED | schema_markup_jsonld_toolkit | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [trtt-seo-technical-audit-engine](https://github.com/TRTT-VOYAGE/trtt-seo-technical-audit-engine) | UNCLASSIFIED | technical_seo_audit_workspace | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [TRTT-Spider-Agent-Engine](https://github.com/TRTT-VOYAGE/TRTT-Spider-Agent-Engine) | UNCLASSIFIED | NOT CLASSIFIED | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [TRTT-Spider-API-Directory](https://github.com/TRTT-VOYAGE/TRTT-Spider-API-Directory) | UNCLASSIFIED | NOT CLASSIFIED | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [TRTT-Spider-DOM-Parser](https://github.com/TRTT-VOYAGE/TRTT-Spider-DOM-Parser) | UNCLASSIFIED | NOT CLASSIFIED | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [TRTT-Spider-GitHub-Insights](https://github.com/TRTT-VOYAGE/TRTT-Spider-GitHub-Insights) | UNCLASSIFIED | NOT CLASSIFIED | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [TRTT-Spider-Graph-Engine](https://github.com/TRTT-VOYAGE/TRTT-Spider-Graph-Engine) | UNCLASSIFIED | NOT CLASSIFIED | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [TRTT-Spider-Knowledge-Library](https://github.com/TRTT-VOYAGE/TRTT-Spider-Knowledge-Library) | UNCLASSIFIED | NOT CLASSIFIED | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [TRTT-Spider-Project-Directory](https://github.com/TRTT-VOYAGE/TRTT-Spider-Project-Directory) | UNCLASSIFIED | NOT CLASSIFIED | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [TRTT-Spider-Repo-Standards](https://github.com/TRTT-VOYAGE/TRTT-Spider-Repo-Standards) | UNCLASSIFIED | NOT CLASSIFIED | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [TRTT-Spider-SEO-Portal](https://github.com/TRTT-VOYAGE/TRTT-Spider-SEO-Portal) | UNCLASSIFIED | NOT CLASSIFIED | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [TRTT-Spider-Web-Framework](https://github.com/TRTT-VOYAGE/TRTT-Spider-Web-Framework) | UNCLASSIFIED | NOT CLASSIFIED | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [trtt-tailwind-css-design-framework](https://github.com/TRTT-VOYAGE/trtt-tailwind-css-design-framework) | UNCLASSIFIED | tailwind_css_design_workspace | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [trtt-telegram-bot-miniapp-platform](https://github.com/TRTT-VOYAGE/trtt-telegram-bot-miniapp-platform) | UNCLASSIFIED | telegram_bot_miniapp_workspace | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [trtt-text-to-diagram-flowchart-engine](https://github.com/TRTT-VOYAGE/trtt-text-to-diagram-flowchart-engine) | UNCLASSIFIED | text_to_diagram_flowchart_workspace | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [trtt-travel-affiliate-link-manager](https://github.com/TRTT-VOYAGE/trtt-travel-affiliate-link-manager) | UNCLASSIFIED | travel_affiliate_link_governance_workspace | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [TRTT-VOYAGE-AFFILIATE-COMPASS](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-AFFILIATE-COMPASS) | UNCLASSIFIED | affiliate_campaign_planning_workspace | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [TRTT-VOYAGE-AGENT-WORK](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-AGENT-WORK) | UNCLASSIFIED | ai_operations_workspace | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [TRTT-VOYAGE-AMAZON](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-AMAZON) | UNCLASSIFIED | amazon_picks_directory | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [TRTT-VOYAGE-animated-computing-machine](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-animated-computing-machine) | UNCLASSIFIED | founder_portfolio_profile_hub | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [TRTT-VOYAGE-APPS](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-APPS) | UNCLASSIFIED | NOT CLASSIFIED | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [TRTT-VOYAGE-CRM](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-CRM) | UNCLASSIFIED | NOT CLASSIFIED | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [TRTT-VOYAGE-Decision-Evidence-Logs](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-Decision-Evidence-Logs) | UNCLASSIFIED | decision_evidence_log_workspace | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-) | UNCLASSIFIED | human_ai_project_command_center | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [TRTT-VOYAGE-DIAMOND-GIFT-STUDIO](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-GIFT-STUDIO) | UNCLASSIFIED | creative_learning_microsite | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [TRTT-VOYAGE-DIAMOND-KING---TRTT-MAGIC-HTML](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING---TRTT-MAGIC-HTML) | UNCLASSIFIED | standalone_command_center_presentation | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [TRTT-VOYAGE-DIAMOND-MEMORY-DIARY](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-MEMORY-DIARY) | UNCLASSIFIED | ai_transparency_keepsake_page | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [TRTT-VOYAGE-DISCOVERY-HUB](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB) | discovery | public_repository_discovery | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-) | UNCLASSIFIED | public_learning_journal_workspace | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [TRTT-VOYAGE-NEWS-BOT-BACKUP-787950](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-NEWS-BOT-BACKUP-787950) | UNCLASSIFIED | NOT CLASSIFIED | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [TRTT-VOYAGE-OPEN-SOURCE-CONTRIBUTION](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-OPEN-SOURCE-CONTRIBUTION) | UNCLASSIFIED | open_source_contribution_governance_hub | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [TRTT-Voyage-Publishing-Website](https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website) | publishing | publishing_platform | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [TRTT-VOYAGE-SOFTWEAR](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-SOFTWEAR) | UNCLASSIFIED | NOT CLASSIFIED | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [TRTT-VOYAGE-Travelpayout](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-Travelpayout) | UNCLASSIFIED | travel_booking_affiliate_partner_directory | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [TRTT-VOYAGE-urban-octo-lamp](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-urban-octo-lamp) | UNCLASSIFIED | mobile_pull_request_review_workspace | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [TRTT-VOYAGE-WEBSITE](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-WEBSITE) | UNCLASSIFIED | NOT CLASSIFIED | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [TRTT-VoyageKit-](https://github.com/TRTT-VOYAGE/TRTT-VoyageKit-) | UNCLASSIFIED | travel_affiliate_microtools_workspace | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [trtt-website-sitemap-robots-manager](https://github.com/TRTT-VOYAGE/trtt-website-sitemap-robots-manager) | UNCLASSIFIED | sitemap_robots_management_workspace | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [TRTTcontributions](https://github.com/TRTT-VOYAGE/TRTTcontributions) | UNCLASSIFIED | repository_contribution_graph_workspace | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER](https://github.com/TRTT-VOYAGE/TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER) | presentation | presentation_theme | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [TRTTVOYAGE](https://github.com/TRTT-VOYAGE/TRTTVOYAGE) | UNCLASSIFIED | ecosystem_hub_planning_workspace | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+| [Zero-Trust-Secret-Backup-Guardian](https://github.com/TRTT-VOYAGE/Zero-Trust-Secret-Backup-Guardian) | UNCLASSIFIED | zero_trust_secret_backup_architecture_workspace | NOT ASSIGNED | METADATA_ONLY_NOT_AUDITED |
+
+</details>
+
+[Open the public directory](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB) · [Canonical public registry JSON](https://github.com/TRTT-VOYAGE/TheRules/blob/main/registry/public-spider-web-graph.json)
+
+### 6. Per-repository GPU / MT assignment register
+
+**Current assignment state: NOT ASSIGNED.** The public registry is not an approved GUP execution manifest. A repository can receive an MT slot only after canonical identity/visibility, Owner-approved scope, README/source inspection, evidence-backed dependencies, independently checked eligibility, a versioned MT assignment manifest and exact-head tests are recorded.
+
+Until then, NOT ASSIGNED is intentional. No MT slot is guessed from repository names or categories.
+
+### 7. Dependency and integration map
+
+| Relationship type | Meaning | Evidence requirement |
+|---|---|---|
+| Portfolio link | Public navigation / related project | Registry link is sufficient |
+| Declared dependency | Repository claims a dependency | Contract or README reference |
+| Source-verified dependency | Source code confirms an interface/import | Exact source path + commit |
+| Runtime-verified integration | Running systems exchange data successfully | Reproducible integration test / runtime evidence |
+
+Spider Web edges are portfolio links only. The GUP planner validates supplied pointer shape and graph consistency; it does not fetch URLs, inspect source, or independently establish dependency truth.
+
+### 8. Readiness and evidence dashboard
+
+| Area | Status | What is actually established |
+|---|---|---|
+| Public registry | PASS — dated snapshot | 89 public non-fork records, 2026-12-18 |
+| Registry privacy contract | PASS — public-only design | Non-public identifiers and counts excluded |
+| GUP controller | PASS — PLAN_ONLY tests | Deterministic local planning; no remote execution |
+| MT partitioner | PASS — PLAN_ONLY tests | Validates supplied allowlist/evidence assertions |
+| GPU / MT assignment for each repository | NOT ASSIGNED | No approved per-repository assignment manifest |
+| Source/security audit of all public repositories | NOT TESTED | Registry metadata/category is not a code audit |
+| Technical dependency graph | NOT VERIFIED | Portfolio links are not technical dependencies |
+| Live GUP dispatch / child PR orchestration | NOT IMPLEMENTED | No remote dispatcher or GitHub write client |
+| Physical GPU capacity / production load | NOT TESTED | No hardware inventory or live benchmark |
+| Branch protection / required-check enforcement | NOT VERIFIED | Owner must verify repository settings |
+
+### 9. Owner approval and GitOps flow
 
 ```mermaid
 flowchart TD
-    OWNER["ABU TAHER<br/>Owner · priority · approval · merge"] --> RULES["TheRules<br/>Governance · privacy · GitOps"]
-    RULES --> GUP["GUP-00…GUP-08<br/>Local PLAN_ONLY planning"]
-    GUP --> WEB["Spider Web<br/>Public registry + evidence graph"]
-    WEB --> MT["Master Trigger layout<br/>MT-00 coordinator"]
-    MT --> PARTS["MT-01…MT-19<br/>Logical planning partitions"]
-    PARTS --> TARGETS["Individually approved target repositories"]
-    TARGETS -. "separate scoped PRs only" .-> OWNER
-    OS["DR-DK SOVEREIGN AI OS<br/>Future Factory / orchestration"] -. "planned coordination" .-> GUP
+  A["AI inspects and prepares one scoped change"] --> B["Exact-head tests + diff + privacy review"]
+  B --> C{"Applicable evidence PASS?"}
+  C -- "No" --> D["STOP · fix or mark BLOCKED / NOT TESTED"]
+  C -- "Yes" --> E["Open / update scoped PR"]
+  E --> F["ABU TAHER reviews exact PR head"]
+  F --> G{"Explicit approval for this PR?"}
+  G -- "No" --> H["WAITING FOR OWNER · no merge"]
+  G -- "Yes" --> I["Owner personally merges"]
 ```
 
-**Read the arrows carefully:** the diagram describes responsibility and intended information flow. The implemented GUP and MT tools produce local plans only; they do not call GitHub, create target branches, open child PRs, or execute work. Every target repository remains its own source of truth.
+**PR #39 rule:** ABU TAHER alone performs the merge. The assistant does not merge. Future PRs require explicit approval for that specific PR and target repository. TheRules remains unchanged.
 
-### GPU / Master Trigger logical layout
+### 10. Roadmap and Owner review checklist
 
-| Logical slot | Planned responsibility | Current state |
-|---|---|---|
-| **MT-00** | Coordinator / plan assembly; receives no repository targets | Documented planning role |
-| **MT-01…MT-19** | 19 bounded worker partitions for eligible, verified public targets | Deterministic local partition plan only |
-| **Trigger address space** | 20 × 10 × 10 × 500 = **1,000,000** logical addresses | Sparse resolver implemented; zero records materialized |
+- [ ] Review the five SVG maps and public directory.
+- [ ] Review the 89 public repository records and their NOT ASSIGNED status.
+- [ ] Independently inspect each proposed target's README/source and dependencies.
+- [ ] Produce a versioned MT assignment manifest only from Owner-approved, eligible records.
+- [ ] Verify branch protection and required checks in GitHub settings.
+- [ ] Check PR #39's exact head, diff and latest CI runs immediately before personally merging.
 
-The partitioner accepts only canonical repository names with `eligibility: ALLOWLISTED` and `evidence_status: VERIFIED`. It rejects malformed, duplicate, unapproved or unverified records. The documented 104-target value is a planner capacity limit—not evidence that 104 targets have been inventoried, approved or loaded. See [Master Trigger Partitioner](docs/MASTER-TRIGGER-PARTITIONER.md) and [Logical Trigger Address Space](docs/ONE-BILLION-LOGICAL-TRIGGER-ADDRESS-SPACE.md).
+**Scope note:** This dashboard makes the current public inventory and documented logical plan visible. It does not claim a complete cross-visibility inventory of 104 repositories, expose private records, or mark unverified GPU assignments as complete.
 
-### GUP responsibility map
-
-| Role | Planned responsibility | Authority boundary |
-|---|---|---|
-| **GUP-00** | Owner intake, task scope and acceptance | Cannot invent approval |
-| **GUP-01** | Public Spider Web registry and provenance | Public records only |
-| **GUP-02** | Governance, privacy, safety and licence checks | Cannot grant itself privileges |
-| **GUP-03** | Repository readiness and README inspection | Reports evidence; does not claim unrun audits |
-| **GUP-04** | Dependency validation and ordering | Checks supplied assertions/graph shape; does not independently prove external dependencies |
-| **GUP-05** | Owner approval gate | Waits for explicit Owner decision |
-| **GUP-06** | Quality, tests and SHA evidence | Reports exact commit-bound results |
-| **GUP-07** | PR preparation and evidence package | No self-approval or merge |
-| **GUP-08** | Audit ledger and status reporting | Records PASS / FAIL / NOT TESTED / NOT VERIFIED / BLOCKED |
-
-These are nine documented logical responsibilities—not nine deployed agents. See the [GUP + Spider Web Master Blueprint](docs/GUP-SPIDER-WEB-104-REPOSITORY-MASTER-BLUEPRINT.md).
-
-### Public Spider Web — inspect the actual repository list
-
-- [Open the public repository directory](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB) — browse the searchable directory UI.
-- [Open the public graph JSON](https://github.com/TRTT-VOYAGE/TheRules/blob/main/registry/public-spider-web-graph.json) — inspect the dated public-only node records and relationship semantics.
-- [Open the six-hub governance and architecture contract](https://github.com/TRTT-VOYAGE/TheRules/blob/main/docs/104-REPOSITORY-SPIDER-WEB-EXECUTION-CONTRACT.md).
-
-The graph's edges are public portfolio/navigation relationships. They are **not** technical dependency proofs, runtime connections, shared databases, deployed services or evidence that repositories have been code-audited. Unclassified repositories remain unclassified until their README/source is inspected. Non-public repository identities and counts are intentionally not shown.
-
-### Readiness and evidence gates
-
-| Gate | Status at this README update | Evidence / next requirement |
-|---|---|---|
-| Public registry privacy | **PASS — current public snapshot** | Public-only records; strict registry-key validation and negative regression test |
-| GUP planner | **PASS — PLAN_ONLY tests** | Local deterministic planning; no remote execution |
-| MT partitioner | **PASS — PLAN_ONLY tests** | Allowlist + verified-evidence input contract |
-| Trigger resolver | **PASS — sparse implementation** | One-million address space; zero materialized records |
-| Exact PR HEAD SHA | **CHECK LIVE PR STATUS** | The latest-head result is shown on the [PR #39 Checks tab](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/pull/39/checks); each new commit requires fresh evidence. |
-| Merge candidate SHA | **CHECK LIVE PR STATUS** | The latest-head result is shown on the [PR #39 Checks tab](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/pull/39/checks); verify exact SHA and ordered parents. |
-| Master Trigger Partitioner CI | **CHECK LIVE PR STATUS** | [PR #39 Checks tab](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/pull/39/checks) — verify the latest head. |
-| Safe SEO Spider CI | **CHECK LIVE PR STATUS** | [PR #39 Checks tab](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/pull/39/checks) — verify the latest head. |
-| Branch protection / required checks | **NOT ENFORCED / NOT VERIFIED** | Owner must inspect repository Settings → Branches / Rulesets; read access to branch protection was denied |
-| Full public fleet source/security audit | **NOT DONE** | Audit each repository independently with exact-SHA evidence |
-| Live GUP dispatch / child PR orchestration | **NOT IMPLEMENTED** | Separate design, threat model, permission review and explicit Owner authorization required |
-| Physical GPU capacity / production load | **NOT TESTED** | No hardware inventory, live GPU benchmark or fleet-scale load test claimed |
-| Production deployment / runtime integration | **NOT VERIFIED** | Product-specific deployment and integration acceptance required |
-
-### Owner approval and merge flow
-
-```mermaid
-flowchart TD
-    A["AI inspects and prepares one scoped change"] --> B["Exact-head tests + diff + privacy review"]
-    B --> C{"All applicable evidence PASS?"}
-    C -- "No" --> D["STOP · fix or mark BLOCKED / NOT TESTED"]
-    C -- "Yes" --> E["Open / update the scoped PR"]
-    E --> F["ABU TAHER reviews the exact PR head"]
-    F --> G{"Explicit approval for this PR?"}
-    G -- "No" --> H["WAITING FOR OWNER · no merge"]
-    G -- "Yes" --> I["Owner performs the merge"]
-    I --> J["Read back merge commit and changed files"]
-```
-
-**Owner rule:** AI may prepare evidence and PRs within the applicable repository rules. AI must never self-approve or merge. Each PR requires the Owner's explicit approval for that specific PR and target repository. For PR #39, ABU TAHER has stated that he alone will perform the merge.
-
-### PR #39 review panel — current evidence snapshot
-
-- **PR:** [#39 — Public Spider Web master blueprint](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/pull/39)
-- **Exact head:** always read the live PR #39 metadata; do not rely on a SHA copied into this README.
-- **State:** OPEN / NOT MERGED at the last verified read-back.
-- **Scope rating:** 100% applies only to the documented GUP + Spider Web BLUEPRINT / PLAN_ONLY deliverable scope—not the whole OS-AI, fleet, GPU hardware, production or live automation.
-- **Current-head CI:** status is commit-specific. Verify all required workflow runs on the live PR head in the [PR #39 Checks tab](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/pull/39/checks).
-- **Owner action:** inspect the latest diff and confirm the current head and checks in GitHub before personally merging. Any new commit invalidates previous exact-head CI evidence until fresh runs pass.
-
-### Read this dashboard with the detailed source documents
-
-1. [GUP + Spider Web master blueprint](docs/GUP-SPIDER-WEB-104-REPOSITORY-MASTER-BLUEPRINT.md)
-2. [Master Trigger partitioner contract](docs/MASTER-TRIGGER-PARTITIONER.md)
-3. [Child PR SHA integrity blueprint](docs/CHILD-PR-SHA-INTEGRITY-FAIL-CLOSED-BLUEPRINT.md)
-4. [Public repository directory data contract](docs/PUBLIC-REPOSITORY-DIRECTORY.md)
-5. [TheRules execution contract](https://github.com/TRTT-VOYAGE/TheRules/blob/main/docs/104-REPOSITORY-SPIDER-WEB-EXECUTION-CONTRACT.md)
-
----
 
 ## Repository identity — TheRules six-field contract
 
