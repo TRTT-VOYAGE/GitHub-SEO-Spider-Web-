@@ -1,5 +1,6 @@
 import unittest
 from control_plane.gup import build_gup_plan
+from control_plane.gup_benchmark import run_benchmark
 
 def pub(name):
     return {"repository": name, "visibility": "PUBLIC", "eligibility": "ALLOWLISTED", "evidence_status": "VERIFIED"}
@@ -53,5 +54,17 @@ class GupControllerTests(unittest.TestCase):
         self.assertEqual(plan["summary"]["public_verified_targets"],89)
         self.assertEqual(plan["summary"]["private_opaque_targets"],15)
         self.assertEqual(plan["summary"]["private_tasks_blocked"],15)
+
+    def test_synthetic_benchmark_is_deterministic_and_explicit_about_limits(self):
+        result = run_benchmark(iterations=5, warmup=1)
+        self.assertEqual(result["portfolio"]["total"], 104)
+        self.assertEqual(result["portfolio"]["public_synthetic"], 89)
+        self.assertEqual(result["portfolio"]["private_opaque_synthetic"], 15)
+        self.assertEqual(result["mode"], "PLAN_ONLY")
+        self.assertFalse(result["github_api_access"])
+        self.assertFalse(result["cross_repository_writes"])
+        self.assertFalse(result["gpu_hardware_measured"])
+        self.assertGreater(result["throughput_plans_per_second"], 0)
+        self.assertLessEqual(result["latency_ms"]["median"], result["latency_ms"]["max"])
 
 if __name__=="__main__": unittest.main()
