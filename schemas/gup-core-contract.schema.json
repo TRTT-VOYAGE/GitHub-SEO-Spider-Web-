@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trttvoyage.com/schemas/gup-core-contract.schema.json",
+  "title": "GUP Core Contract Gate Result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["decision", "contract_version", "accepted_record_ids", "reasons", "evidence_digests"],
+  "properties": {
+    "decision": {"type": "string", "enum": ["PASS", "BLOCK"]},
+    "contract_version": {"type": "string", "const": "1.0.0"},
+    "accepted_record_ids": {"type": "array", "items": {"$ref": "#/$defs/id"}, "uniqueItems": true},
+    "reasons": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "evidence_digests": {"type": "array", "items": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "uniqueItems": true}
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"}
+  },
+  "allOf": [
+    {"if": {"properties": {"decision": {"const": "PASS"}}, "required": ["decision"]}, "then": {"properties": {"accepted_record_ids": {"minItems": 1}, "reasons": {"maxItems": 0}}}},
+    {"if": {"properties": {"decision": {"const": "BLOCK"}}, "required": ["decision"]}, "then": {"properties": {"accepted_record_ids": {"maxItems": 0}, "reasons": {"minItems": 1}, "evidence_digests": {"maxItems": 0}}}}
+  ]
+}
