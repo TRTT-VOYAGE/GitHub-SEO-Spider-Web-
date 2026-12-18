@@ -2,9 +2,7 @@
 
 <div align="center">
 
-<img src="assets/architecture/01-master-architecture.svg" alt="TRTT Voyage Discovery Hub master architecture — original project diagram" width="100%" />
-
-> **Media provenance note:** The pre-existing `SYSTEM MAP.jpeg` is retained in the repository but is not used as the README hero because its authorship/redistribution permission has not yet been verified. See [Licensing and provenance](docs/LICENSING-AND-PROVENANCE.md).
+<a href="SYSTEM%20MAP.jpeg"><img src="SYSTEM%20MAP.jpeg" alt="TRTT VOYAGE — SYSTEM MAP, original artwork by ABU TAHER" width="100%" /></a>
 
 
 **TRTT VOYAGE · DISCOVERY HUB**
