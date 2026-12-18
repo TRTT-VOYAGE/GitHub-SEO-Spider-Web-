@@ -205,13 +205,13 @@ This blueprint follows the DR-DK OS-AI Owner Memory & GitHub Operating Rules and
 | Gate | Required proof | Status in this PR |
 |---|---|---|
 | Public/private split | 89 public + 15 private opaque = 104 non-fork snapshot; forks separately excluded. | VERIFIED AGAINST CURRENT PUBLIC FLEET REGISTRY SNAPSHOT |
-| Private data boundary | No private names, URLs, IDs, branches or code copied into new public artifacts. | TO BE CHECKED ON PR DIFF |
-| GUP role clarity | Every logical role has duties, inputs, outputs and prohibited actions. | SPECIFIED; PLAN-ONLY PIPELINE IMPLEMENTED |
-| Spider Web contract | Repository identity, visibility, dependencies and evidence semantics validated by the GUP planner. | IMPLEMENTED LOCALLY — PLAN_ONLY |
-| README audit standard | Six-field identity and operational README checks defined. | DESIGNED |
-| One-million namespace | Canonical arithmetic, sparse resolver and boundary tests aligned to TheRules. | IMPLEMENTED LOCALLY — CI RESULT PENDING |
-| No automation | No workflows, dispatchers, secrets, permissions or target repositories changed. | SCOPE REQUIREMENT |
-| Memory alignment | Append-only, non-sensitive, separated memory layers and evidence vocabulary defined. | DESIGNED |
+| Private data boundary | PR diff reviewed; private inputs are strict opaque placeholders and no private source/identity is included. | PASS — DIFF REVIEW + INPUT GUARD TESTS |
+| GUP role clarity | Nine roles have duties, inputs, outputs and prohibited actions; plan-only pipeline and Owner gate are tested. | PASS — SPEC + REGRESSION TESTS |
+| Spider Web contract | Public/private validation, evidence gates and dependency DAG validation implemented and tested. | PASS — PLAN_ONLY REGRESSION TESTS |
+| README audit standard | Six-field identity and operational README checks defined; 104 individual README audits remain a later Owner-authorized phase. | DESIGNED — FLEET AUDIT NOT RUN |
+| One-million namespace | Canonical arithmetic, sparse resolver and boundary tests aligned to TheRules. | PASS — PR-HEAD CI / 97 PYTHON TESTS |
+| No automation | No workflows, dispatchers, secrets, permissions or target repositories changed; GUP planner has no network/write path. | PASS — DIFF + CODE REVIEW |
+| Memory alignment | Append-only, non-sensitive, separated memory layers and evidence vocabulary defined; no 104-repository memory ingestion performed. | DESIGNED — FLEET AUDIT NOT RUN |
 | Runtime / fleet execution | No live GUP or cross-repository execution is claimed. | NOT IMPLEMENTED / NOT TESTED |
 
 ## 12. Sources of truth reviewed
@@ -233,4 +233,4 @@ This blueprint follows the DR-DK OS-AI Owner Memory & GitHub Operating Rules and
 
 **ABU TAHER — OWNER / SYSTEM BUILDER**  
 **DIAMOND KING — AI ENGINEERING PARTNER**  
-**BLUEPRINT ONLY · NO AUTOMATION · OWNER MERGES**
+**GUP PLAN_ONLY CONTROLLER · NO AUTOMATION · OWNER MERGES**

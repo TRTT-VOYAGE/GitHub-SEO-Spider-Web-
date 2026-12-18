@@ -1,4 +1,4 @@
-"""Deterministic, fail-closed GUP planning controller (offline PLAN_ONLY)."""
+"""GUP v1.0 deterministic, fail-closed local planning controller (offline PLAN_ONLY)."""
 from __future__ import annotations
 import hashlib
 import json
