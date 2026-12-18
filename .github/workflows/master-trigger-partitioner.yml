@@ -8,6 +8,7 @@ on:
       - "tests/**"
       - "schemas/**"
       - "docs/**"
+      - "README.md"
       - ".github/workflows/master-trigger-partitioner.yml"
   push:
     branches:
