@@ -1,0 +1,102 @@
+name: Child PR SHA Integrity
+
+on:
+  # No path filters: every PR update must receive these identity checks.
+  pull_request:
+  merge_group:
+    types: [checks_requested]
+
+permissions:
+  contents: read
+
+# A newer event for the same PR cancels an older run. Checks remain attached
+# to the immutable commit SHA that triggered each run.
+concurrency:
+  group: child-pr-sha-${{ github.repository }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  exact-head:
+    name: Exact PR HEAD
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout the immutable PR head SHA
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+
+      - name: Prove checked-out HEAD equals event PR head
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          python tools/child_pr_sha_guard.py exact \
+            --expected "$EXPECTED_SHA" \
+            --actual "$(git rev-parse HEAD)"
+
+      - name: Compile Python sources
+        run: python -m compileall -q control_plane spider tools tests
+
+      - name: Run Python tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Run public directory tests
+        run: node --test tests/public-repository-directory.test.cjs
+
+      - name: Reconfirm immutable checkout after tests
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          python tools/child_pr_sha_guard.py exact \
+            --expected "$EXPECTED_SHA" \
+            --actual "$(git rev-parse HEAD)"
+
+  merge-candidate:
+    name: Merge candidate
+    if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout the immutable GitHub merge candidate
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Prove checked-out commit equals event SHA
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+        run: |
+          python tools/child_pr_sha_guard.py exact \
+            --expected "$EXPECTED_SHA" \
+            --actual "$(git rev-parse HEAD)"
+
+      - name: Prove PR merge commit parent order
+        if: github.event_name == 'pull_request'
+        env:
+          EXPECTED_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          EXPECTED_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          python tools/child_pr_sha_guard.py merge-parents \
+            --expected-base "$EXPECTED_BASE_SHA" \
+            --expected-head "$EXPECTED_HEAD_SHA" \
+            --actual-parents "$(git show -s --format=%P HEAD)"
+
+      - name: Compile Python sources
+        run: python -m compileall -q control_plane spider tools tests
+
+      - name: Run Python tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Run public directory tests
+        run: node --test tests/public-repository-directory.test.cjs
+
+      - name: Reconfirm immutable merge-candidate checkout
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+        run: |
+          python tools/child_pr_sha_guard.py exact \
+            --expected "$EXPECTED_SHA" \
+            --actual "$(git rev-parse HEAD)"
