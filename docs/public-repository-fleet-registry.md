@@ -1,31 +1,59 @@
 # Spider Web — Non-Fork Repository Fleet
 
-## Fleet boundary
+## Canonical fleet boundary
 
-Spider Web's operational fleet registry contains only verified public non-fork repositories. Public forks are separated into the dedicated name index proposed in PR #34.
+The operational fleet registry contains only public repositories verified as non-forks in the recorded GitHub search snapshot.
 
-| Classification | Count | Location |
+| Classification | Snapshot count | Location |
 |---|---:|---|
 | Public non-forks | 89 | This Spider Web fleet registry |
 | Private non-forks | 15 | Opaque placeholders only |
-| Public forks | 263 | PR #34 fork-name index; excluded from this fleet |
-| Private forks | 0 | None found in the checked GitHub search |
+| Public forks | 263 | [PR #34 public fork-name index](config/public_fork_repository_index.json) |
+| Private forks | 0 | None found in the recorded private fork query |
 
-**Spider Web fleet scope: 89 public non-forks + 15 opaque private non-forks = 104 non-fork repositories.**
+**Represented non-fork scope: 89 public + 15 opaque private = 104.**
 
-## Fork separation
+## Source query and pagination
 
-All 263 public forks are removed from `config/public_repository_fleet.json` and listed by name in `config/public_fork_repository_index.json` and `docs/public-fork-repository-index.md` in PR #34. This is a registry separation only: no GitHub repository is deleted, archived, transferred, or modified.
+The public fleet source query is:
+
+```text
+user:TRTT-VOYAGE is:public fork:false
+```
+
+The recorded snapshot returned 89 results on one page. This is intentionally different from the broader public-account inventory query, which also returns fork repositories. The separate public fork inventory is maintained in the PR #34 index using:
+
+```text
+user:TRTT-VOYAGE is:public fork:only
+```
+
+These counts are dated search snapshots, not permanent live totals. Refresh GitHub search and inspect all result pages before publishing a newer count. GitHub's fork metadata verifies classification; it does not prove personal authorship, source-code capability, maintenance, deployment, or live operation.
+
+## Onboarding summary reconciliation
+
+The 89 public non-fork nodes currently contain:
+- 9 nodes marked `PILOT_SELECTED`;
+- 80 nodes marked `NOT_STARTED`.
+
+The summary fields are derived from the actual node states and validated by `tools/validate_public_repository_fleet.py`. Pilot selection is not completed onboarding, code verification, or proof of a live agent.
 
 ## Private privacy boundary
 
-Private repositories remain represented only by opaque IDs. No private names, URLs, actual IDs, branches, descriptions, source code or secrets are published here.
+The 15 private non-fork entries remain opaque placeholders only. No private names, URLs, repository IDs, branches, descriptions, source code, or secrets are published. Private code access and target-repository modifications remain false.
 
-## Readiness and safety
+## Safety and evidence limits
 
-This is inventory/classification only. No target repositories were modified; no Child PRs, workflows, secrets, webhooks, agents, settings or deployments were created. Live status remains NOT_TESTED and proposed GUP roles remain NOT_CODE_VERIFIED. GUP pilot members are selected from the 89 public non-fork set.
+- This registry is inventory and classification metadata only.
+- Public forks are excluded from the operational fleet and retained in the dedicated PR #34 name index.
+- No repository is deleted, archived, transferred, renamed, or modified by registry separation.
+- GUP roles remain proposed and `NOT_CODE_VERIFIED`; live status remains `NOT_TESTED`.
+- Registry membership is not proof of an active agent, running service, API connection, deployment, production readiness, or runtime integration.
 
 ## Validation
 
-    python tools/validate_public_repository_fleet.py
-    python -m unittest tests.test_public_repository_fleet -v
+```bash
+python tools/validate_public_repository_fleet.py
+python -m unittest tests.test_public_repository_fleet -v
+```
+
+The validator checks the exact source query, pagination metadata, public non-fork membership, onboarding summary reconciliation, private opacity, PR #34 separation reference, and no-write / no-live-claim boundaries.
