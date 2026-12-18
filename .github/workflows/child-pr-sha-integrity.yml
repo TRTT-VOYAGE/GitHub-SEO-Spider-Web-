@@ -64,6 +64,8 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
+          # Include both parents of GitHub's synthetic PR merge commit.
+          fetch-depth: 2
 
       - name: Prove checked-out commit equals event SHA
         env:
