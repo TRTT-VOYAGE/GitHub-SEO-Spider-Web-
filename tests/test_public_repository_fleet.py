@@ -6,17 +6,21 @@ REGISTRY_PATH = Path(__file__).resolve().parents[1] / "config" / "public_reposit
 class PublicRepositoryFleetTests(unittest.TestCase):
     def setUp(self): self.data = json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))
     def test_complete_public_and_opaque_private_registry_is_valid(self):
-        self.assertEqual(len(self.data["nodes"]), 352); self.assertEqual(len(self.data["private_inventory"]["nodes"]), 15); self.assertEqual(self.data["summary"]["total_forks_verified"], 263); self.assertEqual(self.data["summary"]["total_non_fork_repositories_verified"], 104); self.assertEqual(validate_registry(self.data), [])
+        self.assertEqual(len(self.data["nodes"]), 89); self.assertEqual(len(self.data["private_inventory"]["nodes"]), 15); self.assertEqual(self.data["summary"]["total_forks_verified"], 0); self.assertEqual(self.data["summary"]["total_non_fork_repositories_verified"], 104); self.assertEqual(validate_registry(self.data), [])
     def test_private_visibility_is_rejected_in_named_public_nodes(self):
         self.data["nodes"][0]["visibility"] = "private"; self.assertTrue(validate_registry(self.data))
     def test_duplicate_public_repository_is_rejected(self):
         self.data["nodes"][1]["repository"] = self.data["nodes"][0]["repository"]; self.assertTrue(validate_registry(self.data))
     def test_fork_status_must_be_verified(self):
-        self.data["nodes"][0]["fork_status"] = "NOT_VERIFIED"; self.assertTrue(validate_registry(self.data))
+        self.data["nodes"][0]["fork_status"] = "FORK"; self.assertTrue(validate_registry(self.data))
     def test_fork_and_non_fork_partition_is_exact(self):
-        self.assertEqual(sum(n["fork_status"] == "FORK" for n in self.data["nodes"]), 263)
+        self.assertEqual(sum(n["fork_status"] == "FORK" for n in self.data["nodes"]), 0)
         self.assertEqual(sum(n["fork_status"] == "NOT_FORK" for n in self.data["nodes"]), 89)
         self.assertEqual(self.data["summary"]["private_non_fork_repositories_verified"], 15)
+    def test_forks_are_referenced_in_pr34_not_in_spider_web_fleet(self):
+        self.assertEqual(self.data["excluded_fork_index"]["pull_request"], 34)
+        self.assertEqual(self.data["excluded_fork_index"]["public_forks_moved_to_reference_index"], 263)
+        self.assertFalse(self.data["excluded_fork_index"]["github_repositories_deleted"])
     def test_private_metadata_is_rejected_from_opaque_nodes(self):
         self.data["private_inventory"]["nodes"][0]["repository"] = "TRTT-VOYAGE/secret"; self.assertTrue(validate_registry(self.data))
     def test_private_scope_cannot_be_enabled_for_public_metadata(self):
