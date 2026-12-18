@@ -12,6 +12,22 @@
 
 > **One-line purpose:** A public, evidence-led directory for discovering TRTT Voyage repositories, with a separate opt-in, bounded, read-only crawler for inspecting authorized websites' basic SEO metadata.
 
+
+## Mother / Child PR operating model — Spider Web / GUP
+
+The Discovery Hub is the implementation home for the public Spider Web architecture, GUP planning/control-plane artifacts, repository discovery, schemas, validators and related tests. **TheRules remains the governance and policy source.**
+
+The long-lived [GUP Spider Web Mother Control Plane proposal](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/pull/41) is supported by the [Mother Control Plane Roadmap](docs/GUP-SPIDER-WEB-MOTHER-CONTROL-PLANE-ROADMAP.md).
+
+- **Mother PR:** one integration and review line; remains under ABU TAHER's control and is merged only by the Owner.
+- **Child PR:** one bounded task in this repository, with the Mother branch as its base when contributing to the Mother proposal.
+- **Child merge:** requires Owner review and explicit authorization for that exact Child PR (or a finite, enumerated batch), under [TheRules](https://github.com/TRTT-VOYAGE/TheRules).
+- **Recovery:** regressions are addressed through a corrective Child PR against the current Mother branch; never force-push, rewrite history or delete branches.
+- **Execution boundary:** GUP remains PLAN_ONLY unless a capability is separately implemented, tested, reviewed and explicitly authorized. A discovery link is not proof of a runtime/API/data/deployment dependency.
+
+This operating model does not authorize cross-repository writes, autonomous PR creation, automatic merge, production execution, deployment, release or publication.
+
+
 ## 0. Owner's visual master dashboard — public GitHub / GUP / GPU plan
 
 > **Inventory truth:** The canonical TheRules registry is a dated snapshot of **89 public, non-fork repositories**, observed 2026-12-18. It explicitly excludes non-public repository identities and counts. “104” in the blueprint name is a planning/document identifier, not a verified fleet count or a controller limit. The current GUP code separately enforces a maximum input of **256 public records** (`MAX_PORTFOLIO_TARGETS`); that software limit does not prove that 256 repositories exist or have been audited.
@@ -421,6 +437,7 @@ Do not dispatch these workflows, change their triggers, or modify their target a
 - [Master Trigger Control Plane Foundation](docs/MASTER-TRIGGER-CONTROL-PLANE-FOUNDATION.md)
 - [One-Million Logical Trigger Address Space](docs/ONE-BILLION-LOGICAL-TRIGGER-ADDRESS-SPACE.md)
 - [GUP + Spider Web — Public Repository Master Blueprint](docs/GUP-SPIDER-WEB-104-REPOSITORY-MASTER-BLUEPRINT.md)
+- [GUP Spider Web — Mother Control Plane Roadmap](docs/GUP-SPIDER-WEB-MOTHER-CONTROL-PLANE-ROADMAP.md)
 - [Public Repository Fleet Registry](docs/public-repository-fleet-registry.md)
 - [Public Fork Repository Index](docs/public-fork-repository-index.md)
 - [TRTT GitOps Evidence Ledger Blueprint](docs/TRTT-GITOPS-EVIDENCE-LEDGER-BLUEPRINT.md)
