@@ -19,13 +19,14 @@ The Discovery Hub is the implementation home for the public Spider Web architect
 
 The long-lived [GUP Spider Web Mother Control Plane proposal](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/pull/41) is supported by the [Mother Control Plane Roadmap](docs/GUP-SPIDER-WEB-MOTHER-CONTROL-PLANE-ROADMAP.md).
 
-- **Mother PR:** one integration and review line; remains under ABU TAHER's control and is merged only by the Owner.
-- **Child PR:** one bounded task in this repository, with the Mother branch as its base when contributing to the Mother proposal.
-- **Child merge:** requires Owner review and explicit authorization for that exact Child PR (or a finite, enumerated batch), under [TheRules](https://github.com/TRTT-VOYAGE/TheRules).
+- **Mother PR:** exactly one long-lived integration and review line; only ABU TAHER may merge it. No competing Mother PR for this program.
+- **Child PR:** every later PR in this program is a Child PR linked to the Mother, with one bounded task and the current Mother branch as its base.
+- **Commit budget:** one focused commit per PR is preferred; **three commits is the hard maximum**. Split larger work rather than exceeding the cap. Never amend, force-push or rewrite history to conceal extra commits.
+- **Child merge:** the assistant may merge only after ABU TAHER explicitly authorizes the exact Child PR number and repository. General approval or approval of another PR is not transferable.
 - **Recovery:** regressions are addressed through a corrective Child PR against the current Mother branch; never force-push, rewrite history or delete branches.
 - **Execution boundary:** GUP remains PLAN_ONLY unless a capability is separately implemented, tested, reviewed and explicitly authorized. A discovery link is not proof of a runtime/API/data/deployment dependency.
 
-This operating model does not authorize cross-repository writes, autonomous PR creation, automatic merge, production execution, deployment, release or publication.
+These rules govern this Discovery Hub program and do not override TheRules' current restrictions on other repositories. Cross-repository Child PRs remain BLOCKED until ABU TAHER explicitly changes and merges the applicable governance policy. This operating model does not authorize autonomous PR creation, automatic merge, production execution, deployment, release or publication.
 
 
 ## 0. Owner's visual master dashboard — public GitHub / GUP / GPU plan
