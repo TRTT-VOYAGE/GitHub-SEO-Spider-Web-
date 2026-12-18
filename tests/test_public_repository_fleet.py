@@ -19,9 +19,22 @@ class PublicRepositoryFleetTests(unittest.TestCase):
         self.assertEqual(validate_registry(self.data), [])
 
     def test_public_source_query_explicitly_excludes_forks(self):
-        self.assertEqual(self.data["source"]["query"], "user:TRTT-VOYAGE is:public fork:false")
-        self.assertEqual(self.data["source"]["pages_read"], 1)
-        self.assertEqual(self.data["source"]["result_counts_by_page"], [89])
+        source = self.data["source"]
+        self.assertEqual(source["query"], "user:TRTT-VOYAGE is:public fork:false")
+        self.assertEqual(source["pages_read"], len(source["result_counts_by_page"]))
+        self.assertEqual(sum(source["result_counts_by_page"]), len(self.data["nodes"]))
+
+    def test_source_pagination_mismatch_is_rejected(self):
+        self.data["source"]["pages_read"] += 1
+        self.assertTrue(validate_registry(self.data))
+
+    def test_source_page_total_mismatch_is_rejected(self):
+        self.data["source"]["result_counts_by_page"] = [88]
+        self.assertTrue(validate_registry(self.data))
+
+    def test_source_page_count_outside_github_limit_is_rejected(self):
+        self.data["source"]["result_counts_by_page"] = [101]
+        self.assertTrue(validate_registry(self.data))
 
     def test_onboarding_summary_matches_node_states(self):
         statuses = [node["onboarding_status"] for node in self.data["nodes"]]
