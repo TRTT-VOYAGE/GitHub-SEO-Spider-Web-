@@ -1,0 +1,418 @@
+{
+  "schema_version": "1.0.0",
+  "batch_id": "T26-2026-12-19",
+  "owner_batch_authorized": true,
+  "authorized_by": "ABU TAHER",
+  "authorization_date": "2026-12-19",
+  "repository": "TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB",
+  "target_base": "main",
+  "merge_method": "squash",
+  "required_workflows": [
+    "GUP Spider Web Quality Gates",
+    "Master Trigger Partitioner",
+    "Child PR SHA Integrity"
+  ],
+  "private_repository_data_included": false,
+  "prs": [
+    {
+      "number": 165,
+      "branch": "feat/t25-repository-name-validator-20261219",
+      "head_sha": "7078920b298c882fc46e733ccb7ba9709f753e62"
+    },
+    {
+      "number": 166,
+      "branch": "feat/t25-repository-key-normalizer-20261219",
+      "head_sha": "7ed0bb80df61dbefb6ab2108d8d8969f37311c72"
+    },
+    {
+      "number": 167,
+      "branch": "feat/t25-repository-id-validator-20261219",
+      "head_sha": "9e216bb2a36e19875c3fbf5849e97feabfb4b55c"
+    },
+    {
+      "number": 168,
+      "branch": "feat/t25-owner-name-validator-20261219",
+      "head_sha": "4406f006a4bada0bc228c4db16ba89b13eba9293"
+    },
+    {
+      "number": 169,
+      "branch": "feat/t25-visibility-classifier-20261219",
+      "head_sha": "11fde03509e2a5558fa7e2e61a64ad4dca8b0709"
+    },
+    {
+      "number": 171,
+      "branch": "feat/t25-fork-status-classifier-20261219",
+      "head_sha": "c40e02f6d936616f1cf8f639d7a9be70f3f63469"
+    },
+    {
+      "number": 172,
+      "branch": "feat/t25-archived-status-classifier-20261219",
+      "head_sha": "bb2f04cd8392d54c66a067637d155eef7310dbd7"
+    },
+    {
+      "number": 173,
+      "branch": "feat/t25-default-branch-normalizer-20261219",
+      "head_sha": "c57c7ed12e5eff3f1ef85724d200e22eebbd32df"
+    },
+    {
+      "number": 174,
+      "branch": "feat/t25-language-normalizer-20261219",
+      "head_sha": "8f6e3861e668452ebe25d0b066051b634f8d9a4e"
+    },
+    {
+      "number": 175,
+      "branch": "feat/t25-commit-sha-validator-20261219",
+      "head_sha": "92299ef33d30610fc8329165dd3901cc8705829c"
+    },
+    {
+      "number": 176,
+      "branch": "feat/t25-iso-timestamp-validator-20261219",
+      "head_sha": "23549dd31d219fb72f2af6b377b4a497c31dd248"
+    },
+    {
+      "number": 177,
+      "branch": "feat/t25-pushed-at-age-classifier-20261219",
+      "head_sha": "d643391f2c9c294f46f527b2c111abbf09fbd384"
+    },
+    {
+      "number": 178,
+      "branch": "feat/t25-evidence-id-validator-20261219",
+      "head_sha": "e154e906163285b0811236f1fcf86694e16b4ee9"
+    },
+    {
+      "number": 179,
+      "branch": "feat/t25-evidence-locator-validator-20261219",
+      "head_sha": "8913ff999262a613fdfe707b75c9e332dda772f8"
+    },
+    {
+      "number": 180,
+      "branch": "feat/t25-evidence-status-guard-20261219",
+      "head_sha": "5697a8772a518a063516af38dd0b6eebb4926f65"
+    },
+    {
+      "number": 181,
+      "branch": "feat/t25-evidence-claim-scope-guard-20261219",
+      "head_sha": "59264c5f78c9ed05d32b5f762f7bedd51ce115ab"
+    },
+    {
+      "number": 182,
+      "branch": "feat/t25-evidence-digest-validator-20261219",
+      "head_sha": "cc3467f55b25ad55e67f8abf106f42f2a2a51ead"
+    },
+    {
+      "number": 183,
+      "branch": "feat/t25-evidence-payload-size-guard-20261219",
+      "head_sha": "9b986d4249fb2852e7ee801d507deca78927adba"
+    },
+    {
+      "number": 184,
+      "branch": "feat/t25-evidence-freshness-window-20261219",
+      "head_sha": "9bfda97ee4a44480e4fa0e218752b3ab39a47da6"
+    },
+    {
+      "number": 185,
+      "branch": "feat/t25-evidence-observation-order-20261219",
+      "head_sha": "f7c1d4b14973fbb38583bc654d6612477a7df949"
+    },
+    {
+      "number": 186,
+      "branch": "feat/t25-graph-node-key-validator-20261219",
+      "head_sha": "a055ce3d4846b5fd673e09294655ea23b7b6de52"
+    },
+    {
+      "number": 187,
+      "branch": "feat/t25-graph-node-deduplicator-20261219",
+      "head_sha": "6bcbb54d1d138581f2993e2d3e4df564ec13faac"
+    },
+    {
+      "number": 188,
+      "branch": "feat/t25-graph-edge-key-builder-20261219",
+      "head_sha": "6e9bcbd07f83eec295607bedfd9eac7e18beb32a"
+    },
+    {
+      "number": 189,
+      "branch": "feat/t25-graph-edge-deduplicator-20261219",
+      "head_sha": "5f2600e15e3cbd98efa7d5785c215424e8688536"
+    },
+    {
+      "number": 190,
+      "branch": "feat/t25-graph-self-loop-filter-20261219",
+      "head_sha": "bb724584b5b45de5fa3a54c253c5f4eb07db8a36"
+    },
+    {
+      "number": 191,
+      "branch": "feat/t25-graph-orphan-detector-20261219",
+      "head_sha": "dcceb4c1a42c28848b6a58a32ee4e91d3b7cc594"
+    },
+    {
+      "number": 192,
+      "branch": "feat/t25-graph-root-detector-20261219",
+      "head_sha": "adb7f3340929cadc5d7d61474264cea9a9032b88"
+    },
+    {
+      "number": 193,
+      "branch": "feat/t25-graph-leaf-detector-20261219",
+      "head_sha": "e6eea9217afe12e0296087712e38c387d6f66982"
+    },
+    {
+      "number": 194,
+      "branch": "feat/t25-graph-depth-calculator-20261219",
+      "head_sha": "84941d0e79fcb8db16b1609aa30ce06012fdde6c"
+    },
+    {
+      "number": 195,
+      "branch": "feat/t25-graph-path-finder-20261219",
+      "head_sha": "e90a7b61fea1c7ec6f941bce184244f2e5e4af42"
+    },
+    {
+      "number": 196,
+      "branch": "feat/t25-graph-topological-order-20261219",
+      "head_sha": "c57a1a4d3616b6828e2afe953a981e9ef206716f"
+    },
+    {
+      "number": 197,
+      "branch": "feat/t25-graph-cycle-witness-20261219",
+      "head_sha": "8853d879795d532f5f8fe2de8bc2a08c9b92bd46"
+    },
+    {
+      "number": 198,
+      "branch": "feat/t25-graph-reachability-20261219",
+      "head_sha": "245ff63728e6b24f4e8eb939ab66c121b3edaebc"
+    },
+    {
+      "number": 199,
+      "branch": "feat/t25-graph-reverse-edges-20261219",
+      "head_sha": "bf3d8c7d06b301c74f1f44ba9e410bbbcb761dd3"
+    },
+    {
+      "number": 200,
+      "branch": "feat/t25-graph-subgraph-selector-20261219",
+      "head_sha": "0049bc58e17801febc326408f741dd8b540ec13a"
+    },
+    {
+      "number": 201,
+      "branch": "feat/t25-graph-component-summary-20261219",
+      "head_sha": "8ba8de5d87366ebee7cacfd601996aa68d7cd415"
+    },
+    {
+      "number": 202,
+      "branch": "feat/t25-graph-density-metrics-20261219",
+      "head_sha": "0863d0ad167979200464c66bcb985b2e104126e2"
+    },
+    {
+      "number": 203,
+      "branch": "feat/t25-graph-degree-distribution-20261219",
+      "head_sha": "9352f254fffcaa642aeb37355a65cd6f18bb5da3"
+    },
+    {
+      "number": 204,
+      "branch": "feat/t25-graph-snapshot-sorter-20261219",
+      "head_sha": "0556beef44676bd36977f1e2c356d6ab8ae1ba0b"
+    },
+    {
+      "number": 205,
+      "branch": "feat/t25-graph-snapshot-schema-guard-20261219",
+      "head_sha": "55075a26e730261fe1568d9c35fad62db8924fef"
+    },
+    {
+      "number": 206,
+      "branch": "feat/t25-public-field-allowlist-20261219",
+      "head_sha": "04bdc9c7eddbc385e66e020e1041fcce67bde5ee"
+    },
+    {
+      "number": 207,
+      "branch": "feat/t25-public-export-scrubber-20261219",
+      "head_sha": "3ae7b1d4ec702d8d7ef8d84da6beb0f4d8d61597"
+    },
+    {
+      "number": 208,
+      "branch": "feat/t25-private-count-reconciler-20261219",
+      "head_sha": "2914d0174b9a7aac0e8351a998ef79a140bd4c91"
+    },
+    {
+      "number": 209,
+      "branch": "feat/t25-private-field-tripwire-20261219",
+      "head_sha": "a703fd7792ee2fabd30175feb88a4196f2c7c563"
+    },
+    {
+      "number": 210,
+      "branch": "feat/t25-public-registry-count-guard-20261219",
+      "head_sha": "5254fc58fa25da85f8840cfec3621499b7c58496"
+    },
+    {
+      "number": 211,
+      "branch": "feat/t25-public-manifest-digest-20261219",
+      "head_sha": "233ee25dee181af86264d9cb0cacee7d606fca79"
+    },
+    {
+      "number": 212,
+      "branch": "feat/t25-registry-delta-classifier-20261219",
+      "head_sha": "38bd0e3ba14f5d9d7f73a40ec25f153ef67a81cc"
+    },
+    {
+      "number": 213,
+      "branch": "feat/t25-registry-source-freshness-20261219",
+      "head_sha": "b20fbae10d62e0bf717603afff6d5305b3edd227"
+    },
+    {
+      "number": 214,
+      "branch": "feat/t25-inventory-csv-renderer-20261219",
+      "head_sha": "1a982161116b263fb69f29f25c09b58fb2b5e731"
+    },
+    {
+      "number": 215,
+      "branch": "feat/t25-inventory-json-canonicalizer-20261219",
+      "head_sha": "b5d01083fade414703ec108145e14afc1188cb64"
+    },
+    {
+      "number": 216,
+      "branch": "feat/t25-proof-summary-validator-20261219",
+      "head_sha": "0150374aeb253096d7433604b5747a8c8ec196d7"
+    },
+    {
+      "number": 217,
+      "branch": "feat/t25-proof-percent-formatter-20261219",
+      "head_sha": "e83a2fc9e619618f9d76dafb40baa4dde61a9964"
+    },
+    {
+      "number": 218,
+      "branch": "feat/t25-proof-status-labeler-20261219",
+      "head_sha": "4f05863c6e643d2dd323a4c5c26e69942046e941"
+    },
+    {
+      "number": 219,
+      "branch": "feat/t25-proof-gap-counter-20261219",
+      "head_sha": "d183d06903195d572895b371c96c087550e8b967"
+    },
+    {
+      "number": 220,
+      "branch": "feat/t25-proof-page-section-builder-20261219",
+      "head_sha": "e6f84d16c982bac5abbcf95ec9a8eac5716608d7"
+    },
+    {
+      "number": 221,
+      "branch": "feat/t25-proof-report-metadata-20261219",
+      "head_sha": "6eafdd267175e74889e80f5f16d9cdee155e1632"
+    },
+    {
+      "number": 222,
+      "branch": "feat/t25-checkall-row-validator-20261219",
+      "head_sha": "5799756c7d1fbefe250ab5a76fe3d68fe6bd4acd"
+    },
+    {
+      "number": 223,
+      "branch": "feat/t25-checkall-status-normalizer-20261219",
+      "head_sha": "6798528604d2b6af1e1c7d5f3a2ed843b102917f"
+    },
+    {
+      "number": 224,
+      "branch": "feat/t25-checkall-failure-classifier-20261219",
+      "head_sha": "080fae13b8c1e244e691086db50606d0f5ce94ee"
+    },
+    {
+      "number": 225,
+      "branch": "feat/t25-checkall-skip-reason-20261219",
+      "head_sha": "380ccfad8300f55dc72fe36f513fc936758f651a"
+    },
+    {
+      "number": 226,
+      "branch": "feat/t25-checkall-duration-aggregator-20261219",
+      "head_sha": "0e93cf2327a56919d7a730b299f16da1c1ea85d6"
+    },
+    {
+      "number": 227,
+      "branch": "feat/t25-checkall-result-fingerprint-20261219",
+      "head_sha": "feebddd7b78c472e59e75bbb33615f77d53bcb90"
+    },
+    {
+      "number": 228,
+      "branch": "feat/t25-rate-limit-state-classifier-20261219",
+      "head_sha": "77a83a2dea3183f3e1c7cf7ec9ac3204ea69dd14"
+    },
+    {
+      "number": 229,
+      "branch": "feat/t25-rate-limit-retry-window-20261219",
+      "head_sha": "8104b60660d21d0c78764930b3033d494735c524"
+    },
+    {
+      "number": 230,
+      "branch": "feat/t25-retry-budget-allocator-20261219",
+      "head_sha": "6a367d53ceefab85fb3b120663b2e8485742cc87"
+    },
+    {
+      "number": 231,
+      "branch": "feat/t25-retry-outcome-classifier-20261219",
+      "head_sha": "67ee1a38513f8fba7a74659a0b30c82cfa405284"
+    },
+    {
+      "number": 232,
+      "branch": "feat/t25-api-response-envelope-validator-20261219",
+      "head_sha": "3a24cc385fa932920483ad45477d415fe1d36190"
+    },
+    {
+      "number": 233,
+      "branch": "feat/t25-http-status-classifier-20261219",
+      "head_sha": "e6b1d5ad9bd32d25c4ab7133757c3e6b7fc27f1d"
+    },
+    {
+      "number": 234,
+      "branch": "feat/t25-api-error-taxonomy-20261219",
+      "head_sha": "50be95a6c63b9b3979d5015e281cc0216847f893"
+    },
+    {
+      "number": 235,
+      "branch": "feat/t25-pagination-cursor-validator-20261219",
+      "head_sha": "94ef3d189e3d333b3ce26691a40c1b37a185ea63"
+    },
+    {
+      "number": 236,
+      "branch": "feat/t25-pagination-page-counter-20261219",
+      "head_sha": "a478fb27924133aa326b7f2eb1080cdfb22f2693"
+    },
+    {
+      "number": 237,
+      "branch": "feat/t25-batch-chunker-20261219",
+      "head_sha": "864edc981691713a1d7e233f4791039481e82c82"
+    },
+    {
+      "number": 238,
+      "branch": "feat/t25-bounded-concurrency-planner-20261219",
+      "head_sha": "6290548ecfd2a6ddef9ff7c3bfb19c20c1a607fe"
+    },
+    {
+      "number": 239,
+      "branch": "feat/t25-job-outcome-aggregator-20261219",
+      "head_sha": "847671a478d09bacfd69631dd44a42367e41ab41"
+    },
+    {
+      "number": 240,
+      "branch": "feat/t25-workflow-scope-filter-20261219",
+      "head_sha": "d3e6ce8942979cd95b5aa0b6e96c19e938f8da27"
+    },
+    {
+      "number": 241,
+      "branch": "feat/t25-workflow-head-sha-matcher-20261219",
+      "head_sha": "7a3fc2faaaa3753428cf38978645676711929e92"
+    },
+    {
+      "number": 242,
+      "branch": "feat/t25-pr-state-normalizer-20261219",
+      "head_sha": "72e4a415f4e08bbd842c327503e3456a5c234b8c"
+    },
+    {
+      "number": 243,
+      "branch": "feat/t25-owner-approval-gate-20261219",
+      "head_sha": "8ec3227820ab7dd7ee12b62a8da969422495c778"
+    },
+    {
+      "number": 244,
+      "branch": "feat/t25-deployment-prohibition-guard-20261219",
+      "head_sha": "3c1e75d918679087f7d4a84bb93aa7b3ef4978e5"
+    },
+    {
+      "number": 245,
+      "branch": "feat/t25-final-handoff-manifest-builder-20261219",
+      "head_sha": "69b43a83b7577ee2d28683ce23eb1e87ae396a78"
+    }
+  ]
+}
