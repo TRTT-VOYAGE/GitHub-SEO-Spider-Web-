@@ -5,6 +5,7 @@ on:
 
 permissions:
   contents: read
+  statuses: write
 
 concurrency:
   group: gup-spider-quality-${{ github.repository }}-${{ github.event.pull_request.number }}
@@ -68,3 +69,14 @@ jobs:
         env:
           EXPECTED_SHA: ${{ github.event.pull_request.head.sha }}
         run: python tools/child_pr_sha_guard.py exact --expected "$EXPECTED_SHA" --actual "$(git rev-parse HEAD)"
+
+      - name: Publish successful exact-head quality status
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPOSITORY: ${{ github.repository }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          gh api -X POST "repos/$REPOSITORY/statuses/$HEAD_SHA" \
+            -f state=success \
+            -f context=diamond-king/gup-quality-gates \
+            -f description="Exact PR head compile, unit tests, schemas, public boundary and Bandit PASS"

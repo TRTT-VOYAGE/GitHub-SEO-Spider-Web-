@@ -8,9 +8,8 @@ on:
 
 permissions:
   contents: read
+  statuses: write
 
-# A newer event for the same PR cancels an older run. Checks remain attached
-# to the immutable commit SHA that triggered each run.
 concurrency:
   group: child-pr-sha-${{ github.repository }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
@@ -72,8 +71,11 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
-          # Include both parents of GitHub's synthetic PR merge commit.
           fetch-depth: 2
+
+      - name: Fetch current main for merge-parent proof
+        if: github.event_name == 'pull_request'
+        run: git fetch origin main --depth=1
 
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -91,12 +93,12 @@ jobs:
             --expected "$EXPECTED_SHA" \
             --actual "$(git rev-parse HEAD)"
 
-      - name: Prove PR merge commit parent order
+      - name: Prove merge candidate is current main plus exact PR head
         if: github.event_name == 'pull_request'
         env:
-          EXPECTED_BASE_SHA: ${{ github.event.pull_request.base.sha }}
           EXPECTED_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
+          EXPECTED_BASE_SHA="$(git rev-parse FETCH_HEAD)"
           python tools/child_pr_sha_guard.py merge-parents \
             --expected-base "$EXPECTED_BASE_SHA" \
             --expected-head "$EXPECTED_HEAD_SHA" \
@@ -118,3 +120,15 @@ jobs:
           python tools/child_pr_sha_guard.py exact \
             --expected "$EXPECTED_SHA" \
             --actual "$(git rev-parse HEAD)"
+
+      - name: Publish successful merge-candidate proof status
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPOSITORY: ${{ github.repository }}
+          MERGE_SHA: ${{ github.sha }}
+        run: |
+          gh api -X POST "repos/$REPOSITORY/statuses/$MERGE_SHA" \
+            -f state=success \
+            -f context=diamond-king/child-pr-merge-candidate \
+            -f description="Exact current-main merge candidate, parent order, compile and tests PASS"
