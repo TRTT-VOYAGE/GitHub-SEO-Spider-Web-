@@ -28,13 +28,13 @@
 | [DR-DK-SOVEREIGN-AI-OS](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS) | Factory / OS | HTML | 2026-12-18 21:05:17 | PUBLIC · ACTIVE · API_OK | NOT_TESTED |
 | [Discovery Hub](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB) | Discovery | Python | 2026-12-19 02:24:39 | PUBLIC · ACTIVE · API_OK | NOT_TESTED |
 
-## Dashboard navigation
+## Companion deliverables
 
-- [Inventory](INVENTORY.md)
-- [Graph](GRAPH.md)
-- [KING-NPU test](NPU-TEST.md)
-- [One-command status checker](check-all.sh)
-- [Public pilot manifest](pilot-manifest.json)
+The companion artifacts are maintained in their own independent Child PRs:
+- [Inventory and public manifest — PR #78](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/pull/78)
+- [Evidence-labelled graph — PR #79](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/pull/79)
+- [KING-NPU test — PR #81](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/pull/81)
+- [One-command checker — PR #82](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/pull/82)
 
 ## Status semantics
 
