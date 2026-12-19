@@ -509,3 +509,53 @@ The `Master Trigger Partitioner` GitHub Actions workflow declares `permissions: 
 **HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**
 
 © 2026 TRTT VOYAGE. Third-party materials remain subject to their own licences and terms.
+
+---
+
+## Owner challenge — DK-OPS Contract (T-21 Breakout)
+
+<p align="center">
+  <a href="ABU_TAHER_DKOPS_CONTRACT_T21.png">
+    <img src="ABU_TAHER_DKOPS_CONTRACT_T21.png" alt="DK-OPS Contract signed by Owner ABU TAHER on 19 December 2026" width="100%" />
+  </a>
+</p>
+
+**Owner:** ABU TAHER — ASHES KING  
+**Contract date shown in the source image:** 19 December 2026  
+**Operations identity:** DIAMOND KING OPS
+
+This Owner-supplied contract records the challenge accepted for the T-21 transition. The source image is preserved in this repository; the summary below makes its commitments readable and searchable.
+
+### Phase 1 — T-01 to T-20: Root Phase
+
+- Strengthen the foundation before expanding the work.
+- Keep the Mother PR as the blueprint and governance coordination line.
+- Do not begin the breakout before T-20.
+- Preserve evidence through README documentation, pull requests and reviewed merges.
+
+### Phase 2 — T-21: Breakout Day
+
+The Owner's stated target is to move beyond the Mother PR and open **at least five meaningful Child PRs**.
+
+A Child PR must represent a distinct, bounded, reviewable change with its own acceptance criteria and evidence. The five-PR target is not permission to create empty, duplicate or artificial work. Each PR must follow the applicable repository governance, dependency order and authorization boundary. Where a policy currently blocks a change, that block remains in force until the authorized policy change is completed.
+
+### The one-million-Trigger challenge
+
+The contract records these goals:
+
+- The Owner's challenge: reach the one-million-Trigger target.
+- The practical objective: make the Spider Web architecture operational through verifiable, incremental work.
+- The portfolio objective: bring the 104-repository inventory under one coherent discovery and control view.
+- The architecture objective: develop a GPU-style logical Control Plane coordinated from one place.
+
+These are programme goals, not claims that 104 repositories are deployed, that physical GPUs are available, or that one million work outcomes have already been completed. Progress must be demonstrated by repository evidence.
+
+### Operating rules
+
+- **No README = No Work.**
+- **No PR = No Proof.**
+- **Human Leads. AI Assists. GitHub Proves.**
+- **Truth First. Evidence Always.**
+
+This section records the Owner's challenge and its intended direction. It does not silently grant permission for cross-repository writes, workflow execution, tests, deployments, releases, merges or other production actions. Those remain governed by the applicable authorization and repository policy.
+
