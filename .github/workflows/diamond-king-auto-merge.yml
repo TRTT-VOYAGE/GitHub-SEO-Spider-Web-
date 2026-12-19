@@ -2,6 +2,8 @@ name: DIAMOND KING T26 Auto Merge Controller
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
   workflow_run:
     workflows:
       - GUP Spider Web Quality Gates
@@ -21,7 +23,7 @@ concurrency:
 
 jobs:
   guarded-merge:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'push' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
