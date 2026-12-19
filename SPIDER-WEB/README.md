@@ -3,13 +3,19 @@
 **Owner:** ABU TAHER — ASHES KING  
 **Principle:** Truth First · Evidence Always · Human Leads · AI Assists · GitHub Proves
 
-This folder contains five independent T-21 Child deliverables:
+This folder is the public five-repository pilot workspace. The T-21 deliverables are split into distinct Child PRs so each can be reviewed and merged independently.
 
-1. [Discovery inventory](INVENTORY.md) — five-repository metadata pilot.
-2. [Dependency graph](GRAPH.md) — evidence-labelled directory relationships; no unverified technical dependencies.
-3. [Control plane](CONTROL-PLANE.md) — one-place status dashboard and health semantics.
-4. [KING-NPU test](NPU-TEST.md) — five-repository read-only API reachability and evidence triage.
-5. [One-command checker](check-all.sh) — checks any supplied public or locally held manifest; the committed manifest is public-only and currently contains five pilot repositories.
+## Discovery pilot (this PR)
+
+- [Five-repository inventory](INVENTORY.md)
+- [Public pilot manifest](pilot-manifest.json)
+
+## Companion Child PRs
+
+- [Dependency graph — Child PR #79](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/pull/79)
+- [Control-plane dashboard — Child PR #80](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/pull/80)
+- [KING-NPU probe — Child PR #81](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/pull/81)
+- [One-command status checker — Child PR #82](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/pull/82)
 
 ## Privacy boundary
 
