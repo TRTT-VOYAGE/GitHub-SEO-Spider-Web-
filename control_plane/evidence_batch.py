@@ -5,6 +5,8 @@ winning claim, promotes a status, authenticates sources, or performs I/O.
 """
 from __future__ import annotations
 
+import hashlib
+import json
 from collections import defaultdict
 from datetime import datetime
 from typing import Any, Mapping
@@ -21,7 +23,13 @@ def evaluate_evidence_batch(
     now: datetime | None = None,
     max_age_days: int = 30,
 ) -> dict[str, Any]:
-    """Validate and index a bounded batch of public-lane evidence records."""
+    """Validate, index and fingerprint a bounded public-lane evidence batch.
+
+    The fingerprint covers the complete canonical JSON result before the
+    fingerprint field is added. Reproduce it from the same ordered input,
+    validation time and freshness policy. It is not a signature or proof
+    that the supplied evidence is authentic.
+    """
     if not isinstance(records, list) or not records:
         raise EvidenceRecordError("records must be a non-empty list")
     if len(records) > MAX_EVIDENCE_RECORDS:
@@ -67,7 +75,7 @@ def evaluate_evidence_batch(
 
     evaluations.sort(key=lambda item: (item["repository"].casefold(), item["claim_type"], item["evidence_id"]))
     status = "BLOCKED_INVALID_RECORDS" if invalid else "READY_FOR_OWNER_REVIEW"
-    return {
+    result = {
         "schema_version": "1.0.0",
         "mode": "PLAN_ONLY",
         "status": status,
@@ -93,3 +101,14 @@ def evaluate_evidence_batch(
             "deployment": False,
         },
     }
+    canonical = json.dumps(
+        result, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+    ).encode("utf-8")
+    result["batch_fingerprint"] = {
+        "algorithm": "SHA-256",
+        "digest": hashlib.sha256(canonical).hexdigest(),
+        "scope": "canonical batch result before fingerprint field",
+        "reproducibility": "same ordered input, now and max_age_days",
+        "authenticity_proof": False,
+    }
+    return result
