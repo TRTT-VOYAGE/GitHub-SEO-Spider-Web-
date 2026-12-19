@@ -89,7 +89,7 @@ def prepare_entry(repo, entry):
             or pr.get("head", {}).get("ref") != entry["branch"]):
         raise RuntimeError("PR state, draft, base or branch does not match the batch contract")
 
-    for attempt in range(3):
+    for attempt in range(5):
         main_sha = gh_json(f"repos/{repo}/branches/main")["commit"]["sha"]
         current_head = pr["head"]["sha"]
         original_compare = gh_json(f"repos/{repo}/compare/{entry['head_sha']}...{current_head}")
@@ -114,19 +114,25 @@ def prepare_entry(repo, entry):
         merge_sha = merge_ref["object"]["sha"]
         parents = [parent["sha"] for parent in merge_commit.get("parents", [])]
         if parents != [main_sha, current_head]:
-            if len(parents) != 2 or parents[1] != current_head:
-                raise RuntimeError("GitHub merge ref does not contain the exact PR head")
-            # Base moved after GitHub last calculated refs/pull/N/merge. Reopening
-            # the same PR asks GitHub to recalculate the merge ref; no code or branch
-            # content is changed by this state transition.
+            # GitHub can retain a merge ref from the previous PR head after a
+            # fast-forward update. Reopen the same PR and wait for exact parents.
             gh_command("pr", "close", str(number), "--repo", repo)
             gh_command("pr", "reopen", str(number), "--repo", repo)
             refreshed = False
             for _ in range(10):
                 time.sleep(2)
                 pr = gh_json(f"repos/{repo}/pulls/{number}")
+                if (pr.get("state") != "open"
+                        or pr.get("head", {}).get("ref") != entry["branch"]):
+                    raise RuntimeError("PR identity changed during merge-ref refresh")
                 main_sha = gh_json(f"repos/{repo}/branches/main")["commit"]["sha"]
                 current_head = pr["head"]["sha"]
+                original_compare = gh_json(f"repos/{repo}/compare/{entry['head_sha']}...{current_head}")
+                if not (
+                    original_compare.get("status") in ("ahead", "identical")
+                    and original_compare.get("behind_by") == 0
+                ):
+                    raise RuntimeError("refreshed PR head no longer descends from the pinned head")
                 merge_ref = gh_json(f"repos/{repo}/git/ref/pull/{number}/merge")
                 merge_sha = merge_ref["object"]["sha"]
                 merge_commit = gh_json(f"repos/{repo}/git/commits/{merge_sha}")
@@ -135,7 +141,7 @@ def prepare_entry(repo, entry):
                     refreshed = True
                     break
             if not refreshed:
-                raise RuntimeError("GitHub did not refresh the merge ref to current main")
+                raise RuntimeError("GitHub did not refresh the merge ref to current main and PR head")
 
         base_compare = gh_json(f"repos/{repo}/compare/{main_sha}...{current_head}")
         base_current = (
