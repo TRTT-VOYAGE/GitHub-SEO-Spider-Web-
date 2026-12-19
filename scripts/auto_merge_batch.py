@@ -99,12 +99,43 @@ def prepare_entry(repo, entry):
         ):
             raise RuntimeError("current PR head is not a descendant of the Owner-pinned head")
 
-        merge_ref = gh_json(f"repos/{repo}/git/ref/pull/{number}/merge")
+        merge_ref = None
+        merge_commit = None
+        for _ in range(5):
+            try:
+                merge_ref = gh_json(f"repos/{repo}/git/ref/pull/{number}/merge")
+                merge_commit = gh_json(f"repos/{repo}/git/commits/{merge_ref['object']['sha']}")
+                break
+            except subprocess.CalledProcessError:
+                time.sleep(2)
+        if merge_ref is None or merge_commit is None:
+            raise RuntimeError("GitHub current merge candidate is not available")
+
         merge_sha = merge_ref["object"]["sha"]
-        merge_commit = gh_json(f"repos/{repo}/git/commits/{merge_sha}")
         parents = [parent["sha"] for parent in merge_commit.get("parents", [])]
         if parents != [main_sha, current_head]:
-            raise RuntimeError("GitHub merge ref is not current main plus exact PR head")
+            if len(parents) != 2 or parents[1] != current_head:
+                raise RuntimeError("GitHub merge ref does not contain the exact PR head")
+            # Base moved after GitHub last calculated refs/pull/N/merge. Reopening
+            # the same PR asks GitHub to recalculate the merge ref; no code or branch
+            # content is changed by this state transition.
+            gh_command("pr", "close", str(number), "--repo", repo)
+            gh_command("pr", "reopen", str(number), "--repo", repo)
+            refreshed = False
+            for _ in range(10):
+                time.sleep(2)
+                pr = gh_json(f"repos/{repo}/pulls/{number}")
+                main_sha = gh_json(f"repos/{repo}/branches/main")["commit"]["sha"]
+                current_head = pr["head"]["sha"]
+                merge_ref = gh_json(f"repos/{repo}/git/ref/pull/{number}/merge")
+                merge_sha = merge_ref["object"]["sha"]
+                merge_commit = gh_json(f"repos/{repo}/git/commits/{merge_sha}")
+                parents = [parent["sha"] for parent in merge_commit.get("parents", [])]
+                if parents == [main_sha, current_head]:
+                    refreshed = True
+                    break
+            if not refreshed:
+                raise RuntimeError("GitHub did not refresh the merge ref to current main")
 
         base_compare = gh_json(f"repos/{repo}/compare/{main_sha}...{current_head}")
         base_current = (
