@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/blob/main/schemas/repository-graph.schema.json",
+  "title": "Public Repository Graph Snapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "mode", "status", "public_lane_only", "nodes", "edges", "summary", "policy", "graph_fingerprint"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "mode": { "const": "PLAN_ONLY" },
+    "status": { "const": "GRAPH_BUILT_FOR_REVIEW" },
+    "public_lane_only": { "const": true },
+    "nodes": {
+      "type": "array", "maxItems": 1000,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["repository", "visibility", "claims", "claimed_statuses"],
+        "properties": {
+          "repository": { "type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$" },
+          "visibility": { "const": "PUBLIC" },
+          "claims": { "type": "array", "items": { "type": "object" } },
+          "claimed_statuses": {
+            "type": "array", "uniqueItems": true,
+            "items": { "enum": ["DISCOVERED", "ASSERTED", "INDEPENDENTLY_VERIFIED", "ELIGIBLE", "ONBOARDED", "LIVE_VERIFIED"] }
+          }
+        }
+      }
+    },
+    "edges": {
+      "type": "array", "maxItems": 1000,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["edge_id", "source", "target", "relationship_type", "evidence_ref", "claim_status", "verification_status", "source_authenticated"],
+        "properties": {
+          "edge_id": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "source": { "type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$" },
+          "target": { "type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$" },
+          "relationship_type": { "enum": ["DOCUMENTED_REFERENCE", "SOURCE_DEPENDENCY_ASSERTION", "RUNTIME_DEPENDENCY_ASSERTION", "API_DEPENDENCY_ASSERTION", "DATA_DEPENDENCY_ASSERTION", "DEPLOYMENT_DEPENDENCY_ASSERTION"] },
+          "evidence_ref": { "type": "string", "pattern": "^source:.+" },
+          "claim_status": { "const": "ASSERTED" },
+          "verification_status": { "const": "NOT_TESTED" },
+          "source_authenticated": { "const": false }
+        }
+      }
+    },
+    "summary": {
+      "type": "object", "additionalProperties": false,
+      "required": ["repositories", "evidence_claims", "relationship_assertions", "verified_dependencies"],
+      "properties": {
+        "repositories": { "type": "integer", "minimum": 1, "maximum": 1000 },
+        "evidence_claims": { "type": "integer", "minimum": 1 },
+        "relationship_assertions": { "type": "integer", "minimum": 0 },
+        "verified_dependencies": { "const": 0 }
+      }
+    },
+    "policy": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status_promotion", "source_authentication", "dependency_resolution", "network_access", "github_api_access", "repository_writes", "workflow_dispatch", "deployment"],
+      "properties": {
+        "status_promotion": { "const": false }, "source_authentication": { "const": false },
+        "dependency_resolution": { "const": false }, "network_access": { "const": false },
+        "github_api_access": { "const": false }, "repository_writes": { "const": false },
+        "workflow_dispatch": { "const": false }, "deployment": { "const": false }
+      }
+    },
+    "graph_fingerprint": {
+      "type": "object", "additionalProperties": false,
+      "required": ["algorithm", "digest", "authenticity_proof"],
+      "properties": {
+        "algorithm": { "const": "SHA-256" },
+        "digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "authenticity_proof": { "const": false }
+      }
+    }
+  }
+}
