@@ -6,7 +6,7 @@ This controller executes only the finite, Owner-authorized T-26 batch in `contro
 
 ## Sequential queue
 
-The controller processes only the first still-open PR in the ordered manifest. It verifies the PR number, branch and base, and proves that the current head descends from the exact Owner-pinned head. If `main` has advanced, it uses GitHub's non-force `update-branch` operation to merge current `main` into that PR branch; the pinned original head must remain an ancestor. No rebase, force-push or branch deletion is performed.
+The controller processes only the first still-open PR in the ordered manifest. It verifies the PR number, branch and base, and proves that the current head descends from the exact Owner-pinned head. If `main` has advanced, it uses GitHub's non-force `update-branch` operation to merge current `main` into that PR branch, even when GitHub has not yet marked the stale branch mergeable. It proceeds only after the refreshed branch is current and GitHub reports it mergeable; the pinned original head must remain an ancestor. Conflicts or an unsuccessful update are held. No rebase, force-push or branch deletion is performed.
 
 It then verifies the current GitHub merge-ref parents exactly `[current main SHA, refreshed PR head SHA]`. Missing proof statuses trigger the three allowlisted workflows through `workflow_dispatch` with the exact PR number and refreshed head SHA:
 
@@ -14,7 +14,7 @@ It then verifies the current GitHub merge-ref parents exactly `[current main SHA
 - `diamond-king/master-trigger-merge-candidate` on the current merge candidate.
 - `diamond-king/child-pr-merge-candidate` on the current merge candidate.
 
-Each workflow publishes its status only after its checks pass. Pending statuses prevent duplicate dispatch. Failure is held for repair; it is never bypassed. When all three are PASS, the controller calls `gh pr merge --squash --match-head-commit`, verifies the merged state, then updates and queues the next PR against the new `main`.
+Each workflow publishes its status only after its checks pass, then explicitly wakes the controller with a `workflow_dispatch` event. This avoids GitHub's token-based suppression of follow-on `workflow_run` events. Pending statuses prevent duplicate dispatch. Failure is held for repair; it is never bypassed. When all three are PASS, the controller calls `gh pr merge --squash --match-head-commit`, verifies the merged state, then updates and queues the next PR against the new `main`.
 
 ## Security boundary
 
