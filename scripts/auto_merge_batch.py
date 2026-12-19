@@ -261,7 +261,7 @@ def main():
         if completed.get("name") not in REQUIRED_WORKFLOWS or completed.get("conclusion") != "success":
             print("SKIP: event is not a successful authorized workflow.")
             return 0
-    elif event_name not in ("workflow_dispatch", "push"):
+    elif event_name not in ("workflow_dispatch", "push", "pull_request"):
         print("SKIP: unsupported controller event.")
         return 0
 
