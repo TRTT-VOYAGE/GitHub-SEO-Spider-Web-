@@ -6,7 +6,7 @@ This controller executes only the finite, Owner-authorized T-26 batch in `contro
 
 ## Sequential queue
 
-The controller processes only the first still-open PR in the ordered manifest. It verifies the PR number, branch and base, and proves that the current head descends from the exact Owner-pinned head. If `main` has advanced, it uses GitHub's non-force `update-branch` operation to merge current `main` into that PR branch; the pinned original head must remain an ancestor. No rebase, force-push or branch deletion is performed.
+The controller processes only the first still-open PR in the ordered manifest. It verifies the PR number, branch and base, and proves that the current head descends from the exact Owner-pinned head. If `main` has advanced, it uses GitHub's non-force `update-branch` operation to merge current `main` into that PR branch, even when GitHub has not yet marked the stale branch mergeable. It proceeds only after the refreshed branch is current and GitHub reports it mergeable; the pinned original head must remain an ancestor. Conflicts or an unsuccessful update are held. No rebase, force-push or branch deletion is performed.
 
 It then verifies the current GitHub merge-ref parents exactly `[current main SHA, refreshed PR head SHA]`. Missing proof statuses trigger the three allowlisted workflows through `workflow_dispatch` with the exact PR number and refreshed head SHA:
 
