@@ -43,9 +43,10 @@ The generated `GITHUB_CONTENT_READBACK` locator points to the corresponding node
 
 ## Verification status
 
-- Branch and file read-back: pending PR creation and read-back.
+- Branch comparison: PASS — 3 commits ahead, 0 behind at initial PR creation; the PR head is recorded in PR #70.
+- Read-back: PASS for all 3 files at initial PR creation.
 - Local tests: NOT RUN in authoring environment.
-- CI / Actions: not yet checked for the final PR head.
+- CI / Actions: no workflow runs found for the initial PR head at latest readback; recheck after any head update.
 - Live repository discovery, private-lane integration, and runtime: NOT IMPLEMENTED / NOT TESTED.
 
 **Owner action:** Review the PR and merge only if accepted. No merge, release or deployment is performed by the assistant.
