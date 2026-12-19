@@ -66,6 +66,23 @@ This inauguration records the operating principles for coordinating NUP, GitOps 
 
 ---
 
+## DIAMOND KING OPS — NO GHURANO RULE
+
+**Owner: ABU TAHER — ASHES KING**
+
+The Owner's execution contract for this programme is:
+
+1. **NO PREP AFTER T-22:** preparation ended at T-22. T-23, T-24 and T-25 are Spider Web BUILD stages. Do not relabel build work as preparation or insert another preparation phase.
+2. **NO RESTART, NO RESET:** continue from T-23. Do not restart at T-0, reset completed work, or present an existing PR or merged change as new work.
+3. **NO EXTRA TRIGGER FOR THE SAME WORK:** one Trigger maps to one distinct Child PR. A Child PR must contain one bounded, non-duplicate implementation outcome and its evidence. Never split, rename or repeat the same outcome to inflate progress.
+4. **PR #65 DECISION:** PR #65 was CLOSED, not merged, by the Owner's explicit decision. It is not a build dependency or an active Mother PR.
+5. **ONE COMMAND = ONE ACTION:** execute the requested bounded action, then return its exact GitHub PR or evidence link. Do not replace an action with a plan or progress narrative.
+6. **OWNER AUTHORITY:** ABU TAHER leads and reviews/merges. DIAMOND KING assists and prepares PRs; it does not self-approve or merge.
+
+**Build sequence:** T-23 = Spider Web build; T-24 = end-to-end integration build; T-25 = readiness handoff. These are implementation stages, not permission to claim live operation without evidence.
+
+**HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**
+
 ## Mother / Child PR operating model — Spider Web / GUP
 
 The Discovery Hub is the implementation home for the public Spider Web architecture, GUP planning/control-plane artifacts, repository discovery, schemas, validators and related tests. **TheRules remains the governance and policy source.**
