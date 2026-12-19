@@ -1,5 +1,5 @@
 import unittest
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 
 from jsonschema import Draft202012Validator
 
@@ -87,6 +87,29 @@ class RepositoryEvidenceTests(unittest.TestCase):
         stale["verification"]["verified_at"] = "2026-11-01T10:05:00Z"
         result = evaluate_evidence_batch([stale], now=NOW)
         self.assertEqual(result["claims"][0]["disposition"], "STALE_EVIDENCE_PRESENT")
+
+    def test_batch_fingerprint_is_reproducible_for_same_inputs(self):
+        first = evaluate_evidence_batch([record()], now=NOW)
+        second = evaluate_evidence_batch([record()], now=NOW)
+        self.assertEqual(first["batch_fingerprint"], second["batch_fingerprint"])
+        self.assertEqual(len(first["batch_fingerprint"]["digest"]), 64)
+        self.assertFalse(first["batch_fingerprint"]["authenticity_proof"])
+
+    def test_batch_fingerprint_changes_when_assessed_evidence_changes(self):
+        original = evaluate_evidence_batch([record()], now=NOW)
+        changed_record = record()
+        changed_record["source"]["observed_at"] = "2026-12-19T09:00:00Z"
+        changed = evaluate_evidence_batch([changed_record], now=NOW)
+        self.assertNotEqual(
+            original["batch_fingerprint"]["digest"],
+            changed["batch_fingerprint"]["digest"],
+        )
+
+    def test_batch_fingerprint_does_not_change_claim_decision(self):
+        result = evaluate_evidence_batch([record()], now=NOW)
+        self.assertEqual(result["status"], "READY_FOR_OWNER_REVIEW")
+        self.assertEqual(result["records"][0]["decision"], "ACCEPTED_FOR_REVIEW")
+        self.assertFalse(result["policy"]["status_promotion"])
 
     def test_fresh_record_is_accepted_for_review_without_promotion(self):
         result = validate_evidence_record(record(), now=NOW)
