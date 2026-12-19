@@ -79,7 +79,7 @@ Suggested README section (populate only from verified metadata and actual contri
 ```markdown
 ## Upstream & Contribution Credits
 
-- **Original project:** [VERIFIED_UPSTREAM_OWNER/REPOSITORY](VERIFIED_UPSTREAM_URL)
+- **Original project:** VERIFIED_UPSTREAM_OWNER/REPOSITORY — VERIFIED_UPSTREAM_URL
 - **Original author / maintainer:** VERIFIED_UPSTREAM_OWNER
 - **Original license:** VERIFIED_SPDX_OR_LICENSE_NAME — see the preserved upstream LICENSE.
 - **Fork steward:** ABU TAHER — TRTT-VOYAGE
