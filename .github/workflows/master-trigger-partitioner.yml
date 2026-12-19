@@ -1,8 +1,16 @@
 name: Master Trigger Partitioner
 
 on:
-  # Pre-existing manual entry point: runs only the read-only validation job below.
   workflow_dispatch:
+    inputs:
+      pr_number:
+        description: Exact batch PR number
+        required: true
+        type: number
+      expected_head_sha:
+        description: Pinned PR head SHA
+        required: true
+        type: string
   pull_request:
     paths:
       - "control_plane/**"
@@ -24,16 +32,22 @@ on:
 
 permissions:
   contents: read
+  statuses: write
 
 jobs:
   partitioner-tests:
     name: Partition planner unit tests
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout current PR merge candidate or default event commit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && format('refs/pull/{0}/merge', inputs.pr_number) || github.sha }}
+          fetch-depth: 0
           persist-credentials: false
+      - name: Capture checked-out merge candidate
+        id: merge
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
@@ -51,3 +65,14 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Benchmark synthetic GUP planner
         run: python -m control_plane.gup_benchmark --iterations 1000 --warmup 50
+      - name: Publish successful merge-candidate proof status
+        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPOSITORY: ${{ github.repository }}
+          MERGE_SHA: ${{ steps.merge.outputs.sha }}
+        run: |
+          gh api -X POST "repos/$REPOSITORY/statuses/$MERGE_SHA" \
+            -f state=success \
+            -f context=diamond-king/master-trigger-merge-candidate \
+            -f description="Master Trigger planner compile, unit tests and benchmark PASS"
