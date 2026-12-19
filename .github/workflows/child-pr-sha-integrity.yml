@@ -16,6 +16,7 @@ on:
         type: string
 
 permissions:
+  actions: write
   contents: read
   statuses: write
 
@@ -55,7 +56,8 @@ jobs:
 
   merge-candidate:
     name: Merge candidate
-    if: github.event_name == 'pull_request' || github.event_name == 'merge_group' || github.event_name == 'workflow_dispatch'
+    needs: exact-head
+    if: always() && (github.event_name == 'merge_group' || needs.exact-head.result == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -104,3 +106,10 @@ jobs:
             -f state=success \
             -f context=diamond-king/child-pr-merge-candidate \
             -f description="Exact current-main merge candidate, parent order, compile and tests PASS"
+
+      - name: Wake T-26 auto-merge controller
+        if: always() && (github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPOSITORY: ${{ github.repository }}
+        run: gh workflow run diamond-king-auto-merge.yml --repo "$REPOSITORY" --ref main || echo "Controller dispatch is a bootstrap step; default-branch workflow may not yet be updated."
