@@ -1,6 +1,6 @@
 import unittest
 from control_plane.auto_merge_gate import (
-    REQUIRED_WORKFLOWS, STATUS_CONTEXTS, evaluate_candidate, validate_manifest,
+    REQUIRED_WORKFLOWS, STATUS_CONTEXTS, evaluate_candidate, latest_status, validate_manifest,
 )
 
 SHA = "a" * 40
@@ -9,17 +9,8 @@ MERGE = "c" * 40
 ENTRY = {"number": 165, "branch": "feat/t25-example", "head_sha": SHA}
 
 
-def passing_runs():
-    return [
-        {"name": name, "head_sha": SHA, "event": "pull_request",
-         "status": "completed", "conclusion": "success",
-         "created_at": "2026-12-19T04:00:00Z", "run_number": 10, "run_attempt": 1}
-        for name in REQUIRED_WORKFLOWS
-    ]
-
-
 def statuses(contexts, state="success"):
-    return [{"context": context, "state": state, "created_at": "2026-12-19T04:01:00Z"} for context in contexts]
+    return [{"context": context, "state": state, "created_at": "2026-12-19T04:20:00Z"} for context in contexts]
 
 
 def sample_pr():
@@ -30,55 +21,52 @@ def sample_pr():
     }
 
 
-def candidate(runs=None, head_statuses=None, merge_statuses=None, parents=None, pr=None):
+def evaluate(pr=None, head_statuses=None, merge_statuses=None, parents=None):
     return evaluate_candidate(
-        pr or sample_pr(), runs if runs is not None else passing_runs(), ENTRY, BASE,
-        MERGE, parents if parents is not None else [BASE, SHA],
+        pr or sample_pr(), ENTRY, BASE, MERGE,
+        parents if parents is not None else [BASE, SHA],
         head_statuses if head_statuses is not None else statuses([STATUS_CONTEXTS["head"]]),
         merge_statuses if merge_statuses is not None else statuses([
-            STATUS_CONTEXTS["merge_master"], STATUS_CONTEXTS["merge_child"]
+            STATUS_CONTEXTS["master"], STATUS_CONTEXTS["child"]
         ]),
     )
 
 
 class AutoMergeGateTests(unittest.TestCase):
-    def test_exact_head_current_merge_ref_and_all_proofs_pass(self):
-        result = candidate()
+    def test_exact_head_current_merge_ref_and_all_statuses_pass(self):
+        result = evaluate()
         self.assertTrue(result["eligible"], result["reasons"])
 
-    def test_missing_workflow_blocks(self):
-        self.assertFalse(candidate(runs=passing_runs()[:-1])["eligible"])
+    def test_missing_status_blocks(self):
+        self.assertFalse(evaluate(head_statuses=[] )["eligible"])
 
-    def test_failed_workflow_blocks(self):
-        runs = passing_runs()
-        runs[0]["conclusion"] = "failure"
-        self.assertFalse(candidate(runs=runs)["eligible"])
+    def test_failed_status_blocks(self):
+        rows = statuses([STATUS_CONTEXTS["master"], STATUS_CONTEXTS["child"]])
+        rows[0]["state"] = "failure"
+        self.assertFalse(evaluate(merge_statuses=rows)["eligible"])
 
     def test_stale_merge_parent_blocks(self):
-        self.assertFalse(candidate(parents=["d" * 40, SHA])["eligible"])
-
-    def test_missing_head_status_blocks(self):
-        self.assertFalse(candidate(head_statuses=[])["eligible"])
-
-    def test_failed_merge_status_blocks(self):
-        rows = statuses([STATUS_CONTEXTS["merge_master"], STATUS_CONTEXTS["merge_child"]])
-        rows[0]["state"] = "failure"
-        self.assertFalse(candidate(merge_statuses=rows)["eligible"])
+        self.assertFalse(evaluate(parents=["d" * 40, SHA])["eligible"])
 
     def test_wrong_head_sha_blocks(self):
         pr = sample_pr()
         pr["head"]["sha"] = "d" * 40
-        self.assertFalse(candidate(pr=pr)["eligible"])
+        self.assertFalse(evaluate(pr=pr)["eligible"])
 
     def test_non_mergeable_pr_blocks(self):
         pr = sample_pr()
         pr["mergeable"] = False
-        self.assertFalse(candidate(pr=pr)["eligible"])
+        self.assertFalse(evaluate(pr=pr)["eligible"])
 
     def test_draft_pr_blocks(self):
         pr = sample_pr()
         pr["draft"] = True
-        self.assertFalse(candidate(pr=pr)["eligible"])
+        self.assertFalse(evaluate(pr=pr)["eligible"])
+
+    def test_latest_status_wins(self):
+        rows = statuses([STATUS_CONTEXTS["head"]], "success")
+        rows.append({"context": STATUS_CONTEXTS["head"], "state": "failure", "created_at": "2026-12-19T04:21:00Z"})
+        self.assertEqual(latest_status(rows, STATUS_CONTEXTS["head"]), "failure")
 
     def test_manifest_requires_exact_eighty_unique_entries(self):
         manifest = {
