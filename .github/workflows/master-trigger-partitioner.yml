@@ -31,6 +31,7 @@ on:
       - ".github/workflows/master-trigger-partitioner.yml"
 
 permissions:
+  actions: write
   contents: read
   statuses: write
 
@@ -76,3 +77,10 @@ jobs:
             -f state=success \
             -f context=diamond-king/master-trigger-merge-candidate \
             -f description="Master Trigger planner compile, unit tests and benchmark PASS"
+
+      - name: Wake T-26 auto-merge controller
+        if: always() && (github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPOSITORY: ${{ github.repository }}
+        run: gh workflow run diamond-king-auto-merge.yml --repo "$REPOSITORY" --ref main
