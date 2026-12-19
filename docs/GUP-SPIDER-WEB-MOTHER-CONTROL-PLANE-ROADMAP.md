@@ -2,14 +2,14 @@
 
 **Repository:** `TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB`  
 **Owner:** ABU TAHER  
-**Status:** ACTIVE MOTHER #56 OPEN — Owner review required  
+**Status:** HISTORICAL MOTHER #56 MERGED — post-merge Child continuation  
 **Execution mode:** PLAN_ONLY until each Child PR capability is implemented, tested, reviewed and explicitly authorized.
 
 > **HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**
 
 ## 1. Purpose
 
-This document records the current Mother/Child lineage for the Discovery Hub Spider Web / GUP foundation. Historical Mother PR #41 and its C-01…C-08 sequence were merged into `main`. Per the Owner's explicit direction, existing PR #56 is the active Mother for the current DIAMOND KING OPS / Discovery Hub initiative. PR #56 is open, and no replacement or competing Mother PR is to be opened. Every related Child PR must link to #56 and target its exact branch, `docs/diamond-king-ops-inauguration-20261219`. The Owner alone decides when the Mother is ready to merge.
+This document records the post-merge Mother/Child lineage for the Discovery Hub Spider Web / GUP foundation. Historical Mother PR #41 and its C-01…C-08 sequence were merged into `main`. Per the Owner's direction, PR #56 was designated Mother for the DIAMOND KING OPS / Discovery Hub initiative and has now merged into `main` at `492cb824e9531156c0601017a07cd4af7dba98a7`. PR #56 remains the historical parent/coordination anchor; it is no longer an open integration branch. New Child PRs for this initiative must link to #56 and target current `main`, recording the exact base SHA. No replacement Mother PR is to be opened unless the Owner explicitly changes that direction.
 
 This is the operating roadmap for the Discovery Hub implementation. TheRules remains the governance source; this repository owns the Spider Web discovery architecture, GUP planning/control-plane artifacts, schemas, validators and related implementation.
 
@@ -45,20 +45,19 @@ These are existing repository assets, not proof of a deployed autonomous service
 
 ## 4. Mother / Child PR topology
 
-1. PR #41 is the historical Mother for the earlier C-01…C-08 lineage and is merged into `main`; it is not the active Mother.
-2. Existing PR #56 is the active Mother by Owner direction. It remains open until ABU TAHER personally chooses to merge it. Do not open a replacement or competing Mother PR.
-3. Every new Child PR for this initiative must explicitly link to #56 and use base branch `docs/diamond-king-ops-inauguration-20261219`—not `main` or the former #41 branch.
-4. Each Child PR has one bounded outcome, one repository and one feature branch. Its body records parent #56, exact scope, changed files, dependencies, acceptance criteria, risks, evidence and recovery notes.
-5. A Child PR merge into the #56 branch is integration only; it is not production release, deployment or authorization to write to another repository.
-6. Use as many meaningful commits as the bounded task requires. There is no arbitrary three-commit ceiling. Never amend, force-push or rewrite history to conceal changes.
-7. ABU TAHER personally reviews and merges every Child PR and the Mother PR. The assistant never approves or merges. Approval of one PR does not authorize another scope.
-8. If a Child branch is based on the wrong or diverged history, do not silently retarget it. Rebuild a fresh branch from the exact Mother base and port only the relevant, reviewed changes.
-9. After a Child PR is merged into the Mother branch, re-read the resulting commit and inspect the exact diff and metadata. Tests/workflows remain subject to explicit governance authorization; do not treat automatic workflow success as authorization for future runs.
-10. The Owner alone decides when the integrated Mother proposal is ready for `main`.
+1. PR #41 is the historical Mother for the earlier GUP C-01…C-08 lineage and is merged into `main`.
+2. PR #56 was designated Mother for the DIAMOND KING OPS / Discovery Hub foundation and is now merged into `main` at `492cb824e9531156c0601017a07cd4af7dba98a7`.
+3. Both Mother PRs are historical anchors; neither is an open integration branch. Per Owner direction, do not open a replacement or competing Mother PR.
+4. Every new Child PR in the #56 initiative must explicitly link to #56 and target the current `main` branch. Record the actual base SHA used when the branch is created.
+5. Each Child PR has one bounded outcome, one repository and one feature branch. Its body records parent #56, exact scope, changed files, dependencies, acceptance criteria, risks, evidence and recovery notes.
+6. A Child PR merge into `main` is integration into the default branch; it is not, by itself, production deployment, release or authorization to write to another repository.
+7. Use as many meaningful commits as the bounded task requires. There is no arbitrary three-commit ceiling. Never amend, force-push or rewrite history to conceal changes.
+8. ABU TAHER personally reviews and merges every Child PR. The assistant never approves or merges. Approval of one PR does not authorize another scope.
+9. If a Child branch is based on the wrong or diverged history, do not silently retarget it. Rebuild a fresh branch from current `main` and port only the relevant, reviewed changes.
+10. PR creation can automatically trigger the repository's configured Actions. Before opening a PR, obtain explicit Owner authorization for the exact automatic checks that will run. Do not dispatch, disable or modify workflows under this roadmap correction.
+11. Tests, benchmarks, CI/workflows, crawler/network requests and runtime actions remain blocked unless separately authorized. Automatic workflow success on an earlier PR is evidence for that exact SHA only; it is not standing authorization for future runs.
 
 **Scope of delegation:** These rules govern this Discovery Hub program. They do not override TheRules' current repository-level restrictions or grant write/merge authority in other repositories. A Child PR outside this repository remains `BLOCKED / OWNER DECISION REQUIRED` until TheRules is explicitly updated and the Owner merges that policy change.
-
-A Child PR merge into the Mother branch is an integration step, not a production release, deployment or authorization to write to another repository.
 
 ## 5. Incremental Child PR roadmap
 
@@ -111,19 +110,19 @@ The current controller and tests must continue to be described according to thei
 
 ## 8. Recovery model
 
-If a Child PR fails before merge, keep the Mother branch unchanged and inspect the exact failure. If a Child PR is misbased or diverged, prepare a fresh branch from `docs/diamond-king-ops-inauguration-20261219` and port only the bounded, relevant changes; do not silently retarget or overwrite history. If a merged Child PR introduces a regression, preserve commit history and prepare a corrective Child PR against the active Mother branch. Record the affected PR, bad commit, observed failure and correction. Retest only when a later authorization permits it. Do not silently close PRs, rewrite history or delete branches.
+If a Child PR fails before merge, keep `main` unchanged and inspect the exact failure. If a Child PR is misbased or diverged, prepare a fresh branch from current `main` and port only the bounded, relevant changes; do not silently retarget or overwrite history. If a merged Child PR introduces a regression, preserve commit history and prepare a corrective Child PR against current `main`, linked to historical Mother #56 (and to #41 only where the earlier C-01…C-08 lineage is directly relevant). Record the affected PR, bad commit, observed failure and correction. Retest only when a later authorization permits it. Do not silently close PRs, rewrite history or delete branches.
 
-## 9. Mother #56 review boundary and readiness
+## 9. Mother #56 historical review boundary
 
-PR #56 is the active Mother by Owner direction. Its existing declared scope remains the DIAMOND KING OPS inauguration and trigger-execution architecture documentation. This roadmap records the Child lineage and does not silently expand PR #56's file scope.
+PR #56 was the designated Mother by Owner direction and is now merged into `main` at `492cb824e9531156c0601017a07cd4af7dba98a7`. Its merged scope remains the DIAMOND KING OPS inauguration and trigger-execution architecture documentation. This roadmap records the post-merge Child lineage and does not silently expand the already-merged PR #56.
 
-Before the Owner merges #56, review its full diff, this lineage contract, every linked Child PR, exact branch bases, evidence labels and authorization boundaries. The README and roadmap document the review gate; GitHub branch-protection enforcement remains NOT VERIFIED unless separately inspected in repository settings.
-
-**Outside PR #56's current scope:** live GitHub automation, production runtime, cross-repository writes, mass Child PR creation, automatic merge, deployment, release, repository-setting changes and any workflow/test execution not separately authorized.
+The merge of #56 does not verify branch-protection enforcement, runtime orchestration, crawler execution, CI authorization or production readiness. Branch protection remains NOT VERIFIED; runtime/crawler/deployment remain NOT TESTED.
 
 ## 10. Owner decision
 
-**ABU TAHER:** PR #56 is the active Mother and remains open for strict Owner review. Review, amend or reject each linked Child PR individually. Every Child PR must target `docs/diamond-king-ops-inauguration-20261219` and link to #56. The Owner personally merges every PR; the assistant never approves or merges. Meaningful commits are not subject to an arbitrary three-commit cap. C-09 and C-10 remain blocked until separate governance authorization. No deployment occurs without separate authorization.
+**ABU TAHER:** PR #56 is merged and remains the historical Mother anchor for the DIAMOND KING OPS / Discovery Hub foundation. Review and merge each linked Child PR individually. New Child PRs must link to #56 and target current `main`, with the exact base SHA recorded. The Owner personally merges every PR; the assistant never approves or merges. Meaningful commits are not subject to an arbitrary three-commit cap. C-09 and C-10 remain blocked until separate governance authorization. No deployment occurs without separate authorization.
+
+
 
 ---
 
