@@ -33,8 +33,9 @@ export TMP_DIR
 
 check_one() {
   local repo="$1"
-  local safe_name="${repo//\//__}"
+  local safe_name
   local metadata visibility archived language last_commit status
+  safe_name="${repo//\//__}"
 
   if ! metadata="$(gh api "repos/$repo" 2>/dev/null)"; then
     printf '%s\tUNKNOWN\tUNKNOWN\tUNKNOWN\tUNKNOWN\tAPI_ERROR\n' "$repo" > "$TMP_DIR/$safe_name.tsv"
