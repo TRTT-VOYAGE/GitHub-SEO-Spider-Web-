@@ -1,33 +1,43 @@
 #!/usr/bin/env bash
-# Read-only GitHub status checker. Public manifest is committed; private manifests stay local.
+# Read-only, bounded-parallel GitHub status checker.
+# The committed manifest is public-only; private manifests must remain local.
 set -Eeuo pipefail
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 MANIFEST="${1:-$SCRIPT_DIR/pilot-manifest.json}"
+JOBS="${JOBS:-8}"
 
 command -v gh >/dev/null 2>&1 || { echo "ERROR: GitHub CLI (gh) is required." >&2; exit 2; }
 command -v jq >/dev/null 2>&1 || { echo "ERROR: jq is required." >&2; exit 2; }
+command -v xargs >/dev/null 2>&1 || { echo "ERROR: xargs is required." >&2; exit 2; }
 [[ -r "$MANIFEST" ]] || { echo "ERROR: cannot read manifest: $MANIFEST" >&2; exit 2; }
-
-jq -e '.repositories | type == "array" and length > 0' "$MANIFEST" >/dev/null || {
-  echo "ERROR: manifest must contain a non-empty .repositories array." >&2
+[[ "$JOBS" =~ ^[0-9]+$ ]] && (( JOBS >= 1 && JOBS <= 16 )) || {
+  echo "ERROR: JOBS must be an integer from 1 to 16." >&2
   exit 2
 }
 
-printf 'REPOSITORY\tVISIBILITY\tARCHIVED\tLANGUAGE\tLAST_COMMIT_UTC\tSTATUS\n'
-overall=0
+jq -e '
+  (.repositories | type == "array" and length > 0) and
+  all(.repositories[];
+    (.full_name | type == "string" and test("^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"))
+  )
+' "$MANIFEST" >/dev/null || {
+  echo "ERROR: manifest must contain valid repositories[].full_name values." >&2
+  exit 2
+}
 
-while IFS= read -r repo; do
-  if [[ ! "$repo" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]]; then
-    printf '%s\tUNKNOWN\tUNKNOWN\tUNKNOWN\tUNKNOWN\tINVALID_NAME\n' "$repo"
-    overall=1
-    continue
-  fi
+TMP_DIR="$(mktemp -d)"
+trap 'rm -rf "$TMP_DIR"' EXIT
+export TMP_DIR
+
+check_one() {
+  local repo="$1"
+  local safe_name="${repo//\//__}"
+  local metadata visibility archived language last_commit status
 
   if ! metadata="$(gh api "repos/$repo" 2>/dev/null)"; then
-    printf '%s\tUNKNOWN\tUNKNOWN\tUNKNOWN\tUNKNOWN\tAPI_ERROR\n' "$repo"
-    overall=1
-    continue
+    printf '%s\tUNKNOWN\tUNKNOWN\tUNKNOWN\tUNKNOWN\tAPI_ERROR\n' "$repo" > "$TMP_DIR/$safe_name.tsv"
+    return 0
   fi
 
   visibility="$(jq -r 'if .private then "private" else "public" end' <<<"$metadata")"
@@ -37,12 +47,19 @@ while IFS= read -r repo; do
   if ! last_commit="$(gh api "repos/$repo/commits?per_page=1" --jq '.[0].commit.committer.date // .[0].commit.author.date // "UNKNOWN"' 2>/dev/null)"; then
     last_commit="UNKNOWN"
     status="METADATA_OK_COMMIT_ERROR"
-    overall=1
   else
     status="API_OK"
   fi
 
-  printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$repo" "$visibility" "$archived" "$language" "$last_commit" "$status"
-done < <(jq -r '.repositories[].full_name' "$MANIFEST")
+  printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$repo" "$visibility" "$archived" "$language" "$last_commit" "$status" > "$TMP_DIR/$safe_name.tsv"
+}
+export -f check_one
 
-exit "$overall"
+# Bounded parallel workers implement the GPU-style batch pattern; no GPU hardware is used.
+jq -r '.repositories[].full_name' "$MANIFEST" |
+  xargs -P "$JOBS" -I '{}' bash -c 'check_one "$1"' _ '{}'
+
+printf 'REPOSITORY\tVISIBILITY\tARCHIVED\tLANGUAGE\tLAST_COMMIT_UTC\tSTATUS\n'
+for result_file in "$TMP_DIR"/*.tsv; do
+  [[ -f "$result_file" ]] && cat "$result_file"
+done
