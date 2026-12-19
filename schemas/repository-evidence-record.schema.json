@@ -8,6 +8,7 @@
     "schema_version",
     "evidence_id",
     "repository",
+    "visibility",
     "claim_type",
     "status",
     "source",
@@ -135,6 +136,10 @@
           "pattern": "^[0-9a-f]{64}$"
         }
       }
+    },
+    "visibility": {
+      "const": "PUBLIC",
+      "description": "Public-lane boundary. Private repository identifiers and metadata must not be stored in this public evidence registry."
     }
   }
-}
+}\n

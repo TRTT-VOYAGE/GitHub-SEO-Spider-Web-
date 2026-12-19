@@ -86,7 +86,7 @@ def validate_evidence_record(
         raise EvidenceRecordError("max_age_days must be a positive integer")
     top = _exact_fields(
         record,
-        {"schema_version", "evidence_id", "repository", "claim_type", "status", "source", "verification"},
+        {"schema_version", "evidence_id", "repository", "visibility", "claim_type", "status", "source", "verification"},
         "record",
     )
     if top["schema_version"] != SCHEMA_VERSION:
@@ -95,6 +95,8 @@ def validate_evidence_record(
         raise EvidenceRecordError("evidence_id must be a bounded canonical identifier")
     if not isinstance(top["repository"], str) or _REPOSITORY.fullmatch(top["repository"]) is None:
         raise EvidenceRecordError("repository must be a canonical owner/name")
+    if top["visibility"] != "PUBLIC":
+        raise EvidenceRecordError("public evidence lane accepts PUBLIC records only; private records require a separate private lane")
     if top["claim_type"] not in _CLAIM_TYPES:
         raise EvidenceRecordError("unsupported claim_type")
     status = top["status"]

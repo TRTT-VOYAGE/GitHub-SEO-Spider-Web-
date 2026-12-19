@@ -8,15 +8,15 @@
 
 ## Objective
 
-Introduce one strict, versioned evidence-record contract for the Spider Web repository fleet. The record distinguishes discovery, assertion, independent-verification claims, eligibility, onboarding and live-verification claims, and carries source provenance, verification method, timestamps and digests.
+Introduce one strict, versioned evidence-record contract for the public Spider Web repository lane. The record distinguishes discovery, assertion, independent-verification claims, eligibility, onboarding and live-verification claims, and carries source provenance, verification method, timestamps and digests.
 
 ## Delivered scope
 
-- `schemas/repository-evidence-record.schema.json` defines the closed JSON record shape.
+- `schemas/repository-evidence-record.schema.json` defines the closed JSON record shape and requires `visibility: PUBLIC`.
 - `control_plane/repository_evidence.py` validates exact fields, canonical repository identity, claim/status consistency, timezone-aware timestamps, SHA-256 formats and evidence freshness.
 - `tests/test_repository_evidence.py` covers positive, stale, future-dated, malformed, unsupported-status and fail-closed cases.
 
-## Safety and interpretation
+## Public/private boundary\n\n- This registry accepts public records only. Private repository identifiers and metadata are rejected and must use a separately governed private lane; do not place them in this public repository.\n- The public-lane validator does not independently confirm visibility. The `PUBLIC` value is a supplied claim and must be backed by a separately read-back evidence source before operational use.\n\n## Safety and interpretation
 
 - This validator is offline. It does not fetch URLs, call GitHub, inspect repository source, run workflows, create branches/PRs, write to target repositories or deploy.
 - `INDEPENDENTLY_VERIFIED`, `ELIGIBLE`, `ONBOARDED` and `LIVE_VERIFIED` are claims in the supplied record. The validator checks their declared method/status shape; it does not authenticate the verifier or source.
@@ -41,3 +41,4 @@ Introduce one strict, versioned evidence-record contract for the Spider Web repo
 - Network verifier, live crawler, private lane, 104-repository live onboarding and deployment: NOT IMPLEMENTED / NOT TESTED.
 
 **Owner action:** Review the PR and merge only if accepted. No merge or deployment is performed by the assistant.
+\n\n## T-15 — Public Evidence Batch Index\n\n- `control_plane/evidence_batch.py` validates a bounded batch, rejects duplicate evidence IDs, groups records by repository and claim, and produces deterministic review output.\n- Multiple records for one claim are explicitly marked `MULTIPLE_RECORDS_REVIEW_REQUIRED`; no automatic winner or status promotion is selected.\n- Any invalid record blocks the batch for Owner review while preserving per-record diagnostics.\n- The batch index remains offline / PLAN_ONLY and accepts only records marked PUBLIC by the public-lane record contract.\n
