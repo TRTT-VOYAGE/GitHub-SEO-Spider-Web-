@@ -1,4 +1,5 @@
 import unittest
+from scripts.auto_merge_batch import has_active_workflow_run
 from control_plane.auto_merge_gate import (
     REQUIRED_WORKFLOWS, STATUS_CONTEXTS, evaluate_candidate, latest_status,
     validate_manifest, validate_refreshed_head,
@@ -34,6 +35,12 @@ def evaluate(pr=None, head_statuses=None, merge_statuses=None, parents=None):
 
 
 class AutoMergeGateTests(unittest.TestCase):
+    def test_only_queued_or_running_dispatches_count_as_active(self):
+        self.assertTrue(has_active_workflow_run([{"status": "queued"}]))
+        self.assertTrue(has_active_workflow_run([{"status": "in_progress"}]))
+        self.assertFalse(has_active_workflow_run([{"status": "completed", "conclusion": "action_required"}]))
+        self.assertFalse(has_active_workflow_run([]))
+
     def test_exact_head_current_merge_ref_and_all_statuses_pass(self):
         result = evaluate()
         self.assertTrue(result["eligible"], result["reasons"])

@@ -52,6 +52,20 @@ def latest_context_state(rows, context):
     return max(candidates, key=lambda x: str(x.get("created_at", ""))).get("state")
 
 
+def has_active_workflow_run(runs):
+    """Return true only while a workflow-dispatch run is queued or running."""
+    return any(run.get("status") in ("queued", "in_progress") for run in runs)
+
+
+def workflow_dispatch_is_active(repo, workflow_file):
+    workflow = gh_json(f"repos/{repo}/actions/workflows/{workflow_file}")
+    runs = gh_json(
+        f"repos/{repo}/actions/workflows/{workflow['id']}/runs"
+        "?branch=main&event=workflow_dispatch&per_page=50"
+    )
+    return has_active_workflow_run(runs.get("workflow_runs", []))
+
+
 def queue_missing_proofs(repo, entry, merge_sha, head_statuses, merge_statuses):
     number, head_sha = entry["number"], entry["head_sha"]
     sources = {
@@ -62,13 +76,18 @@ def queue_missing_proofs(repo, entry, merge_sha, head_statuses, merge_statuses):
     queued = []
     for context, (sha, rows) in sources.items():
         state = latest_context_state(rows, context)
-        if state in ("success", "pending"):
+        if state == "success":
             continue
         if state in ("failure", "error"):
             print(f"HOLD: {context} is {state}; repair the PR before retry.")
             continue
+        workflow_file = WORKFLOWS[context]
+        if state == "pending" and workflow_dispatch_is_active(repo, workflow_file):
+            continue
+        # A stale pending status from a pull_request run with conclusion
+        # action_required is not proof that the required workflow_dispatch ran.
         post_status(repo, sha, context, "pending", f"T-26 queued exact proof for PR #{number}")
-        dispatch_workflow(repo, WORKFLOWS[context], number, head_sha)
+        dispatch_workflow(repo, workflow_file, number, head_sha)
         queued.append(context)
     if queued:
         print(json.dumps({"queued": queued, "pr_number": number, "head_sha": head_sha}, sort_keys=True))
@@ -242,7 +261,7 @@ def main():
         if completed.get("name") not in REQUIRED_WORKFLOWS or completed.get("conclusion") != "success":
             print("SKIP: event is not a successful authorized workflow.")
             return 0
-    elif event_name != "workflow_dispatch":
+    elif event_name not in ("workflow_dispatch", "push"):
         print("SKIP: unsupported controller event.")
         return 0
 
