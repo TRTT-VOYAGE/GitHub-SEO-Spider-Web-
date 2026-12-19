@@ -9,10 +9,10 @@ on:
     types: [completed]
 
 permissions:
-  actions: read
+  actions: write
   contents: write
   pull-requests: write
-  statuses: read
+  statuses: write
 
 concurrency:
   group: t26-auto-merge-${{ github.repository }}
@@ -30,7 +30,7 @@ jobs:
           ref: main
           persist-credentials: false
 
-      - name: Run exact-head auto-merge gate
+      - name: Dispatch missing exact-head/current-base proofs or merge
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}

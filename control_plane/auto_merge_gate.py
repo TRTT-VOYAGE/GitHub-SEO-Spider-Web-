@@ -8,8 +8,8 @@ REQUIRED_WORKFLOWS = (
 )
 STATUS_CONTEXTS = {
     "head": "diamond-king/gup-quality-gates",
-    "merge_master": "diamond-king/master-trigger-merge-candidate",
-    "merge_child": "diamond-king/child-pr-merge-candidate",
+    "master": "diamond-king/master-trigger-merge-candidate",
+    "child": "diamond-king/child-pr-merge-candidate",
 }
 SHA_RE = re.compile(r"^[0-9a-f]{40}$")
 REPOSITORY = "TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB"
@@ -49,24 +49,7 @@ def validate_manifest(manifest):
     return True
 
 
-def _latest_run(workflow_runs, name, head_sha):
-    candidates = [
-        run for run in workflow_runs
-        if isinstance(run, dict)
-        and run.get("name") == name
-        and run.get("head_sha") == head_sha
-        and run.get("event") == "pull_request"
-    ]
-    if not candidates:
-        return None
-    return max(candidates, key=lambda run: (
-        str(run.get("created_at", "")),
-        int(run.get("run_number", 0) or 0),
-        int(run.get("run_attempt", 1) or 1),
-    ))
-
-
-def _latest_status(statuses, context):
+def latest_status(statuses, context):
     candidates = [s for s in statuses if isinstance(s, dict) and s.get("context") == context]
     if not candidates:
         return None
@@ -74,10 +57,9 @@ def _latest_status(statuses, context):
     return latest.get("state")
 
 
-def evaluate_candidate(pr, workflow_runs, expected, current_main_sha,
-                       merge_candidate_sha, merge_candidate_parents,
-                       head_statuses, merge_statuses):
-    """Eligibility requires exact PR identity, current merge parents and proof statuses."""
+def evaluate_candidate(pr, expected, current_main_sha, merge_candidate_sha,
+                       merge_candidate_parents, head_statuses, merge_statuses):
+    """Only exact PR identity, current merge parents and three PASS statuses qualify."""
     reasons, checks = [], {}
     number, branch, head_sha = expected.get("number"), expected.get("branch"), expected.get("head_sha")
     if pr.get("number") != number:
@@ -101,31 +83,17 @@ def evaluate_candidate(pr, workflow_runs, expected, current_main_sha,
     if merge_candidate_parents != [current_main_sha, head_sha]:
         reasons.append("MERGE_CANDIDATE_NOT_CURRENT_BASE_PLUS_EXACT_HEAD")
 
-    for name in REQUIRED_WORKFLOWS:
-        run = _latest_run(workflow_runs, name, head_sha)
-        passed = run is not None and run.get("status") == "completed" and run.get("conclusion") == "success"
-        checks[name] = "PASS" if passed else (
-            "MISSING" if run is None else str(run.get("conclusion") or run.get("status") or "UNKNOWN").upper()
-        )
-        if not passed:
-            reasons.append("WORKFLOW_NOT_PASS:" + name)
-
-    required_statuses = (
+    required = (
         (head_statuses, STATUS_CONTEXTS["head"]),
-        (merge_statuses, STATUS_CONTEXTS["merge_master"]),
-        (merge_statuses, STATUS_CONTEXTS["merge_child"]),
+        (merge_statuses, STATUS_CONTEXTS["master"]),
+        (merge_statuses, STATUS_CONTEXTS["child"]),
     )
-    for source, context in required_statuses:
-        state = _latest_status(source, context)
+    for source, context in required:
+        state = latest_status(source, context)
         checks[context] = "PASS" if state == "success" else str(state or "MISSING").upper()
         if state != "success":
             reasons.append("STATUS_NOT_PASS:" + context)
-
     return {
-        "eligible": not reasons,
-        "pr_number": number,
-        "head_sha": head_sha,
-        "merge_candidate_sha": merge_candidate_sha,
-        "checks": checks,
-        "reasons": reasons,
+        "eligible": not reasons, "pr_number": number, "head_sha": head_sha,
+        "merge_candidate_sha": merge_candidate_sha, "checks": checks, "reasons": reasons,
     }

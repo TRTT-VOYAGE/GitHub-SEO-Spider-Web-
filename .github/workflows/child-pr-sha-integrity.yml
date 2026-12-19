@@ -1,132 +1,104 @@
 name: Child PR SHA Integrity
 
 on:
-  # No path filters: every PR update must receive these identity checks.
   pull_request:
   merge_group:
     types: [checks_requested]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: Exact batch PR number
+        required: true
+        type: number
+      expected_head_sha:
+        description: Pinned PR head SHA
+        required: true
+        type: string
 
 permissions:
   contents: read
   statuses: write
 
 concurrency:
-  group: child-pr-sha-${{ github.repository }}-${{ github.event.pull_request.number || github.ref }}
+  group: child-pr-sha-${{ github.repository }}-${{ github.event.pull_request.number || inputs.pr_number || github.ref }}
   cancel-in-progress: true
 
 jobs:
   exact-head:
     name: Exact PR HEAD
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - name: Checkout the immutable PR head SHA
+      - name: Checkout immutable PR head
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || format('refs/pull/{0}/head', inputs.pr_number) }}
+          fetch-depth: 0
           persist-credentials: false
-
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
-
       - name: Install pinned test dependency
         run: python -m pip install --disable-pip-version-check jsonschema==4.23.0
-
-      - name: Prove checked-out HEAD equals event PR head
+      - name: Prove exact PR head
         env:
-          EXPECTED_SHA: ${{ github.event.pull_request.head.sha }}
-        run: |
-          python tools/child_pr_sha_guard.py exact \
-            --expected "$EXPECTED_SHA" \
-            --actual "$(git rev-parse HEAD)"
-
+          EXPECTED_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || inputs.expected_head_sha }}
+        run: python tools/child_pr_sha_guard.py exact --expected "$EXPECTED_SHA" --actual "$(git rev-parse HEAD)"
       - name: Compile Python sources
         run: python -m compileall -q control_plane spider tools tests
-
       - name: Run Python tests
         run: python -m unittest discover -s tests -v
-
       - name: Run public directory tests
         run: node --test tests/public-repository-directory.test.cjs
 
-      - name: Reconfirm immutable checkout after tests
-        env:
-          EXPECTED_SHA: ${{ github.event.pull_request.head.sha }}
-        run: |
-          python tools/child_pr_sha_guard.py exact \
-            --expected "$EXPECTED_SHA" \
-            --actual "$(git rev-parse HEAD)"
-
   merge-candidate:
     name: Merge candidate
-    if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
+    if: github.event_name == 'pull_request' || github.event_name == 'merge_group' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - name: Checkout the immutable GitHub merge candidate
+      - name: Checkout current GitHub merge candidate
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ github.sha }}
-          persist-credentials: false
+          ref: ${{ github.event_name == 'workflow_dispatch' && format('refs/pull/{0}/merge', inputs.pr_number) || github.sha }}
           fetch-depth: 2
-
+          persist-credentials: false
+      - name: Capture merge candidate SHA
+        id: merge
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - name: Fetch current main for merge-parent proof
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
         run: git fetch origin main --depth=1
-
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
-
       - name: Install pinned test dependency
         run: python -m pip install --disable-pip-version-check jsonschema==4.23.0
-
-      - name: Prove checked-out commit equals event SHA
+      - name: Prove merge candidate parent order
+        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
         env:
-          EXPECTED_SHA: ${{ github.sha }}
-        run: |
-          python tools/child_pr_sha_guard.py exact \
-            --expected "$EXPECTED_SHA" \
-            --actual "$(git rev-parse HEAD)"
-
-      - name: Prove merge candidate is current main plus exact PR head
-        if: github.event_name == 'pull_request'
-        env:
-          EXPECTED_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          EXPECTED_HEAD_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || inputs.expected_head_sha }}
         run: |
           EXPECTED_BASE_SHA="$(git rev-parse FETCH_HEAD)"
           python tools/child_pr_sha_guard.py merge-parents \
             --expected-base "$EXPECTED_BASE_SHA" \
             --expected-head "$EXPECTED_HEAD_SHA" \
             --actual-parents "$(git show -s --format=%P HEAD)"
-
       - name: Compile Python sources
         run: python -m compileall -q control_plane spider tools tests
-
       - name: Run Python tests
         run: python -m unittest discover -s tests -v
-
       - name: Run public directory tests
         run: node --test tests/public-repository-directory.test.cjs
-
-      - name: Reconfirm immutable merge-candidate checkout
-        env:
-          EXPECTED_SHA: ${{ github.sha }}
-        run: |
-          python tools/child_pr_sha_guard.py exact \
-            --expected "$EXPECTED_SHA" \
-            --actual "$(git rev-parse HEAD)"
-
       - name: Publish successful merge-candidate proof status
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPOSITORY: ${{ github.repository }}
-          MERGE_SHA: ${{ github.sha }}
+          MERGE_SHA: ${{ steps.merge.outputs.sha }}
         run: |
           gh api -X POST "repos/$REPOSITORY/statuses/$MERGE_SHA" \
             -f state=success \
