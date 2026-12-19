@@ -53,7 +53,7 @@ This inauguration records the operating principles for coordinating NUP, GitOps 
 - **Evidence before PASS:** distinguish documented plans from implemented, tested and measured capabilities.
 - **Permission before execution:** act only within the scope explicitly authorized by the Owner.
 - **Human authority before AI autonomy:** no self-approval, unauthorized merge, destructive action, production deployment or live publication.
-- **One Mother PR by default:** keep related work in the existing initiative PR; do not create unnecessary Child PRs or duplicate Mother PRs.
+- **Mother / Child continuity:** preserve the designated Mother PR as the historical coordination anchor after it merges; continue with bounded Child PRs against current `main`. Do not create a replacement Mother PR without explicit Owner direction.
 - **Owner review and merge:** this change is prepared for the Owner to inspect and merge. README wording documents policy; it does not itself enforce GitHub permissions or branch protection.
 
 **Initial operating boundary:** documentation, planning and evidence-led coordination only. Live crawling, autonomous writes and production actions are not authorized by this inauguration.
@@ -81,14 +81,16 @@ The historical [GUP Spider Web Mother Control Plane PR #41](https://github.com/T
 
 These rules govern this Discovery Hub program and do not override TheRules' current restrictions on other repositories. Cross-repository Child PRs remain BLOCKED until ABU TAHER explicitly changes and merges the applicable governance policy. This operating model does not authorize autonomous PR creation, automatic merge, production execution, deployment, release or publication. The Discovery authorization is `TRTT-GUP-SPIDER-WEB-ECOSYSTEM-002`; its recorded no-test/no-workflow boundary remains in force unless the Owner changes it through an explicitly scoped, merged authorization.
 The historical [GUP Spider Web Mother Control Plane PR #41](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/pull/41) was merged into `main`; it remains the historical parent for the earlier GUP C-01…C-08 sequence. The Owner has designated the existing [DIAMOND KING OPS Mother PR #56](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/pull/56) as the active Mother for the current Discovery Hub Spider Web foundation. PR #56 is open and has not been merged.
+Historical [GUP Spider Web Mother PR #41](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/pull/41) was merged into `main` for the earlier C-01…C-08 sequence. The Owner then designated [DIAMOND KING OPS Mother PR #56](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/pull/56) as the Mother for the current Discovery Hub Spider Web foundation. PR #56 is now **MERGED** into `main` (merge commit `492cb824e9531156c0601017a07cd4af7dba98a7`); it remains the historical parent/coordination anchor for this initiative, not an open integration branch.
 
-- **Active Mother PR:** #56, branch `docs/diamond-king-ops-inauguration-20261219`. Do not create a replacement or competing Mother PR.
-- **Child PR:** every new Child PR in this initiative must explicitly link to #56, contain one bounded outcome, and target the exact Mother branch above. A Child merge into that branch is integration only—not production release or deployment.
-- **Historical lineage:** PR #41 and its merged C-01…C-08 work remain historical; do not describe #41 as open or use its former branch as the current Child base.
+- **Mother history:** #41 is the historical Mother for the earlier GUP C-01…C-08 line; #56 is the designated Mother for the DIAMOND KING OPS foundation. Both are merged.
+- **Child PR:** every new Child PR in the #56 initiative must explicitly link to #56, contain one bounded outcome, and target the current `main` branch because the Mother has merged. Record the actual base SHA in each PR. A Child merge is not, by itself, production release or deployment.
+- **No replacement Mother:** do not open a replacement or competing Mother PR unless the Owner explicitly changes this direction.
 - **Commits:** use as many meaningful commits as the bounded task requires; no arbitrary three-commit ceiling. Never amend, force-push or rewrite history to conceal changes.
 - **Merge authority:** ABU TAHER personally reviews and merges every PR. The assistant never approves or merges. Owner review of one PR does not authorize another.
-- **Recovery:** preserve history; rebuild a misbased Child branch from the active Mother branch and port only reviewed, relevant changes. Do not silently retarget a diverged PR.
-- **Execution boundary:** GUP remains PLAN_ONLY. Tests, benchmarks, CI/workflows, crawler/network requests, deployments and production actions require the applicable explicit authorization. A discovery link is not proof of a runtime/API/data/deployment dependency.
+- **Recovery:** preserve history; rebuild a misbased Child branch from current `main` and port only reviewed, relevant changes. Do not silently retarget a diverged PR.
+- **Automation boundary:** PR creation can automatically start configured GitHub Actions. Under the current no-test/no-workflow authorization, obtain explicit Owner authorization for the exact automatic checks before opening a PR that would trigger them. Do not dispatch, disable or modify workflows under this documentation change.
+- **Execution boundary:** GUP remains PLAN_ONLY. Crawler/network requests, cross-repository writes, deployments and production actions require separate explicit authorization. A discovery link is not proof of a runtime/API/data/deployment dependency.
 
 These rules govern this Discovery Hub initiative and do not override TheRules' restrictions on other repositories. Cross-repository Child PRs remain BLOCKED until the applicable governance policy is explicitly changed and merged by the Owner. README wording documents the operating model; it does not itself enforce GitHub permissions or branch protection. The Discovery authorization `TRTT-GUP-SPIDER-WEB-ECOSYSTEM-002` and its no-test/no-workflow boundary remain subject to the current governing policy.
 
