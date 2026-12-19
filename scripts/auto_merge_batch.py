@@ -143,8 +143,19 @@ def prepare_entry(repo, entry):
             and base_compare.get("behind_by") == 0
         )
         if base_current:
+            # GitHub recalculates mergeability asynchronously after a branch ref
+            # update or PR reopen. Wait briefly; a persistent conflict remains HOLD.
+            for _ in range(10):
+                if pr.get("mergeable") is True:
+                    break
+                time.sleep(2)
+                pr = gh_json(f"repos/{repo}/pulls/{number}")
+                if (pr.get("state") != "open"
+                        or pr.get("head", {}).get("sha") != current_head
+                        or pr.get("head", {}).get("ref") != entry["branch"]):
+                    raise RuntimeError("PR identity changed during mergeability refresh")
             if pr.get("mergeable") is not True:
-                raise RuntimeError("GitHub does not report the current PR mergeable")
+                raise RuntimeError("GitHub does not report the current PR mergeable after refresh")
             effective = dict(entry)
             effective["head_sha"] = current_head
             head_statuses = gh_json(f"repos/{repo}/commits/{current_head}/statuses?per_page=100")
