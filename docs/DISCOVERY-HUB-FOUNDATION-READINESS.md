@@ -1,5 +1,14 @@
 # Discovery Hub Foundation Readiness Audit
 
+> **SUPERSEDING ADDENDUM — 2026-12-19 (current lineage authority)**  
+> This audit's original observations below are a historical snapshot dated 2026-12-18 and must not be read as current PR state. GitHub metadata checked on 2026-12-19 confirms: PR #41 is merged into `main`; PR #56 is the active DIAMOND KING OPS / Discovery Hub Mother by Owner direction and remains open; its branch is `docs/diamond-king-ops-inauguration-20261219`. All new Child PRs for this initiative must link to #56 and target that exact branch. PR #59 is an open, misbased T-3 lineage-recovery proposal targeting `main`; its head branch diverges from the #56 Mother branch (8 commits ahead / 3 behind in the recorded comparison). It is not accepted as a Child PR of #56 and must not be silently retargeted. A corrected Child branch must be rebuilt from #56 and port only relevant changes.  
+>
+> **Automation evidence update:** PR #59 automatically triggered three workflows on its head SHA; all three runs completed successfully. This is a factual record of those automatic runs, not permission to dispatch or trigger future tests/workflows. The governing no-test/no-workflow authorization remains in force unless the Owner changes it through the authorized policy process.  
+>
+> **Current disposition:** #56 Mother identity — PASS; #59 Child lineage — FAIL; corrected branch preparation — in progress; tests/workflows on any new PR — BLOCKED pending explicit authorization; branch protection — NOT VERIFIED; runtime/crawler/deployment — NOT TESTED.  
+>
+> ---
+
 **Repository:** `TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB`  
 **Audit branch:** `foundation/discovery-hub-readiness-20261218`  
 **Audit base:** `50e4def0136c32fe55066b3f5cae22585fa9af76`  
