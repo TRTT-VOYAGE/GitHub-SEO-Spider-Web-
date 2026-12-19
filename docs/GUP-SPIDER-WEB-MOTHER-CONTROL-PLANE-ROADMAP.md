@@ -113,18 +113,13 @@ The current controller and tests must continue to be described according to thei
 
 If a Child PR fails before merge, keep the Mother branch unchanged and inspect the exact failure. If a Child PR is misbased or diverged, prepare a fresh branch from `docs/diamond-king-ops-inauguration-20261219` and port only the bounded, relevant changes; do not silently retarget or overwrite history. If a merged Child PR introduces a regression, preserve commit history and prepare a corrective Child PR against the active Mother branch. Record the affected PR, bad commit, observed failure and correction. Retest only when a later authorization permits it. Do not silently close PRs, rewrite history or delete branches.
 
-## 9. Definition of done for this Mother PR
+## 9. Mother #56 review boundary and readiness
 
-This initial Mother PR is ready for Owner review when:
+PR #56 is the active Mother by Owner direction. Its existing declared scope remains the DIAMOND KING OPS inauguration and trigger-execution architecture documentation. This roadmap records the Child lineage and does not silently expand PR #56's file scope.
 
-- The roadmap is committed on a dedicated feature branch.
-- Existing Discovery Hub assets are referenced rather than duplicated.
-- Mother / Child topology and approval boundaries are explicit.
-- Child workstreams have bounded deliverables and evidence gates.
-- PLAN_ONLY and public-only limits are explicit.
-- No runtime, deployment or autonomous execution is claimed.
+Before the Owner merges #56, review its full diff, this lineage contract, every linked Child PR, exact branch bases, evidence labels and authorization boundaries. The README and roadmap document the review gate; GitHub branch-protection enforcement remains NOT VERIFIED unless separately inspected in repository settings.
 
-**Not included in this initial Mother PR:** live GitHub automation, production runtime, cross-repository write access, mass Child PR creation, automatic merge, deployment, release or changes to repository settings.
+**Outside PR #56's current scope:** live GitHub automation, production runtime, cross-repository writes, mass Child PR creation, automatic merge, deployment, release, repository-setting changes and any workflow/test execution not separately authorized.
 
 ## 10. Owner decision
 
