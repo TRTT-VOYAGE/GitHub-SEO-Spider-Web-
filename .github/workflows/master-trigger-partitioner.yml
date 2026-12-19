@@ -1,7 +1,6 @@
 name: Master Trigger Partitioner
 
 on:
-  # Pre-existing manual entry point: runs only the read-only validation job below.
   workflow_dispatch:
   pull_request:
     paths:
@@ -24,6 +23,7 @@ on:
 
 permissions:
   contents: read
+  statuses: write
 
 jobs:
   partitioner-tests:
@@ -51,3 +51,14 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Benchmark synthetic GUP planner
         run: python -m control_plane.gup_benchmark --iterations 1000 --warmup 50
+      - name: Publish successful merge-candidate proof status
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPOSITORY: ${{ github.repository }}
+          MERGE_SHA: ${{ github.sha }}
+        run: |
+          gh api -X POST "repos/$REPOSITORY/statuses/$MERGE_SHA" \
+            -f state=success \
+            -f context=diamond-king/master-trigger-merge-candidate \
+            -f description="Master Trigger planner compile, unit tests and benchmark PASS"
