@@ -539,6 +539,17 @@ The Owner's stated target is to move beyond the Mother PR and open **at least fi
 
 A Child PR must represent a distinct, bounded, reviewable change with its own acceptance criteria and evidence. The five-PR target is not permission to create empty, duplicate or artificial work. Each PR must follow the applicable repository governance, dependency order and authorization boundary. Where a policy currently blocks a change, that block remains in force until the authorized policy change is completed.
 
+### T-21 Breakout commitment — Owner's signed challenge
+
+- **T-01 to T-20 = ROOT PHASE:** strengthen the roots and foundation before the breakout.
+- **T-21 = BREAKOUT DAY:** the work must move beyond the Mother PR through independently reviewable Child PRs.
+- **Minimum five Child PRs:** the target is at least five genuine, distinct, bounded Child PRs—not empty, duplicate or artificial PRs. Each must satisfy its repository's governance, authorization, dependency and evidence requirements.
+- **BET — 200–500 Triggers toward 1M:** the Owner's challenge is to reach the one-million-Trigger objective within a claimed 200–500 Trigger window. This is a challenge/target, not a verified delivery estimate or a claim that the objective has been completed.
+- **REAL TARGET:** build the Spider Web and bring the 104-repository portfolio under one coordinated control view, with actual repository status and capabilities proven by evidence. “One place to control” describes the intended architecture; it is not a claim that all 104 repositories are currently live or centrally controlled.
+- **Forfeit condition:** “IF NO BREAKOUT AT T-21 = AI LOSES BET!”
+
+**Signed: ABU TAHER — 19 December 2026.**
+
 ### The one-million-Trigger challenge
 
 The contract records these goals:
