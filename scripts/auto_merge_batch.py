@@ -5,6 +5,11 @@ import subprocess
 import sys
 from pathlib import Path
 
+# Running a script by path sets sys.path[0] to scripts/, not the repository root.
+REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
+if str(REPOSITORY_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPOSITORY_ROOT))
+
 from control_plane.auto_merge_gate import REQUIRED_WORKFLOWS, evaluate_candidate, validate_manifest
 
 
