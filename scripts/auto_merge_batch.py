@@ -3,14 +3,17 @@ import json
 import os
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from control_plane.auto_merge_gate import STATUS_CONTEXTS, evaluate_candidate, validate_manifest
-
+from control_plane.auto_merge_gate import (
+    REQUIRED_WORKFLOWS, STATUS_CONTEXTS, evaluate_candidate,
+    validate_manifest, validate_refreshed_head,
+)
 
 WORKFLOWS = {
     STATUS_CONTEXTS["head"]: "gup-spider-web-quality-gates.yml",
@@ -42,24 +45,11 @@ def dispatch_workflow(repo, workflow_file, number, head_sha):
     )
 
 
-def get_first_open_entry(repo, manifest):
-    open_prs = gh_json(f"repos/{repo}/pulls?state=open&per_page=100")
-    open_numbers = {item["number"] for item in open_prs}
-    return next((entry for entry in manifest["prs"] if entry["number"] in open_numbers), None)
-
-
-def inspect_entry(repo, entry):
-    number, head_sha = entry["number"], entry["head_sha"]
-    pr = gh_json(f"repos/{repo}/pulls/{number}")
-    main = gh_json(f"repos/{repo}/branches/main")
-    current_main_sha = main["commit"]["sha"]
-    merge_ref = gh_json(f"repos/{repo}/git/ref/pull/{number}/merge")
-    merge_sha = merge_ref["object"]["sha"]
-    merge_commit = gh_json(f"repos/{repo}/git/commits/{merge_sha}")
-    parents = [parent["sha"] for parent in merge_commit.get("parents", [])]
-    head_statuses = gh_json(f"repos/{repo}/commits/{head_sha}/statuses?per_page=100")
-    merge_statuses = gh_json(f"repos/{repo}/commits/{merge_sha}/statuses?per_page=100")
-    return pr, current_main_sha, merge_sha, parents, head_statuses, merge_statuses
+def latest_context_state(rows, context):
+    candidates = [x for x in rows if x.get("context") == context]
+    if not candidates:
+        return None
+    return max(candidates, key=lambda x: str(x.get("created_at", ""))).get("state")
 
 
 def queue_missing_proofs(repo, entry, merge_sha, head_statuses, merge_statuses):
@@ -71,11 +61,8 @@ def queue_missing_proofs(repo, entry, merge_sha, head_statuses, merge_statuses):
     }
     queued = []
     for context, (sha, rows) in sources.items():
-        state = next((x.get("state") for x in sorted(
-            [x for x in rows if x.get("context") == context],
-            key=lambda x: str(x.get("created_at", "")), reverse=True
-        )), None)
-        if state == "success" or state == "pending":
+        state = latest_context_state(rows, context)
+        if state in ("success", "pending"):
             continue
         if state in ("failure", "error"):
             print(f"HOLD: {context} is {state}; repair the PR before retry.")
@@ -88,63 +75,107 @@ def queue_missing_proofs(repo, entry, merge_sha, head_statuses, merge_statuses):
     return queued
 
 
+def get_first_open_entry(repo, manifest):
+    open_prs = gh_json(f"repos/{repo}/pulls?state=open&per_page=100")
+    open_numbers = {item["number"] for item in open_prs}
+    return next((entry for entry in manifest["prs"] if entry["number"] in open_numbers), None)
+
+
+def prepare_entry(repo, entry):
+    number = entry["number"]
+    pr = gh_json(f"repos/{repo}/pulls/{number}")
+    if (pr.get("state") != "open" or pr.get("draft") is True
+            or pr.get("base", {}).get("ref") != "main"
+            or pr.get("head", {}).get("ref") != entry["branch"]):
+        raise RuntimeError("PR state, draft, base or branch does not match the batch contract")
+    if pr.get("mergeable") is not True:
+        raise RuntimeError("GitHub does not report the PR mergeable")
+
+    for attempt in range(3):
+        main_sha = gh_json(f"repos/{repo}/branches/main")["commit"]["sha"]
+        current_head = pr["head"]["sha"]
+        original_compare = gh_json(f"repos/{repo}/compare/{entry['head_sha']}...{current_head}")
+        base_compare = gh_json(f"repos/{repo}/compare/{main_sha}...{current_head}")
+        if not (
+            original_compare.get("status") in ("ahead", "identical")
+            and original_compare.get("behind_by") == 0
+        ):
+            raise RuntimeError("current PR head is not a descendant of the Owner-pinned head")
+        base_current = (
+            base_compare.get("status") in ("ahead", "identical")
+            and base_compare.get("behind_by") == 0
+        )
+        if base_current:
+            break
+        if attempt == 2:
+            raise RuntimeError("PR branch could not be updated to current main")
+        gh_command("pr", "update-branch", str(number), "--repo", repo)
+        pr = gh_json(f"repos/{repo}/pulls/{number}")
+        if pr.get("head", {}).get("sha") == current_head:
+            raise RuntimeError("GitHub update-branch did not advance the PR head")
+
+    effective = dict(entry)
+    effective["head_sha"] = pr["head"]["sha"]
+    merge_ref = None
+    merge_commit = None
+    for _ in range(5):
+        try:
+            merge_ref = gh_json(f"repos/{repo}/git/ref/pull/{number}/merge")
+            merge_commit = gh_json(f"repos/{repo}/git/commits/{merge_ref['object']['sha']}")
+            break
+        except subprocess.CalledProcessError:
+            time.sleep(2)
+    if merge_ref is None or merge_commit is None:
+        raise RuntimeError("GitHub current merge candidate is not available")
+    merge_sha = merge_ref["object"]["sha"]
+    parents = [parent["sha"] for parent in merge_commit.get("parents", [])]
+    if parents != [main_sha, effective["head_sha"]]:
+        raise RuntimeError("merge candidate is not current main plus exact refreshed PR head")
+    head_statuses = gh_json(f"repos/{repo}/commits/{effective['head_sha']}/statuses?per_page=100")
+    merge_statuses = gh_json(f"repos/{repo}/commits/{merge_sha}/statuses?per_page=100")
+    return pr, effective, main_sha, merge_sha, parents, head_statuses, merge_statuses
+
+
 def process_first_open(repo, manifest):
     entry = get_first_open_entry(repo, manifest)
     if entry is None:
         print("DONE: all 80 authorized T-26 PRs are merged or no longer open.")
         return 0
     try:
-        pr, main_sha, merge_sha, parents, head_statuses, merge_statuses = inspect_entry(repo, entry)
-    except subprocess.CalledProcessError:
-        print(f"HOLD: PR #{entry['number']} has no readable current merge candidate.")
+        prepared = prepare_entry(repo, entry)
+    except (subprocess.CalledProcessError, RuntimeError) as exc:
+        print(f"HOLD: PR #{entry['number']}: {exc}")
         return 0
 
-    if pr.get("state") != "open" or pr.get("draft") is True:
-        print("HOLD: first batch PR is not an open ready PR.")
-        return 0
-    if pr.get("base", {}).get("ref") != "main":
-        print("HOLD: first batch PR does not target main.")
-        return 0
-    if pr.get("head", {}).get("ref") != entry["branch"] or pr.get("head", {}).get("sha") != entry["head_sha"]:
-        print("HOLD: first batch PR branch/head differs from the pinned manifest.")
-        return 0
-    if pr.get("mergeable") is not True or parents != [main_sha, entry["head_sha"]]:
-        print(json.dumps({
-            "hold": True, "pr_number": entry["number"], "mergeable": pr.get("mergeable"),
-            "current_main": main_sha, "merge_candidate": merge_sha, "parents": parents,
-        }, sort_keys=True))
-        return 0
-
+    pr, effective, main_sha, merge_sha, parents, head_statuses, merge_statuses = prepared
     decision = evaluate_candidate(
-        pr, entry, main_sha, merge_sha, parents, head_statuses, merge_statuses
+        pr, effective, main_sha, merge_sha, parents, head_statuses, merge_statuses
     )
     print(json.dumps(decision, sort_keys=True))
     if not decision["eligible"]:
-        queue_missing_proofs(repo, entry, merge_sha, head_statuses, merge_statuses)
+        queue_missing_proofs(repo, effective, merge_sha, head_statuses, merge_statuses)
         return 0
 
     gh_command(
         "pr", "merge", str(entry["number"]), "--squash",
-        "--match-head-commit", entry["head_sha"], "--repo", repo,
+        "--match-head-commit", effective["head_sha"], "--repo", repo,
     )
     after = gh_json(f"repos/{repo}/pulls/{entry['number']}")
     if not after.get("merged"):
         raise RuntimeError("GitHub did not confirm the PR merge")
     print(json.dumps({
         "merged": True, "pr_number": entry["number"],
-        "head_sha": entry["head_sha"], "merge_commit_sha": after.get("merge_commit_sha"),
+        "head_sha": effective["head_sha"], "merge_commit_sha": after.get("merge_commit_sha"),
     }, sort_keys=True))
 
     next_entry = get_first_open_entry(repo, manifest)
     if next_entry is not None:
         try:
-            pr2, main2, merge2, parents2, head2, merge_statuses2 = inspect_entry(repo, next_entry)
-            if (pr2.get("mergeable") is True and
-                pr2.get("head", {}).get("sha") == next_entry["head_sha"] and
-                parents2 == [main2, next_entry["head_sha"]]):
-                queue_missing_proofs(repo, next_entry, merge2, head2, merge_statuses2)
-        except subprocess.CalledProcessError:
-            print(f"HOLD: next PR #{next_entry['number']} merge candidate is not ready yet.")
+            next_prepared = prepare_entry(repo, next_entry)
+            _, next_effective, _, next_merge, _, next_head_statuses, next_merge_statuses = next_prepared
+            queue_missing_proofs(repo, next_effective, next_merge, next_head_statuses, next_merge_statuses)
+        except (subprocess.CalledProcessError, RuntimeError) as exc:
+            print(f"HOLD: next PR #{next_entry['number']}: {exc}")
     return 0
 
 
@@ -155,9 +186,8 @@ def main():
         raise RuntimeError("GitHub Actions repository/event context is required")
     event = json.loads(Path(event_path).read_text(encoding="utf-8"))
     completed = event.get("workflow_run", {})
-    allowed_events = set(WORKFLOWS.values())
-    if completed.get("conclusion") != "success":
-        print("SKIP: triggering workflow did not succeed.")
+    if completed.get("name") not in REQUIRED_WORKFLOWS or completed.get("conclusion") != "success":
+        print("SKIP: event is not a successful authorized workflow.")
         return 0
 
     manifest = json.loads(Path("control_plane/auto_merge_batch.json").read_text(encoding="utf-8"))
