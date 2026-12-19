@@ -7,6 +7,6 @@ def reconcile_public_pending(registry_names, connected_names):
             result[value.casefold()]=value
         return result
     registry=norm(registry_names,'registry'); connected=norm(connected_names,'connected')
-    unknown=sorted(set(connected)-set(registry))
+    unknown=sorted((connected[k] for k in set(connected)-set(registry)),key=str.casefold)
     pending=[registry[k] for k in sorted(set(registry)-set(connected))]
     return {'pending':pending,'pending_count':len(pending),'connected_in_registry':len(set(registry)&set(connected)),'unknown_connected':unknown}
