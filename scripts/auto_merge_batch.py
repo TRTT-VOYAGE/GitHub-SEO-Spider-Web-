@@ -1,8 +1,4 @@
-"""GitHub Actions runner for the T-26 finite auto-merge batch.
-
-Only the first still-open PR in the signed-off manifest can be merged per event.
-The runner never executes PR code; it reads GitHub metadata and checks only.
-"""
+"""GitHub Actions runner for the T-26 finite auto-merge batch."""
 import json
 import os
 import subprocess
@@ -13,8 +9,7 @@ from control_plane.auto_merge_gate import REQUIRED_WORKFLOWS, evaluate_candidate
 
 
 def gh_json(endpoint):
-    raw = subprocess.check_output(["gh", "api", endpoint], text=True)
-    return json.loads(raw)
+    return json.loads(subprocess.check_output(["gh", "api", endpoint], text=True))
 
 
 def gh_command(*args):
@@ -44,29 +39,41 @@ def main():
         print("DONE: no open PR remains in the T-26 batch.")
         return 0
 
-    pr = gh_json(f"repos/{repo}/pulls/{entry['number']}")
+    number, head_sha = entry["number"], entry["head_sha"]
+    pr = gh_json(f"repos/{repo}/pulls/{number}")
     main = gh_json(f"repos/{repo}/branches/{manifest['target_base']}")
     current_main_sha = main["commit"]["sha"]
-    runs = gh_json(
-        f"repos/{repo}/actions/runs?head_sha={entry['head_sha']}&event=pull_request&per_page=100"
-    ).get("workflow_runs", [])
-
-    decision = evaluate_candidate(pr, runs, entry, current_main_sha)
-    print(json.dumps(decision, sort_keys=True))
-    if not decision["eligible"]:
-        print("HOLD: no merge performed; exact-head/current-base gates are not all PASS.")
+    try:
+        merge_ref = gh_json(f"repos/{repo}/git/ref/pull/{number}/merge")
+        merge_candidate_sha = merge_ref["object"]["sha"]
+        merge_commit = gh_json(f"repos/{repo}/git/commits/{merge_candidate_sha}")
+    except subprocess.CalledProcessError:
+        print("HOLD: GitHub has not produced a readable merge candidate.")
         return 0
 
-    gh_command(
-        "pr", "merge", str(entry["number"]), "--squash",
-        "--match-head-commit", entry["head_sha"], "--repo", repo,
+    parents = [parent["sha"] for parent in merge_commit.get("parents", [])]
+    runs = gh_json(
+        f"repos/{repo}/actions/runs?head_sha={head_sha}&event=pull_request&per_page=100"
+    ).get("workflow_runs", [])
+    head_statuses = gh_json(f"repos/{repo}/commits/{head_sha}/statuses?per_page=100")
+    merge_statuses = gh_json(f"repos/{repo}/commits/{merge_candidate_sha}/statuses?per_page=100")
+
+    decision = evaluate_candidate(
+        pr, runs, entry, current_main_sha, merge_candidate_sha, parents,
+        head_statuses, merge_statuses,
     )
-    after = gh_json(f"repos/{repo}/pulls/{entry['number']}")
+    print(json.dumps(decision, sort_keys=True))
+    if not decision["eligible"]:
+        print("HOLD: exact-head, current merge-ref and all three workflow proofs are not PASS.")
+        return 0
+
+    gh_command("pr", "merge", str(number), "--squash",
+               "--match-head-commit", head_sha, "--repo", repo)
+    after = gh_json(f"repos/{repo}/pulls/{number}")
     if not after.get("merged"):
         raise RuntimeError("GitHub did not confirm the PR merge")
     print(json.dumps({
-        "merged": True, "pr_number": entry["number"],
-        "head_sha": entry["head"]["sha"] if isinstance(entry.get("head"), dict) else entry["head_sha"],
+        "merged": True, "pr_number": number, "head_sha": head_sha,
         "merge_commit_sha": after.get("merge_commit_sha"),
     }, sort_keys=True))
     return 0
