@@ -3,7 +3,8 @@ from datetime import datetime, timedelta, timezone
 
 from jsonschema import Draft202012Validator
 
-from control_plane.repository_evidence import EvidenceRecordError, validate_evidence_record\nfrom control_plane.evidence_batch import evaluate_evidence_batch
+from control_plane.repository_evidence import EvidenceRecordError, validate_evidence_record
+from control_plane.evidence_batch import evaluate_evidence_batch
 
 
 NOW = datetime(2026, 12, 19, 12, 0, tzinfo=timezone.utc)
@@ -48,7 +49,45 @@ class RepositoryEvidenceTests(unittest.TestCase):
 
     def test_schema_accepts_well_formed_record(self):
         self.validator.validate(record())
-\n    def test_private_visibility_is_rejected_by_public_lane(self):\n        value = record()\n        value["visibility"] = "PRIVATE"\n        with self.assertRaisesRegex(EvidenceRecordError, "public evidence lane"):\n            validate_evidence_record(value, now=NOW)\n\n    def test_batch_is_deterministic_and_does_not_promote(self):\n        first = record()\n        second = record()\n        second["evidence_id"] = "EV-002"\n        result = evaluate_evidence_batch([second, first], now=NOW)\n        self.assertEqual(result["status"], "READY_FOR_OWNER_REVIEW")\n        self.assertEqual(result["records_valid"], 2)\n        self.assertEqual(result["claims"][0]["disposition"], "MULTIPLE_RECORDS_REVIEW_REQUIRED")\n        self.assertEqual(result["claims"][0]["evidence_ids"], ["EV-001", "EV-002"])\n        self.assertFalse(result["claims"][0]["status_promotion"])\n\n    def test_batch_rejects_duplicate_evidence_ids(self):\n        with self.assertRaisesRegex(EvidenceRecordError, "duplicate evidence_id"):\n            evaluate_evidence_batch([record(), record()], now=NOW)\n\n    def test_batch_blocks_invalid_records_without_hiding_valid_records(self):\n        valid = record()\n        invalid = record()\n        invalid["evidence_id"] = "EV-002"\n        invalid["visibility"] = "PRIVATE"\n        result = evaluate_evidence_batch([valid, invalid], now=NOW)\n        self.assertEqual(result["status"], "BLOCKED_INVALID_RECORDS")\n        self.assertEqual(result["records_valid"], 1)\n        self.assertEqual(result["records_invalid"], 1)\n\n    def test_batch_marks_stale_claims_for_review(self):\n        stale = record()\n        stale["source"]["observed_at"] = "2026-11-01T10:00:00Z"\n        stale["verification"]["verified_at"] = "2026-11-01T10:05:00Z"\n        result = evaluate_evidence_batch([stale], now=NOW)\n        self.assertEqual(result["claims"][0]["disposition"], "STALE_EVIDENCE_PRESENT")\n
+
+    def test_private_visibility_is_rejected_by_public_lane(self):
+        value = record()
+        value["visibility"] = "PRIVATE"
+        with self.assertRaisesRegex(EvidenceRecordError, "public evidence lane"):
+            validate_evidence_record(value, now=NOW)
+
+    def test_batch_is_deterministic_and_does_not_promote(self):
+        first = record()
+        second = record()
+        second["evidence_id"] = "EV-002"
+        result = evaluate_evidence_batch([second, first], now=NOW)
+        self.assertEqual(result["status"], "READY_FOR_OWNER_REVIEW")
+        self.assertEqual(result["records_valid"], 2)
+        self.assertEqual(result["claims"][0]["disposition"], "MULTIPLE_RECORDS_REVIEW_REQUIRED")
+        self.assertEqual(result["claims"][0]["evidence_ids"], ["EV-001", "EV-002"])
+        self.assertFalse(result["claims"][0]["status_promotion"])
+
+    def test_batch_rejects_duplicate_evidence_ids(self):
+        with self.assertRaisesRegex(EvidenceRecordError, "duplicate evidence_id"):
+            evaluate_evidence_batch([record(), record()], now=NOW)
+
+    def test_batch_blocks_invalid_records_without_hiding_valid_records(self):
+        valid = record()
+        invalid = record()
+        invalid["evidence_id"] = "EV-002"
+        invalid["visibility"] = "PRIVATE"
+        result = evaluate_evidence_batch([valid, invalid], now=NOW)
+        self.assertEqual(result["status"], "BLOCKED_INVALID_RECORDS")
+        self.assertEqual(result["records_valid"], 1)
+        self.assertEqual(result["records_invalid"], 1)
+
+    def test_batch_marks_stale_claims_for_review(self):
+        stale = record()
+        stale["source"]["observed_at"] = "2026-11-01T10:00:00Z"
+        stale["verification"]["verified_at"] = "2026-11-01T10:05:00Z"
+        result = evaluate_evidence_batch([stale], now=NOW)
+        self.assertEqual(result["claims"][0]["disposition"], "STALE_EVIDENCE_PRESENT")
+
     def test_fresh_record_is_accepted_for_review_without_promotion(self):
         result = validate_evidence_record(record(), now=NOW)
         self.assertEqual(result["decision"], "ACCEPTED_FOR_REVIEW")
