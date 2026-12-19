@@ -88,9 +88,6 @@ def prepare_entry(repo, entry):
             or pr.get("base", {}).get("ref") != "main"
             or pr.get("head", {}).get("ref") != entry["branch"]):
         raise RuntimeError("PR state, draft, base or branch does not match the batch contract")
-    if pr.get("mergeable") is not True:
-        raise RuntimeError("GitHub does not report the PR mergeable")
-
     for attempt in range(3):
         main_sha = gh_json(f"repos/{repo}/branches/main")["commit"]["sha"]
         current_head = pr["head"]["sha"]
@@ -113,6 +110,9 @@ def prepare_entry(repo, entry):
         pr = gh_json(f"repos/{repo}/pulls/{number}")
         if pr.get("head", {}).get("sha") == current_head:
             raise RuntimeError("GitHub update-branch did not advance the PR head")
+
+    if pr.get("mergeable") is not True:
+        raise RuntimeError("GitHub does not report the refreshed PR mergeable")
 
     effective = dict(entry)
     effective["head_sha"] = pr["head"]["sha"]
