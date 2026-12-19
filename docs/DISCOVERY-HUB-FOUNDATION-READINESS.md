@@ -1,11 +1,15 @@
 # Discovery Hub Foundation Readiness Audit
 
-> **SUPERSEDING ADDENDUM — 2026-12-19 (current lineage authority)**  
-> This audit's original observations below are a historical snapshot dated 2026-12-18 and must not be read as current PR state. GitHub metadata checked on 2026-12-19 confirms: PR #41 is merged into `main`; PR #56 is the active DIAMOND KING OPS / Discovery Hub Mother by Owner direction and remains open; its branch is `docs/diamond-king-ops-inauguration-20261219`. All new Child PRs for this initiative must link to #56 and target that exact branch. PR #59 is an open, misbased T-3 lineage-recovery proposal targeting `main`; its head branch diverges from the #56 Mother branch (8 commits ahead / 3 behind in the recorded comparison). It is not accepted as a Child PR of #56 and must not be silently retargeted. A corrected Child branch must be rebuilt from #56 and port only relevant changes.  
+> **SUPERSEDING ADDENDUM — 2026-12-19 (post-merge lineage authority)**  
+> GitHub metadata readback confirms PR #56, designated by the Owner as the DIAMOND KING OPS / Discovery Hub Mother, is **MERGED** into `main` at commit `492cb824e9531156c0601017a07cd4af7dba98a7`. PR #56 is now a historical parent/coordination anchor, not an open Mother branch. PR #41 remains the historical Mother for the earlier GUP C-01…C-08 sequence. No replacement Mother PR is authorized by the current Owner direction. New Child PRs in the #56 initiative must link to #56 and target current `main`, recording the exact base SHA.  
 >
-> **Automation evidence update:** PR #59 automatically triggered three workflows on its head SHA; all three runs completed successfully. This is a factual record of those automatic runs, not permission to dispatch or trigger future tests/workflows. The governing no-test/no-workflow authorization remains in force unless the Owner changes it through the authorized policy process.  
+> **Open PR review:** PR #59 remains open, targets `main`, and has no PR body. Its diff describes the earlier #41 lineage and does not link to #56; it is therefore **NOT ACCEPTED as a Child PR of #56**. It has not been retargeted or closed. Do not silently change its scope or state.  
 >
-> **Current disposition:** #56 Mother identity — PASS; #59 Child lineage — FAIL; corrected branch preparation — in progress; tests/workflows on any new PR — BLOCKED pending explicit authorization; branch protection — NOT VERIFIED; runtime/crawler/deployment — NOT TESTED.  
+> **Automation evidence:** PR #59 automatically triggered three workflows on head SHA `6625fa4f1b45ec4fdcdc2ec0c8ea333fc9b5eae4`; all three completed successfully: GUP Spider Web Quality Gates, Master Trigger Partitioner, and Child PR SHA Integrity. Current workflow source inspection confirms Child PR SHA Integrity runs on every `pull_request` event and executes Python compilation, Python tests and Node directory tests. Master Trigger Partitioner also runs on PRs touching `docs/**` or `README.md`, including schema validation, compilation, unit tests and a synthetic benchmark. These are automatic runs on PR #59's exact SHA, not authorization for future workflow runs. The current no-test/no-workflow boundary remains in force.  
+>
+> **Branch availability:** the prior T-6 preparation ref `docs/t6-mother-lineage-alignment-20261219` was not found by the current branch search; fetching it also returned no commit for that ref. Its current availability is NOT VERIFIED. This does not establish who removed it or why.  
+>
+> **Current disposition:** PR #56 merge — PASS; post-merge README/roadmap/audit reconciliation — REQUIRED; PR #59 Child lineage to #56 — FAIL / NOT ACCEPTED; future PR-triggered workflows — BLOCKED pending explicit Owner authorization; branch protection — NOT VERIFIED; tests on current work, crawler/runtime/deployment — NOT TESTED.  
 >
 > ---
 
