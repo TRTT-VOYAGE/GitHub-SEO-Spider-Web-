@@ -88,52 +88,55 @@ def prepare_entry(repo, entry):
             or pr.get("base", {}).get("ref") != "main"
             or pr.get("head", {}).get("ref") != entry["branch"]):
         raise RuntimeError("PR state, draft, base or branch does not match the batch contract")
-    if pr.get("mergeable") is not True:
-        raise RuntimeError("GitHub does not report the PR mergeable")
 
     for attempt in range(3):
         main_sha = gh_json(f"repos/{repo}/branches/main")["commit"]["sha"]
         current_head = pr["head"]["sha"]
         original_compare = gh_json(f"repos/{repo}/compare/{entry['head_sha']}...{current_head}")
-        base_compare = gh_json(f"repos/{repo}/compare/{main_sha}...{current_head}")
         if not (
             original_compare.get("status") in ("ahead", "identical")
             and original_compare.get("behind_by") == 0
         ):
             raise RuntimeError("current PR head is not a descendant of the Owner-pinned head")
+
+        merge_ref = gh_json(f"repos/{repo}/git/ref/pull/{number}/merge")
+        merge_sha = merge_ref["object"]["sha"]
+        merge_commit = gh_json(f"repos/{repo}/git/commits/{merge_sha}")
+        parents = [parent["sha"] for parent in merge_commit.get("parents", [])]
+        if parents != [main_sha, current_head]:
+            raise RuntimeError("GitHub merge ref is not current main plus exact PR head")
+
+        base_compare = gh_json(f"repos/{repo}/compare/{main_sha}...{current_head}")
         base_current = (
             base_compare.get("status") in ("ahead", "identical")
             and base_compare.get("behind_by") == 0
         )
         if base_current:
-            break
-        if attempt == 2:
-            raise RuntimeError("PR branch could not be updated to current main")
-        gh_command("pr", "update-branch", str(number), "--repo", repo)
-        pr = gh_json(f"repos/{repo}/pulls/{number}")
-        if pr.get("head", {}).get("sha") == current_head:
-            raise RuntimeError("GitHub update-branch did not advance the PR head")
+            if pr.get("mergeable") is not True:
+                raise RuntimeError("GitHub does not report the current PR mergeable")
+            effective = dict(entry)
+            effective["head_sha"] = current_head
+            head_statuses = gh_json(f"repos/{repo}/commits/{current_head}/statuses?per_page=100")
+            merge_statuses = gh_json(f"repos/{repo}/commits/{merge_sha}/statuses?per_page=100")
+            return pr, effective, main_sha, merge_sha, parents, head_statuses, merge_statuses
 
-    effective = dict(entry)
-    effective["head_sha"] = pr["head"]["sha"]
-    merge_ref = None
-    merge_commit = None
-    for _ in range(5):
-        try:
-            merge_ref = gh_json(f"repos/{repo}/git/ref/pull/{number}/merge")
-            merge_commit = gh_json(f"repos/{repo}/git/commits/{merge_ref['object']['sha']}")
-            break
-        except subprocess.CalledProcessError:
+        # The synthetic merge commit has current PR head as a parent. Move the
+        # branch ref to it with force=false: a fast-forward only, never a rewrite.
+        gh_command(
+            "api", "-X", "PATCH",
+            f"repos/{repo}/git/refs/heads/{entry['branch']}",
+            "-f", f"sha={merge_sha}", "-F", "force=false",
+        )
+        previous_head = current_head
+        for _ in range(5):
             time.sleep(2)
-    if merge_ref is None or merge_commit is None:
-        raise RuntimeError("GitHub current merge candidate is not available")
-    merge_sha = merge_ref["object"]["sha"]
-    parents = [parent["sha"] for parent in merge_commit.get("parents", [])]
-    if parents != [main_sha, effective["head_sha"]]:
-        raise RuntimeError("merge candidate is not current main plus exact refreshed PR head")
-    head_statuses = gh_json(f"repos/{repo}/commits/{effective['head_sha']}/statuses?per_page=100")
-    merge_statuses = gh_json(f"repos/{repo}/commits/{merge_sha}/statuses?per_page=100")
-    return pr, effective, main_sha, merge_sha, parents, head_statuses, merge_statuses
+            pr = gh_json(f"repos/{repo}/pulls/{number}")
+            if pr.get("head", {}).get("sha") != previous_head:
+                break
+        if pr.get("head", {}).get("sha") == previous_head:
+            raise RuntimeError("non-force fast-forward branch update did not advance the PR head")
+
+    raise RuntimeError("PR branch did not converge to the current main base")
 
 
 def process_first_open(repo, manifest):
@@ -185,9 +188,14 @@ def main():
     if not repo or not event_path:
         raise RuntimeError("GitHub Actions repository/event context is required")
     event = json.loads(Path(event_path).read_text(encoding="utf-8"))
-    completed = event.get("workflow_run", {})
-    if completed.get("name") not in REQUIRED_WORKFLOWS or completed.get("conclusion") != "success":
-        print("SKIP: event is not a successful authorized workflow.")
+    event_name = os.environ.get("GITHUB_EVENT_NAME", "")
+    if event_name == "workflow_run":
+        completed = event.get("workflow_run", {})
+        if completed.get("name") not in REQUIRED_WORKFLOWS or completed.get("conclusion") != "success":
+            print("SKIP: event is not a successful authorized workflow.")
+            return 0
+    elif event_name != "workflow_dispatch":
+        print("SKIP: unsupported controller event.")
         return 0
 
     manifest = json.loads(Path("control_plane/auto_merge_batch.json").read_text(encoding="utf-8"))
