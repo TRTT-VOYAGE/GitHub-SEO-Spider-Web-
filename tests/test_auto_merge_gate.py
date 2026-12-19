@@ -1,6 +1,7 @@
 import unittest
 from control_plane.auto_merge_gate import (
-    REQUIRED_WORKFLOWS, STATUS_CONTEXTS, evaluate_candidate, latest_status, validate_manifest,
+    REQUIRED_WORKFLOWS, STATUS_CONTEXTS, evaluate_candidate, latest_status,
+    validate_manifest, validate_refreshed_head,
 )
 
 SHA = "a" * 40
@@ -38,7 +39,7 @@ class AutoMergeGateTests(unittest.TestCase):
         self.assertTrue(result["eligible"], result["reasons"])
 
     def test_missing_status_blocks(self):
-        self.assertFalse(evaluate(head_statuses=[] )["eligible"])
+        self.assertFalse(evaluate(head_statuses=[])["eligible"])
 
     def test_failed_status_blocks(self):
         rows = statuses([STATUS_CONTEXTS["master"], STATUS_CONTEXTS["child"]])
@@ -67,6 +68,18 @@ class AutoMergeGateTests(unittest.TestCase):
         rows = statuses([STATUS_CONTEXTS["head"]], "success")
         rows.append({"context": STATUS_CONTEXTS["head"], "state": "failure", "created_at": "2026-12-19T04:21:00Z"})
         self.assertEqual(latest_status(rows, STATUS_CONTEXTS["head"]), "failure")
+
+    def test_refreshed_head_must_descend_from_pinned_head_and_current_main(self):
+        self.assertTrue(validate_refreshed_head(
+            SHA, "c" * 40, BASE,
+            {"status": "ahead", "behind_by": 0},
+            {"status": "ahead", "behind_by": 0},
+        ))
+        self.assertFalse(validate_refreshed_head(
+            SHA, "c" * 40, BASE,
+            {"status": "diverged", "behind_by": 2},
+            {"status": "ahead", "behind_by": 0},
+        ))
 
     def test_manifest_requires_exact_eighty_unique_entries(self):
         manifest = {
