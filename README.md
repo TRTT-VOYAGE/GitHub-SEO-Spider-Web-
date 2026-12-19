@@ -70,16 +70,17 @@ This inauguration records the operating principles for coordinating NUP, GitOps 
 
 The Discovery Hub is the implementation home for the public Spider Web architecture, GUP planning/control-plane artifacts, repository discovery, schemas, validators and related tests. **TheRules remains the governance and policy source.**
 
-The long-lived [GUP Spider Web Mother Control Plane proposal](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/pull/41) is supported by the [Mother Control Plane Roadmap](docs/GUP-SPIDER-WEB-MOTHER-CONTROL-PLANE-ROADMAP.md) and this [Discovery Hub Foundation Readiness Audit](docs/DISCOVERY-HUB-FOUNDATION-READINESS.md).
+The historical [GUP Spider Web Mother Control Plane PR #41](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/pull/41) was merged into `main`; it remains the historical parent for the earlier GUP C-01…C-08 sequence. The Owner has designated the existing [DIAMOND KING OPS Mother PR #56](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/pull/56) as the active Mother for the current Discovery Hub Spider Web foundation. PR #56 is open and has not been merged.
 
-- **Mother PR:** exactly one long-lived integration and review line; only ABU TAHER may merge it. No competing Mother PR for this program.
-- **Child PR:** every later PR in this program is a Child PR linked to the Mother, with one bounded task and the current Mother branch as its base.
-- **Commit budget:** one focused commit per PR is preferred; **three commits is the hard maximum**. Split larger work rather than exceeding the cap. Never amend, force-push or rewrite history to conceal extra commits.
-- **Merge authority:** ABU TAHER personally merges every Mother and Child PR. The assistant prepares and documents changes only; it never merges. Owner review of one PR does not authorize another.
-- **Recovery:** regressions are addressed through a corrective Child PR against the current Mother branch; never force-push, rewrite history or delete branches.
-- **Execution boundary:** GUP remains PLAN_ONLY. Under the currently recorded authorization, the assistant must not run tests, benchmarks, CI/workflows, crawler/network requests, deployments or production actions. A discovery link is not proof of a runtime/API/data/deployment dependency.
+- **Active Mother PR:** #56, branch `docs/diamond-king-ops-inauguration-20261219`. Do not create a replacement or competing Mother PR.
+- **Child PR:** every new Child PR in this initiative must explicitly link to #56, contain one bounded outcome, and target the exact Mother branch above. A Child merge into that branch is integration only—not production release or deployment.
+- **Historical lineage:** PR #41 and its merged C-01…C-08 work remain historical; do not describe #41 as open or use its former branch as the current Child base.
+- **Commits:** use as many meaningful commits as the bounded task requires; no arbitrary three-commit ceiling. Never amend, force-push or rewrite history to conceal changes.
+- **Merge authority:** ABU TAHER personally reviews and merges every PR. The assistant never approves or merges. Owner review of one PR does not authorize another.
+- **Recovery:** preserve history; rebuild a misbased Child branch from the active Mother branch and port only reviewed, relevant changes. Do not silently retarget a diverged PR.
+- **Execution boundary:** GUP remains PLAN_ONLY. Tests, benchmarks, CI/workflows, crawler/network requests, deployments and production actions require the applicable explicit authorization. A discovery link is not proof of a runtime/API/data/deployment dependency.
 
-These rules govern this Discovery Hub program and do not override TheRules' current restrictions on other repositories. Cross-repository Child PRs remain BLOCKED until ABU TAHER explicitly changes and merges the applicable governance policy. This operating model does not authorize autonomous PR creation, automatic merge, production execution, deployment, release or publication. The active Discovery authorization is `TRTT-GUP-SPIDER-WEB-ECOSYSTEM-002`; its current no-test/no-workflow boundary and expiry are recorded in the Foundation Readiness Audit.
+These rules govern this Discovery Hub initiative and do not override TheRules' restrictions on other repositories. Cross-repository Child PRs remain BLOCKED until the applicable governance policy is explicitly changed and merged by the Owner. README wording documents the operating model; it does not itself enforce GitHub permissions or branch protection. The Discovery authorization `TRTT-GUP-SPIDER-WEB-ECOSYSTEM-002` and its no-test/no-workflow boundary remain subject to the current governing policy.
 
 
 ## 0. Owner's visual master dashboard — public GitHub / GUP / GPU plan
