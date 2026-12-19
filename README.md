@@ -29,16 +29,16 @@
 
 The Discovery Hub is the implementation home for the public Spider Web architecture, GUP planning/control-plane artifacts, repository discovery, schemas, validators and related tests. **TheRules remains the governance and policy source.**
 
-The long-lived [GUP Spider Web Mother Control Plane proposal](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/pull/41) is supported by the [Mother Control Plane Roadmap](docs/GUP-SPIDER-WEB-MOTHER-CONTROL-PLANE-ROADMAP.md) and this [Discovery Hub Foundation Readiness Audit](docs/DISCOVERY-HUB-FOUNDATION-READINESS.md).
+The historical [GUP Spider Web Mother Control Plane PR #41](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/pull/41) was merged into `main`. It remains the canonical historical parent/reference for this program; it is not an open Mother PR. Per Owner direction, no new Mother PR is to be opened. The post-merge Child continuation model is documented in the [Mother Control Plane Roadmap](docs/GUP-SPIDER-WEB-MOTHER-CONTROL-PLANE-ROADMAP.md) and the [T-3 lineage recovery record](docs/T-3-MOTHER-CHILD-LINEAGE-RECOVERY.md).
 
-- **Mother PR:** exactly one long-lived integration and review line; only ABU TAHER may merge it. No competing Mother PR for this program.
-- **Child PR:** every later PR in this program is a Child PR linked to the Mother, with one bounded task and the current Mother branch as its base.
-- **Commit budget:** one focused commit per PR is preferred; **three commits is the hard maximum**. Split larger work rather than exceeding the cap. Never amend, force-push or rewrite history to conceal extra commits.
+- **Historical Mother anchor:** PR #41 is merged; retain it as the canonical historical parent/reference. Do not describe it as open or create a replacement Mother PR.
+- **Child PR:** each later program PR must be a genuine, bounded Child PR linked to historical Mother #41. Since #41 is merged, the default base is the current `main` branch unless ABU TAHER explicitly approves another existing branch.
+- **Commits:** use as many meaningful commits as the bounded task requires. Do not impose an arbitrary three-commit cap; never amend, force-push or rewrite history to conceal changes.
 - **Merge authority:** ABU TAHER personally merges every Mother and Child PR. The assistant prepares and documents changes only; it never merges. Owner review of one PR does not authorize another.
-- **Recovery:** regressions are addressed through a corrective Child PR against the current Mother branch; never force-push, rewrite history or delete branches.
+- **Recovery:** regressions and documentation drift are addressed through corrective Child PRs based on current `main` and linked to historical Mother #41; never force-push, rewrite history or delete branches.
 - **Execution boundary:** GUP remains PLAN_ONLY. Under the currently recorded authorization, the assistant must not run tests, benchmarks, CI/workflows, crawler/network requests, deployments or production actions. A discovery link is not proof of a runtime/API/data/deployment dependency.
 
-These rules govern this Discovery Hub program and do not override TheRules' current restrictions on other repositories. Cross-repository Child PRs remain BLOCKED until ABU TAHER explicitly changes and merges the applicable governance policy. This operating model does not authorize autonomous PR creation, automatic merge, production execution, deployment, release or publication. The active Discovery authorization is `TRTT-GUP-SPIDER-WEB-ECOSYSTEM-002`; its current no-test/no-workflow boundary and expiry are recorded in the Foundation Readiness Audit.
+These rules govern this Discovery Hub program and do not override TheRules' current restrictions on other repositories. Cross-repository Child PRs remain BLOCKED until ABU TAHER explicitly changes and merges the applicable governance policy. This operating model does not authorize autonomous PR creation, automatic merge, production execution, deployment, release or publication. The Discovery authorization is `TRTT-GUP-SPIDER-WEB-ECOSYSTEM-002`; its recorded no-test/no-workflow boundary remains in force unless the Owner changes it through an explicitly scoped, merged authorization.
 
 
 ## 0. Owner's visual master dashboard — public GitHub / GUP / GPU plan
