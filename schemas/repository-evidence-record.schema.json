@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/blob/main/schemas/repository-evidence-record.schema.json",
+  "title": "TRTT Repository Evidence Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "evidence_id",
+    "repository",
+    "claim_type",
+    "status",
+    "source",
+    "verification"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "evidence_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "repository": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+    },
+    "claim_type": {
+      "enum": [
+        "REPOSITORY_IDENTITY",
+        "VISIBILITY",
+        "DEFAULT_BRANCH",
+        "ARCHIVED",
+        "FORK_STATUS",
+        "DEPENDENCY",
+        "ONBOARDING",
+        "RUNTIME"
+      ]
+    },
+    "status": {
+      "enum": [
+        "DISCOVERED",
+        "ASSERTED",
+        "INDEPENDENTLY_VERIFIED",
+        "ELIGIBLE",
+        "ONBOARDED",
+        "LIVE_VERIFIED"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "locator",
+        "observed_at",
+        "sha256"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "GITHUB_API_METADATA",
+            "GITHUB_CONTENT_READBACK",
+            "GITHUB_ACTIONS_RUN",
+            "LIVE_ENDPOINT",
+            "OWNER_ASSERTION",
+            "SYNTHETIC_TEST"
+          ]
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "observed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "outcome",
+        "verifier",
+        "verified_at",
+        "artifact_sha256"
+      ],
+      "properties": {
+        "method": {
+          "enum": [
+            "NONE",
+            "GITHUB_API_READBACK",
+            "CONTENT_READBACK",
+            "WORKFLOW_RUN_READBACK",
+            "LIVE_ENDPOINT_PROBE",
+            "OWNER_ATTESTATION"
+          ]
+        },
+        "outcome": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "NOT_TESTED"
+          ]
+        },
+        "verifier": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "verified_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "artifact_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    }
+  }
+}
