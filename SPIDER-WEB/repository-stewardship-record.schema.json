@@ -1,0 +1,362 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB/blob/main/SPIDER-WEB/repository-stewardship-record.schema.json",
+  "title": "TRTT Voyage Repository Stewardship Record",
+  "description": "Metadata-only record for repository identity, fork provenance, licensing, attribution, and exact-scope write readiness. A record does not grant write permission.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "repository_id",
+    "full_name",
+    "html_url",
+    "visibility",
+    "default_branch",
+    "base_sha",
+    "fork",
+    "license_review",
+    "provenance_status",
+    "attribution_status",
+    "proposed_paths",
+    "approval_status",
+    "observed_at"
+  ],
+  "properties": {
+    "repository_id": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "full_name": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+    },
+    "html_url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://github\\.com/"
+    },
+    "visibility": {
+      "enum": [
+        "public",
+        "private"
+      ]
+    },
+    "default_branch": {
+      "type": "string",
+      "minLength": 1
+    },
+    "base_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "fork": {
+      "type": "boolean"
+    },
+    "parent": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "repository_id",
+        "full_name",
+        "html_url",
+        "owner_login"
+      ],
+      "properties": {
+        "repository_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "full_name": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+        },
+        "html_url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://github\\.com/"
+        },
+        "owner_login": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "source": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "repository_id",
+        "full_name",
+        "html_url"
+      ],
+      "properties": {
+        "repository_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "full_name": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+        },
+        "html_url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://github\\.com/"
+        }
+      }
+    },
+    "license_review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "spdx_id"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "VERIFIED",
+            "NO_LICENSE_FOUND",
+            "AMBIGUOUS",
+            "INCOMPATIBLE",
+            "NOT_REVIEWED",
+            "SAFE_HOLD"
+          ]
+        },
+        "spdx_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "license_name": {
+          "type": "string"
+        },
+        "license_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "license_blob_sha": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{40}$"
+        }
+      }
+    },
+    "readme": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "blob_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        }
+      }
+    },
+    "provenance_status": {
+      "enum": [
+        "VERIFIED_OWNER_ORIGINAL",
+        "PARTIAL",
+        "THIRD_PARTY_PRESENT",
+        "UNKNOWN",
+        "SAFE_HOLD"
+      ]
+    },
+    "attribution_status": {
+      "enum": [
+        "PRESENT",
+        "PROPOSED",
+        "NOT_ALLOWED",
+        "NOT_NEEDED",
+        "SAFE_HOLD"
+      ]
+    },
+    "license_action": {
+      "enum": [
+        "PRESERVE_EXISTING",
+        "PROPOSE_MIT_AFTER_REVIEW",
+        "NO_CHANGE",
+        "SAFE_HOLD"
+      ]
+    },
+    "proposed_paths": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "not": {
+          "pattern": "(^|/)\\.\\.(?:/|$)|[*?]"
+        }
+      }
+    },
+    "grant": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "grant_id",
+        "actions",
+        "branch",
+        "paths",
+        "expected_base_sha",
+        "approved_at",
+        "expires_at",
+        "revoked",
+        "consumed"
+      ],
+      "properties": {
+        "grant_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "actions": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "create_branch",
+              "create_file",
+              "update_file",
+              "create_pull_request"
+            ]
+          }
+        },
+        "branch": {
+          "type": "string",
+          "minLength": 1
+        },
+        "paths": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "not": {
+              "pattern": "(^|/)\\.\\.(?:/|$)|[*?]"
+            }
+          }
+        },
+        "expected_base_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "approval_evidence_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "approved_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "revoked": {
+          "type": "boolean"
+        },
+        "consumed": {
+          "type": "boolean"
+        }
+      }
+    },
+    "approval_status": {
+      "enum": [
+        "WAITING_FOR_OWNER",
+        "APPROVED",
+        "REVOKED",
+        "EXPIRED",
+        "NOT_GRANTED"
+      ]
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "fork": {
+            "const": true
+          }
+        },
+        "required": [
+          "fork"
+        ]
+      },
+      "then": {
+        "required": [
+          "parent"
+        ],
+        "properties": {
+          "parent": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "fork": {
+            "const": false
+          }
+        },
+        "required": [
+          "fork"
+        ]
+      },
+      "then": {
+        "properties": {
+          "parent": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "visibility": {
+            "const": "private"
+          }
+        },
+        "required": [
+          "visibility"
+        ]
+      },
+      "then": {
+        "properties": {
+          "html_url": {
+            "type": "string",
+            "pattern": "^https://github\\.com/"
+          }
+        }
+      }
+    }
+  ]
+}
