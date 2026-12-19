@@ -12,6 +12,7 @@ permissions:
   actions: read
   contents: write
   pull-requests: write
+  statuses: read
 
 concurrency:
   group: t26-auto-merge-${{ github.repository }}
