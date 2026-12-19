@@ -49,6 +49,26 @@ def validate_manifest(manifest):
     return True
 
 
+def validate_refreshed_head(original_sha, current_sha, current_main_sha,
+                            original_compare, base_compare):
+    """Allow only the pinned head or a non-destructive merge of current main into it."""
+    if not all(isinstance(x, str) and SHA_RE.fullmatch(x) for x in
+               (original_sha, current_sha, current_main_sha)):
+        return False
+    original_ok = (
+        current_sha == original_sha
+        or (
+            original_compare.get("status") in ("ahead", "identical")
+            and original_compare.get("behind_by") == 0
+        )
+    )
+    base_ok = (
+        base_compare.get("status") in ("ahead", "identical")
+        and base_compare.get("behind_by") == 0
+    )
+    return original_ok and base_ok
+
+
 def latest_status(statuses, context):
     candidates = [s for s in statuses if isinstance(s, dict) and s.get("context") == context]
     if not candidates:
